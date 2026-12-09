@@ -1,0 +1,13 @@
+{
+  "id": "medic",
+  "name": "医疗兵",
+  "description": "在友军后侧看住撤退路线，及时为受伤的站立队友做现场治疗。",
+  "maxHp": 105,
+  "moveSpeed": 240,
+  "visionRange": 580,
+  "startingAmmo": 48,
+  "skillIds": [
+    "medic_carbine",
+    "medic_heal"
+  ]
+}

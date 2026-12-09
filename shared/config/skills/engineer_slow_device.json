@@ -1,0 +1,14 @@
+{
+  "id": "engineer_slow_device",
+  "name": "减速装置",
+  "description": "在脚下放置临时装置，降低范围内无遮挡感染者的移动速度。",
+  "kind": "active",
+  "effectType": "deploySlowDevice",
+  "params": {
+    "radius": 110,
+    "durationMs": 10000,
+    "cooldownMs": 26000,
+    "speedMultiplier": 0.65,
+    "maxActive": 1
+  }
+}

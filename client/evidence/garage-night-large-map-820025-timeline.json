@@ -1,0 +1,1992 @@
+{
+  "room": "820025",
+  "config": "22ef69058b7d2e309607505611c4748c25a1a70810fc5693bcbe30521341d538",
+  "preview": "http://127.0.0.1:8084/",
+  "rawCapture": "/private/tmp/longnight-large-vision-20261128/match-820025-1795855526830",
+  "measuredWallSeconds": 479.935,
+  "videoFrames": 14592,
+  "fps": 30,
+  "mediaSeconds": 486.4,
+  "start": {
+    "gameMs": 0,
+    "videoSeconds": 0.127,
+    "videoTime": "00:00.127"
+  },
+  "end": {
+    "gameMs": 480000,
+    "videoSeconds": 480.109,
+    "videoTime": "08:00.109"
+  },
+  "result": {
+    "outcome": "win",
+    "players": [
+      {
+        "playerId": "p5",
+        "progression": {
+          "kills": 58,
+          "level": 9,
+          "nextLevelXp": null,
+          "stats": {
+            "firepower": 3,
+            "mobility": 2,
+            "vitality": 3
+          },
+          "unspentPoints": 0,
+          "xp": 3080
+        }
+      },
+      {
+        "playerId": "p6",
+        "progression": {
+          "kills": 61,
+          "level": 9,
+          "nextLevelXp": null,
+          "stats": {
+            "firepower": 3,
+            "mobility": 2,
+            "vitality": 3
+          },
+          "unspentPoints": 0,
+          "xp": 3080
+        }
+      },
+      {
+        "playerId": "p7",
+        "progression": {
+          "kills": 36,
+          "level": 9,
+          "nextLevelXp": null,
+          "stats": {
+            "firepower": 3,
+            "mobility": 2,
+            "vitality": 3
+          },
+          "unspentPoints": 0,
+          "xp": 3080
+        }
+      },
+      {
+        "playerId": "p8",
+        "progression": {
+          "kills": 84,
+          "level": 9,
+          "nextLevelXp": null,
+          "stats": {
+            "firepower": 3,
+            "mobility": 2,
+            "vitality": 3
+          },
+          "unspentPoints": 0,
+          "xp": 3080
+        }
+      }
+    ],
+    "pressure": {
+      "firstNearbyAtMs": 0,
+      "longestNearbyEmptyMs": 7200,
+      "nearbyEmptyMs": 49450,
+      "noActiveEnemiesMs": 38300,
+      "uniqueNearbyEnemies": 238
+    },
+    "reason": "dawn",
+    "searchesCompleted": 18,
+    "teamKills": 239,
+    "wavesCleared": 6
+  },
+  "medianCaptureClockOffset": 0.010418057441711426,
+  "maxRawFrameGapSeconds": 5.9831,
+  "sourceFrames": 10830,
+  "exactTickRecords": 9364,
+  "fourViewTicks": 9364,
+  "world": {
+    "height": 28800,
+    "width": 28800
+  },
+  "grid": {
+    "chunkSize": 16,
+    "columns": 300,
+    "rows": 300,
+    "tileSize": 96
+  },
+  "roster": [
+    {
+      "classId": "commander",
+      "connected": true,
+      "name": "指挥官·主视角",
+      "playerId": "p5"
+    },
+    {
+      "classId": "medic",
+      "connected": true,
+      "name": "卫生员",
+      "playerId": "p6"
+    },
+    {
+      "classId": "gunner",
+      "connected": true,
+      "name": "火力手",
+      "playerId": "p7"
+    },
+    {
+      "classId": "sniper",
+      "connected": true,
+      "name": "狙击手",
+      "playerId": "p8"
+    }
+  ],
+  "browserInput": [
+    {
+      "name": "指挥官·主视角",
+      "id": "p5",
+      "shots": 1423,
+      "looks": 1468,
+      "moves": 3702,
+      "errors": []
+    },
+    {
+      "name": "卫生员",
+      "id": "p6",
+      "shots": 1092,
+      "looks": 1858,
+      "moves": 4539,
+      "errors": [
+        [
+          "WRONG_PHASE",
+          "This input requires a running match."
+        ],
+        [
+          "WRONG_PHASE",
+          "This input requires a running match."
+        ]
+      ]
+    },
+    {
+      "name": "火力手",
+      "id": "p7",
+      "shots": 802,
+      "looks": 2347,
+      "moves": 4489,
+      "errors": [
+        [
+          "WRONG_PHASE",
+          "This input requires a running match."
+        ],
+        [
+          "WRONG_PHASE",
+          "This input requires a running match."
+        ]
+      ]
+    },
+    {
+      "name": "狙击手",
+      "id": "p8",
+      "shots": 2271,
+      "looks": 1600,
+      "moves": 4543,
+      "errors": []
+    }
+  ],
+  "allWaves": [
+    {
+      "alive": 0,
+      "batches": 3,
+      "number": 1,
+      "planned": 12,
+      "queued": 0,
+      "side": "west",
+      "sides": [
+        "west"
+      ],
+      "spawned": 12,
+      "spawnedBatches": 3,
+      "startsAtMs": 45000
+    },
+    {
+      "alive": 0,
+      "batches": 3,
+      "number": 2,
+      "planned": 12,
+      "queued": 0,
+      "side": "east",
+      "sides": [
+        "east"
+      ],
+      "spawned": 12,
+      "spawnedBatches": 3,
+      "startsAtMs": 110000
+    },
+    {
+      "alive": 0,
+      "batches": 4,
+      "number": 3,
+      "planned": 16,
+      "queued": 0,
+      "side": "west",
+      "sides": [
+        "west"
+      ],
+      "spawned": 16,
+      "spawnedBatches": 4,
+      "startsAtMs": 180000
+    },
+    {
+      "alive": 0,
+      "batches": 5,
+      "number": 4,
+      "planned": 20,
+      "queued": 0,
+      "side": "east",
+      "sides": [
+        "east"
+      ],
+      "spawned": 20,
+      "spawnedBatches": 5,
+      "startsAtMs": 250000
+    },
+    {
+      "alive": 0,
+      "batches": 6,
+      "number": 5,
+      "planned": 24,
+      "queued": 0,
+      "side": "west",
+      "sides": [
+        "west",
+        "east"
+      ],
+      "spawned": 24,
+      "spawnedBatches": 6,
+      "startsAtMs": 325000
+    },
+    {
+      "alive": 0,
+      "batches": 7,
+      "number": 6,
+      "planned": 28,
+      "queued": 0,
+      "side": "west",
+      "sides": [
+        "west",
+        "east"
+      ],
+      "spawned": 28,
+      "spawnedBatches": 7,
+      "startsAtMs": 415000
+    }
+  ],
+  "waveFirst": {
+    "1": {
+      "gameMs": 45000,
+      "videoSeconds": 45.142,
+      "videoTime": "00:45.142",
+      "number": 1
+    },
+    "2": {
+      "gameMs": 110000,
+      "videoSeconds": 110.09,
+      "videoTime": "01:50.090",
+      "number": 2
+    },
+    "3": {
+      "gameMs": 180000,
+      "videoSeconds": 180.137,
+      "videoTime": "03:00.137",
+      "number": 3
+    },
+    "4": {
+      "gameMs": 250000,
+      "videoSeconds": 250.101,
+      "videoTime": "04:10.101",
+      "number": 4
+    },
+    "5": {
+      "gameMs": 325000,
+      "videoSeconds": 325.082,
+      "videoTime": "05:25.082",
+      "number": 5
+    },
+    "6": {
+      "gameMs": 415000,
+      "videoSeconds": 415.095,
+      "videoTime": "06:55.095",
+      "number": 6
+    }
+  },
+  "waveCleared": {
+    "1": {
+      "gameMs": 97100,
+      "videoSeconds": 97.19,
+      "videoTime": "01:37.190",
+      "number": 1
+    },
+    "2": {
+      "gameMs": 132300,
+      "videoSeconds": 132.405,
+      "videoTime": "02:12.405",
+      "number": 2
+    },
+    "3": {
+      "gameMs": 204000,
+      "videoSeconds": 204.103,
+      "videoTime": "03:24.103",
+      "number": 3
+    },
+    "4": {
+      "gameMs": 289800,
+      "videoSeconds": 289.883,
+      "videoTime": "04:49.883",
+      "number": 4
+    },
+    "5": {
+      "gameMs": 369200,
+      "videoSeconds": 369.297,
+      "videoTime": "06:09.297",
+      "number": 5
+    },
+    "6": {
+      "gameMs": 457800,
+      "videoSeconds": 457.893,
+      "videoTime": "07:37.893",
+      "number": 6
+    }
+  },
+  "uniqueCombatFoes": 237,
+  "hitsByKind": {
+    "zombie_runner": 63,
+    "zombie_common": 159,
+    "zombie_brute": 15
+  },
+  "uniqueObservedActiveNear": 237,
+  "firstVisibleNearbyAtMs": 0,
+  "visibleNearbyEmpty": {
+    "lower": {
+      "emptyMs": 102750,
+      "longestEmptyMs": 5950
+    },
+    "upper": {
+      "emptyMs": 114600,
+      "longestEmptyMs": 7800
+    },
+    "knownTicks": 9363
+  },
+  "hostVisibleNearbyEmpty": {
+    "lower": {
+      "emptyMs": 266050,
+      "longestEmptyMs": 21650
+    },
+    "upper": {
+      "emptyMs": 277900,
+      "longestEmptyMs": 75850
+    },
+    "knownTicks": 9363
+  },
+  "maxGlobalActive": 25,
+  "maxObservedTogether": 23,
+  "peakVisibleActiveByPlayer": {
+    "p5": 18,
+    "p6": 20,
+    "p7": 18,
+    "p8": 21
+  },
+  "events": {
+    "shot": 1029,
+    "enemyKilled": 234,
+    "skillCast": 13,
+    "supportClaimed": 4,
+    "doorHit": 1,
+    "levelUp": 32,
+    "searchStarted": 35,
+    "enemySwingMiss": 93,
+    "searchCancelled": 14,
+    "enemyAttack": 13,
+    "skillHealed": 10,
+    "supplyUsed": 18,
+    "revived": 2
+  },
+  "keyEvents": [
+    {
+      "gameMs": 2250,
+      "videoSeconds": 2.31,
+      "videoTime": "00:02.310",
+      "playerId": "p5",
+      "skillId": "commander_supply_crate",
+      "type": "skillCast",
+      "x": 14373.168657043816,
+      "y": 14438.256968798387,
+      "name": "指挥官·主视角"
+    },
+    {
+      "gameMs": 2250,
+      "videoSeconds": 2.31,
+      "videoTime": "00:02.310",
+      "amount": 18,
+      "kind": "ammo_crate",
+      "playerId": "p8",
+      "supportId": "s1",
+      "teamSupplyVouchers": 0,
+      "type": "supportClaimed",
+      "name": "狙击手",
+      "ammoBefore": 22,
+      "ammoAfter": 40,
+      "vouchersAfter": 0
+    },
+    {
+      "gameMs": 3350,
+      "videoSeconds": 3.46,
+      "videoTime": "00:03.460",
+      "amount": 1,
+      "kind": "supply_crate",
+      "playerId": "p7",
+      "supportId": "s2",
+      "teamSupplyVouchers": 1,
+      "type": "supportClaimed",
+      "name": "火力手",
+      "ammoBefore": 62,
+      "ammoAfter": 62,
+      "vouchersAfter": 1
+    },
+    {
+      "gameMs": 4600,
+      "videoSeconds": 4.76,
+      "videoTime": "00:04.760",
+      "attackKind": "melee",
+      "doorId": "garage-door",
+      "enemyId": "e3",
+      "hitsRemaining": 0,
+      "skillId": "zombie_swipe",
+      "type": "doorHit"
+    },
+    {
+      "gameMs": 8850,
+      "videoSeconds": 9.743,
+      "videoTime": "00:09.743",
+      "playerId": "p6",
+      "reason": "damaged",
+      "supplyId": "loading-ammo",
+      "type": "searchCancelled",
+      "name": "卫生员"
+    },
+    {
+      "gameMs": 9900,
+      "videoSeconds": 10.01,
+      "videoTime": "00:10.010",
+      "amount": 24,
+      "playerId": "p6",
+      "skillId": "medic_heal",
+      "targetPlayerId": "p6",
+      "type": "skillHealed",
+      "name": "卫生员",
+      "hpBefore": 81,
+      "hpAfter": 105
+    },
+    {
+      "gameMs": 13150,
+      "videoSeconds": 13.243,
+      "videoTime": "00:13.243",
+      "playerId": "p8",
+      "reason": "out_of_range",
+      "supplyId": "loading-ammo",
+      "type": "searchCancelled",
+      "name": "狙击手"
+    },
+    {
+      "gameMs": 16550,
+      "videoSeconds": 16.843,
+      "videoTime": "00:16.843",
+      "amount": 112,
+      "playerId": "p8",
+      "supplyId": "loading-ammo",
+      "teamSupplyVouchers": 1,
+      "type": "supplyUsed",
+      "usedVoucher": false,
+      "name": "狙击手",
+      "ammoBefore": 29,
+      "ammoAfter": 141,
+      "vouchersAfter": 1
+    },
+    {
+      "gameMs": 22400,
+      "videoSeconds": 22.459,
+      "videoTime": "00:22.459",
+      "playerId": "p5",
+      "reason": "out_of_range",
+      "supplyId": "store-ammo",
+      "type": "searchCancelled",
+      "name": "指挥官·主视角"
+    },
+    {
+      "gameMs": 26550,
+      "videoSeconds": 26.626,
+      "videoTime": "00:26.626",
+      "playerId": "p5",
+      "reason": "damaged",
+      "supplyId": "loading-ammo",
+      "type": "searchCancelled",
+      "name": "指挥官·主视角"
+    },
+    {
+      "gameMs": 27500,
+      "videoSeconds": 27.609,
+      "videoTime": "00:27.609",
+      "playerId": "p7",
+      "targetPlayerId": "p6",
+      "type": "revived",
+      "name": "火力手"
+    },
+    {
+      "gameMs": 29650,
+      "videoSeconds": 29.792,
+      "videoTime": "00:29.792",
+      "playerId": "p7",
+      "reason": "out_of_range",
+      "supplyId": "store-ammo",
+      "type": "searchCancelled",
+      "name": "火力手"
+    },
+    {
+      "gameMs": 30050,
+      "videoSeconds": 30.109,
+      "videoTime": "00:30.109",
+      "amount": 96,
+      "playerId": "p6",
+      "supplyId": "store-ammo",
+      "teamSupplyVouchers": 1,
+      "type": "supplyUsed",
+      "usedVoucher": false,
+      "name": "卫生员",
+      "ammoBefore": 36,
+      "ammoAfter": 132,
+      "vouchersAfter": 1
+    },
+    {
+      "gameMs": 32800,
+      "videoSeconds": 33.126,
+      "videoTime": "00:33.126",
+      "playerId": "p6",
+      "reason": "out_of_range",
+      "supplyId": "pharmacy-medical",
+      "type": "searchCancelled",
+      "name": "卫生员"
+    },
+    {
+      "gameMs": 35200,
+      "videoSeconds": 35.376,
+      "videoTime": "00:35.376",
+      "amount": 112,
+      "playerId": "p7",
+      "supplyId": "loading-ammo",
+      "teamSupplyVouchers": 0,
+      "type": "supplyUsed",
+      "usedVoucher": true,
+      "name": "火力手",
+      "ammoBefore": 38,
+      "ammoAfter": 150,
+      "vouchersAfter": 0
+    },
+    {
+      "gameMs": 40050,
+      "videoSeconds": 40.209,
+      "videoTime": "00:40.209",
+      "amount": 32,
+      "playerId": "p6",
+      "skillId": "medic_heal",
+      "targetPlayerId": "p6",
+      "type": "skillHealed",
+      "name": "卫生员",
+      "hpBefore": 40,
+      "hpAfter": 72
+    },
+    {
+      "gameMs": 64300,
+      "videoSeconds": 64.391,
+      "videoTime": "01:04.391",
+      "playerId": "p6",
+      "reason": "out_of_range",
+      "supplyId": "pharmacy-medical",
+      "type": "searchCancelled",
+      "name": "卫生员"
+    },
+    {
+      "gameMs": 70200,
+      "videoSeconds": 70.474,
+      "videoTime": "01:10.474",
+      "amount": 32,
+      "playerId": "p6",
+      "skillId": "medic_heal",
+      "targetPlayerId": "p6",
+      "type": "skillHealed",
+      "name": "卫生员",
+      "hpBefore": 48,
+      "hpAfter": 80
+    },
+    {
+      "gameMs": 88000,
+      "videoSeconds": 88.074,
+      "videoTime": "01:28.074",
+      "playerId": "p6",
+      "reason": "out_of_range",
+      "supplyId": "pharmacy-medical",
+      "type": "searchCancelled",
+      "name": "卫生员"
+    },
+    {
+      "gameMs": 89700,
+      "videoSeconds": 89.774,
+      "videoTime": "01:29.774",
+      "playerId": "p8",
+      "reason": "out_of_range",
+      "supplyId": "loading-ammo",
+      "type": "searchCancelled",
+      "name": "狙击手"
+    },
+    {
+      "gameMs": 99350,
+      "videoSeconds": 99.44,
+      "videoTime": "01:39.440",
+      "amount": 96,
+      "playerId": "p6",
+      "supplyId": "store-ammo",
+      "teamSupplyVouchers": 0,
+      "type": "supplyUsed",
+      "usedVoucher": false,
+      "name": "卫生员",
+      "ammoBefore": 35,
+      "ammoAfter": 131,
+      "vouchersAfter": 0
+    },
+    {
+      "gameMs": 100250,
+      "videoSeconds": 100.34,
+      "videoTime": "01:40.340",
+      "amount": 25,
+      "playerId": "p6",
+      "skillId": "medic_heal",
+      "targetPlayerId": "p6",
+      "type": "skillHealed",
+      "name": "卫生员",
+      "hpBefore": 112,
+      "hpAfter": 137
+    },
+    {
+      "gameMs": 102600,
+      "videoSeconds": 102.69,
+      "videoTime": "01:42.690",
+      "playerId": "p7",
+      "targetPlayerId": "p5",
+      "type": "revived",
+      "name": "火力手"
+    },
+    {
+      "gameMs": 102800,
+      "videoSeconds": 102.89,
+      "videoTime": "01:42.890",
+      "playerId": "p5",
+      "skillId": "commander_ammo_crate",
+      "type": "skillCast",
+      "x": 14979.41359102249,
+      "y": 14516.017834950697,
+      "name": "指挥官·主视角"
+    },
+    {
+      "gameMs": 107650,
+      "videoSeconds": 107.74,
+      "videoTime": "01:47.740",
+      "playerId": "p5",
+      "skillId": "commander_supply_crate",
+      "type": "skillCast",
+      "x": 14656.34142144819,
+      "y": 15185.012927863536,
+      "name": "指挥官·主视角"
+    },
+    {
+      "gameMs": 115800,
+      "videoSeconds": 115.889,
+      "videoTime": "01:55.889",
+      "playerId": "p7",
+      "reason": "out_of_range",
+      "supplyId": "pharmacy-medical",
+      "type": "searchCancelled",
+      "name": "火力手"
+    },
+    {
+      "gameMs": 117850,
+      "videoSeconds": 117.923,
+      "videoTime": "01:57.923",
+      "amount": 1,
+      "kind": "supply_crate",
+      "playerId": "p8",
+      "supportId": "s4",
+      "teamSupplyVouchers": 1,
+      "type": "supportClaimed",
+      "name": "狙击手",
+      "ammoBefore": 60,
+      "ammoAfter": 60,
+      "vouchersAfter": 1
+    },
+    {
+      "gameMs": 124600,
+      "videoSeconds": 124.672,
+      "videoTime": "02:04.672",
+      "amount": 112,
+      "playerId": "p5",
+      "supplyId": "loading-ammo",
+      "teamSupplyVouchers": 1,
+      "type": "supplyUsed",
+      "usedVoucher": false,
+      "name": "指挥官·主视角",
+      "ammoBefore": 15,
+      "ammoAfter": 127,
+      "vouchersAfter": 1
+    },
+    {
+      "gameMs": 130850,
+      "videoSeconds": 130.922,
+      "videoTime": "02:10.922",
+      "amount": 40,
+      "playerId": "p7",
+      "supplyId": "pharmacy-medical",
+      "teamSupplyVouchers": 1,
+      "type": "supplyUsed",
+      "usedVoucher": false,
+      "name": "火力手",
+      "ammoBefore": 67,
+      "ammoAfter": 67,
+      "vouchersAfter": 1
+    },
+    {
+      "gameMs": 134800,
+      "videoSeconds": 134.872,
+      "videoTime": "02:14.872",
+      "amount": 32,
+      "playerId": "p6",
+      "skillId": "medic_heal",
+      "targetPlayerId": "p5",
+      "type": "skillHealed",
+      "name": "卫生员",
+      "hpBefore": 88,
+      "hpAfter": 120
+    },
+    {
+      "gameMs": 136400,
+      "videoSeconds": 136.505,
+      "videoTime": "02:16.505",
+      "amount": 28,
+      "playerId": "p5",
+      "supplyId": "pharmacy-medical",
+      "teamSupplyVouchers": 0,
+      "type": "supplyUsed",
+      "usedVoucher": true,
+      "name": "指挥官·主视角",
+      "ammoBefore": 122,
+      "ammoAfter": 122,
+      "vouchersAfter": 0
+    },
+    {
+      "gameMs": 138700,
+      "videoSeconds": 138.805,
+      "videoTime": "02:18.805",
+      "playerId": "p8",
+      "reason": "no_voucher",
+      "supplyId": "store-ammo",
+      "type": "searchCancelled",
+      "name": "狙击手"
+    },
+    {
+      "gameMs": 166900,
+      "videoSeconds": 166.987,
+      "videoTime": "02:46.987",
+      "amount": 32,
+      "playerId": "p6",
+      "skillId": "medic_heal",
+      "targetPlayerId": "p7",
+      "type": "skillHealed",
+      "name": "卫生员",
+      "hpBefore": 141,
+      "hpAfter": 173
+    },
+    {
+      "gameMs": 166900,
+      "videoSeconds": 166.987,
+      "videoTime": "02:46.987",
+      "amount": 96,
+      "playerId": "p7",
+      "supplyId": "store-ammo",
+      "teamSupplyVouchers": 0,
+      "type": "supplyUsed",
+      "usedVoucher": false,
+      "name": "火力手",
+      "ammoBefore": 43,
+      "ammoAfter": 139,
+      "vouchersAfter": 0
+    },
+    {
+      "gameMs": 168800,
+      "videoSeconds": 168.871,
+      "videoTime": "02:48.871",
+      "playerId": "p5",
+      "skillId": "commander_ammo_crate",
+      "type": "skillCast",
+      "x": 14198.714701099143,
+      "y": 14895.584978050107,
+      "name": "指挥官·主视角"
+    },
+    {
+      "gameMs": 196950,
+      "videoSeconds": 197.053,
+      "videoTime": "03:17.053",
+      "amount": 24,
+      "playerId": "p6",
+      "skillId": "medic_heal",
+      "targetPlayerId": "p7",
+      "type": "skillHealed",
+      "name": "卫生员",
+      "hpBefore": 149,
+      "hpAfter": 173
+    },
+    {
+      "gameMs": 202950,
+      "videoSeconds": 203.053,
+      "videoTime": "03:23.053",
+      "amount": 112,
+      "playerId": "p8",
+      "supplyId": "loading-ammo",
+      "teamSupplyVouchers": 0,
+      "type": "supplyUsed",
+      "usedVoucher": false,
+      "name": "狙击手",
+      "ammoBefore": 19,
+      "ammoAfter": 131,
+      "vouchersAfter": 0
+    },
+    {
+      "gameMs": 233950,
+      "videoSeconds": 234.035,
+      "videoTime": "03:54.035",
+      "playerId": "p5",
+      "skillId": "commander_ammo_crate",
+      "type": "skillCast",
+      "x": 14756.74068967361,
+      "y": 15192.825959319396,
+      "name": "指挥官·主视角"
+    },
+    {
+      "gameMs": 237950,
+      "videoSeconds": 238.085,
+      "videoTime": "03:58.085",
+      "amount": 24,
+      "playerId": "p7",
+      "supplyId": "pharmacy-medical",
+      "teamSupplyVouchers": 0,
+      "type": "supplyUsed",
+      "usedVoucher": false,
+      "name": "火力手",
+      "ammoBefore": 107,
+      "ammoAfter": 107,
+      "vouchersAfter": 0
+    },
+    {
+      "gameMs": 240400,
+      "videoSeconds": 240.501,
+      "videoTime": "04:00.501",
+      "amount": 1,
+      "kind": "supply_crate",
+      "playerId": "p8",
+      "supportId": "s6",
+      "teamSupplyVouchers": 1,
+      "type": "supportClaimed",
+      "name": "狙击手",
+      "ammoBefore": 117,
+      "ammoAfter": 117,
+      "vouchersAfter": 1
+    },
+    {
+      "gameMs": 258050,
+      "videoSeconds": 258.151,
+      "videoTime": "04:18.151",
+      "amount": 112,
+      "playerId": "p5",
+      "supplyId": "loading-ammo",
+      "teamSupplyVouchers": 0,
+      "type": "supplyUsed",
+      "usedVoucher": true,
+      "name": "指挥官·主视角",
+      "ammoBefore": 40,
+      "ammoAfter": 152,
+      "vouchersAfter": 0
+    },
+    {
+      "gameMs": 261450,
+      "videoSeconds": 261.517,
+      "videoTime": "04:21.517",
+      "amount": 96,
+      "playerId": "p6",
+      "supplyId": "store-ammo",
+      "teamSupplyVouchers": 0,
+      "type": "supplyUsed",
+      "usedVoucher": false,
+      "name": "卫生员",
+      "ammoBefore": 50,
+      "ammoAfter": 146,
+      "vouchersAfter": 0
+    },
+    {
+      "gameMs": 330800,
+      "videoSeconds": 330.915,
+      "videoTime": "05:30.915",
+      "amount": 112,
+      "playerId": "p7",
+      "supplyId": "loading-ammo",
+      "teamSupplyVouchers": 0,
+      "type": "supplyUsed",
+      "usedVoucher": false,
+      "name": "火力手",
+      "ammoBefore": 47,
+      "ammoAfter": 159,
+      "vouchersAfter": 0
+    },
+    {
+      "gameMs": 352750,
+      "videoSeconds": 352.814,
+      "videoTime": "05:52.814",
+      "amount": 96,
+      "playerId": "p8",
+      "supplyId": "store-ammo",
+      "teamSupplyVouchers": 0,
+      "type": "supplyUsed",
+      "usedVoucher": false,
+      "name": "狙击手",
+      "ammoBefore": 48,
+      "ammoAfter": 144,
+      "vouchersAfter": 0
+    },
+    {
+      "gameMs": 375800,
+      "videoSeconds": 375.913,
+      "videoTime": "06:15.913",
+      "amount": 24,
+      "playerId": "p7",
+      "supplyId": "pharmacy-medical",
+      "teamSupplyVouchers": 0,
+      "type": "supplyUsed",
+      "usedVoucher": false,
+      "name": "火力手",
+      "ammoBefore": 125,
+      "ammoAfter": 124,
+      "vouchersAfter": 0
+    },
+    {
+      "gameMs": 380500,
+      "videoSeconds": 380.613,
+      "videoTime": "06:20.613",
+      "amount": 24,
+      "playerId": "p6",
+      "skillId": "medic_heal",
+      "targetPlayerId": "p5",
+      "type": "skillHealed",
+      "name": "卫生员",
+      "hpBefore": 124,
+      "hpAfter": 148
+    },
+    {
+      "gameMs": 409750,
+      "videoSeconds": 409.845,
+      "videoTime": "06:49.845",
+      "amount": 112,
+      "playerId": "p5",
+      "supplyId": "loading-ammo",
+      "teamSupplyVouchers": 0,
+      "type": "supplyUsed",
+      "usedVoucher": false,
+      "name": "指挥官·主视角",
+      "ammoBefore": 0,
+      "ammoAfter": 112,
+      "vouchersAfter": 0
+    },
+    {
+      "gameMs": 428200,
+      "videoSeconds": 428.294,
+      "videoTime": "07:08.294",
+      "amount": 32,
+      "playerId": "p6",
+      "skillId": "medic_heal",
+      "targetPlayerId": "p5",
+      "type": "skillHealed",
+      "name": "卫生员",
+      "hpBefore": 44,
+      "hpAfter": 76
+    },
+    {
+      "gameMs": 436150,
+      "videoSeconds": 436.228,
+      "videoTime": "07:16.228",
+      "amount": 96,
+      "playerId": "p6",
+      "supplyId": "store-ammo",
+      "teamSupplyVouchers": 0,
+      "type": "supplyUsed",
+      "usedVoucher": false,
+      "name": "卫生员",
+      "ammoBefore": 19,
+      "ammoAfter": 114,
+      "vouchersAfter": 0
+    },
+    {
+      "gameMs": 452400,
+      "videoSeconds": 452.477,
+      "videoTime": "07:32.477",
+      "playerId": "p8",
+      "reason": "out_of_range",
+      "supplyId": "pharmacy-medical",
+      "type": "searchCancelled",
+      "name": "狙击手"
+    },
+    {
+      "gameMs": 458050,
+      "videoSeconds": 458.127,
+      "videoTime": "07:38.127",
+      "playerId": "p5",
+      "reason": "out_of_range",
+      "supplyId": "pharmacy-medical",
+      "type": "searchCancelled",
+      "name": "指挥官·主视角"
+    },
+    {
+      "gameMs": 458200,
+      "videoSeconds": 458.277,
+      "videoTime": "07:38.277",
+      "amount": 24,
+      "playerId": "p6",
+      "skillId": "medic_heal",
+      "targetPlayerId": "p6",
+      "type": "skillHealed",
+      "name": "卫生员",
+      "hpBefore": 129,
+      "hpAfter": 153
+    },
+    {
+      "gameMs": 463800,
+      "videoSeconds": 463.893,
+      "videoTime": "07:43.893",
+      "amount": 40,
+      "playerId": "p5",
+      "supplyId": "pharmacy-medical",
+      "teamSupplyVouchers": 0,
+      "type": "supplyUsed",
+      "usedVoucher": false,
+      "name": "指挥官·主视角",
+      "ammoBefore": 51,
+      "ammoAfter": 51,
+      "vouchersAfter": 0
+    },
+    {
+      "gameMs": 463800,
+      "videoSeconds": 463.893,
+      "videoTime": "07:43.893",
+      "playerId": "p8",
+      "reason": "taken",
+      "supplyId": "pharmacy-medical",
+      "type": "searchCancelled",
+      "name": "狙击手"
+    }
+  ],
+  "gateCrossings": [
+    {
+      "gameMs": 6750,
+      "videoSeconds": 6.81,
+      "videoTime": "00:06.810",
+      "before": [
+        14653.128,
+        14464.801
+      ],
+      "after": [
+        14665.783,
+        14466.972
+      ]
+    }
+  ],
+  "stationaryLooks": [
+    {
+      "gameMs": 1900,
+      "videoSeconds": 2.01,
+      "videoTime": "00:02.010",
+      "x": 14373.169,
+      "y": 14438.257,
+      "ammo": 40
+    },
+    {
+      "gameMs": 21450,
+      "videoSeconds": 21.543,
+      "videoTime": "00:21.543",
+      "x": 14226.986,
+      "y": 14715.575,
+      "ammo": 36
+    },
+    {
+      "gameMs": 21800,
+      "videoSeconds": 21.893,
+      "videoTime": "00:21.893",
+      "x": 14290.591,
+      "y": 14715.155,
+      "ammo": 35
+    },
+    {
+      "gameMs": 112250,
+      "videoSeconds": 112.356,
+      "videoTime": "01:52.356",
+      "x": 14291.133,
+      "y": 14744.61,
+      "ammo": 24
+    },
+    {
+      "gameMs": 119700,
+      "videoSeconds": 119.806,
+      "videoTime": "01:59.806",
+      "x": 14974.092,
+      "y": 14528.439,
+      "ammo": 18
+    },
+    {
+      "gameMs": 367700,
+      "videoSeconds": 367.797,
+      "videoTime": "06:07.797",
+      "x": 14977.61,
+      "y": 14487.384,
+      "ammo": 16
+    },
+    {
+      "gameMs": 368300,
+      "videoSeconds": 368.397,
+      "videoTime": "06:08.397",
+      "x": 14977.61,
+      "y": 14487.384,
+      "ammo": 16
+    },
+    {
+      "gameMs": 377300,
+      "videoSeconds": 377.396,
+      "videoTime": "06:17.396",
+      "x": 14268.084,
+      "y": 14697.729,
+      "ammo": 11
+    },
+    {
+      "gameMs": 378400,
+      "videoSeconds": 378.513,
+      "videoTime": "06:18.513",
+      "x": 14345.172,
+      "y": 14699.623,
+      "ammo": 10
+    },
+    {
+      "gameMs": 378700,
+      "videoSeconds": 378.813,
+      "videoTime": "06:18.813",
+      "x": 14385.621,
+      "y": 14706.563,
+      "ammo": 10
+    },
+    {
+      "gameMs": 400950,
+      "videoSeconds": 401.045,
+      "videoTime": "06:41.045",
+      "x": 14276.124,
+      "y": 14774.176,
+      "ammo": 0
+    },
+    {
+      "gameMs": 406650,
+      "videoSeconds": 406.729,
+      "videoTime": "06:46.729",
+      "x": 14934.812,
+      "y": 14552.279,
+      "ammo": 0
+    }
+  ],
+  "hostCombatHighlights": [
+    {
+      "gameMs": 262700,
+      "videoSeconds": 262.784,
+      "videoTime": "04:22.784",
+      "events": 9,
+      "maxVisiblePlayers": 3,
+      "maxVisibleEnemies": 4
+    },
+    {
+      "gameMs": 456450,
+      "videoSeconds": 456.527,
+      "videoTime": "07:36.527",
+      "events": 7,
+      "maxVisiblePlayers": 3,
+      "maxVisibleEnemies": 2
+    },
+    {
+      "gameMs": 21050,
+      "videoSeconds": 21.126,
+      "videoTime": "00:21.126",
+      "events": 7,
+      "maxVisiblePlayers": 3,
+      "maxVisibleEnemies": 18
+    },
+    {
+      "gameMs": 116100,
+      "videoSeconds": 116.189,
+      "videoTime": "01:56.189",
+      "events": 5,
+      "maxVisiblePlayers": 4,
+      "maxVisibleEnemies": 4
+    },
+    {
+      "gameMs": 425300,
+      "videoSeconds": 425.395,
+      "videoTime": "07:05.395",
+      "events": 4,
+      "maxVisiblePlayers": 2,
+      "maxVisibleEnemies": 3
+    }
+  ],
+  "hostSearches": [
+    {
+      "gameMs": 124600,
+      "videoSeconds": 124.672,
+      "videoTime": "02:04.672",
+      "amount": 112,
+      "playerId": "p5",
+      "supplyId": "loading-ammo",
+      "teamSupplyVouchers": 1,
+      "type": "supplyUsed",
+      "usedVoucher": false,
+      "name": "指挥官·主视角",
+      "ammoBefore": 15,
+      "ammoAfter": 127,
+      "vouchersAfter": 1
+    },
+    {
+      "gameMs": 136400,
+      "videoSeconds": 136.505,
+      "videoTime": "02:16.505",
+      "amount": 28,
+      "playerId": "p5",
+      "supplyId": "pharmacy-medical",
+      "teamSupplyVouchers": 0,
+      "type": "supplyUsed",
+      "usedVoucher": true,
+      "name": "指挥官·主视角",
+      "ammoBefore": 122,
+      "ammoAfter": 122,
+      "vouchersAfter": 0
+    },
+    {
+      "gameMs": 258050,
+      "videoSeconds": 258.151,
+      "videoTime": "04:18.151",
+      "amount": 112,
+      "playerId": "p5",
+      "supplyId": "loading-ammo",
+      "teamSupplyVouchers": 0,
+      "type": "supplyUsed",
+      "usedVoucher": true,
+      "name": "指挥官·主视角",
+      "ammoBefore": 40,
+      "ammoAfter": 152,
+      "vouchersAfter": 0
+    },
+    {
+      "gameMs": 409750,
+      "videoSeconds": 409.845,
+      "videoTime": "06:49.845",
+      "amount": 112,
+      "playerId": "p5",
+      "supplyId": "loading-ammo",
+      "teamSupplyVouchers": 0,
+      "type": "supplyUsed",
+      "usedVoucher": false,
+      "name": "指挥官·主视角",
+      "ammoBefore": 0,
+      "ammoAfter": 112,
+      "vouchersAfter": 0
+    },
+    {
+      "gameMs": 463800,
+      "videoSeconds": 463.893,
+      "videoTime": "07:43.893",
+      "amount": 40,
+      "playerId": "p5",
+      "supplyId": "pharmacy-medical",
+      "teamSupplyVouchers": 0,
+      "type": "supplyUsed",
+      "usedVoucher": false,
+      "name": "指挥官·主视角",
+      "ammoBefore": 51,
+      "ammoAfter": 51,
+      "vouchersAfter": 0
+    }
+  ],
+  "visibleHostHits": [
+    {
+      "gameMs": 4550,
+      "videoSeconds": 4.76,
+      "videoTime": "00:04.760",
+      "id": "e17",
+      "kindId": "zombie_common",
+      "visibleTeam": 3,
+      "damage": 28
+    },
+    {
+      "gameMs": 18200,
+      "videoSeconds": 18.476,
+      "videoTime": "00:18.476",
+      "id": "e16",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 28
+    },
+    {
+      "gameMs": 21050,
+      "videoSeconds": 21.126,
+      "videoTime": "00:21.126",
+      "id": "e37",
+      "kindId": "zombie_runner",
+      "visibleTeam": 2,
+      "damage": 28
+    },
+    {
+      "gameMs": 22500,
+      "videoSeconds": 22.626,
+      "videoTime": "00:22.626",
+      "id": "e24",
+      "kindId": "zombie_common",
+      "visibleTeam": 3,
+      "damage": 28
+    },
+    {
+      "gameMs": 23600,
+      "videoSeconds": 23.643,
+      "videoTime": "00:23.643",
+      "id": "e35",
+      "kindId": "zombie_runner",
+      "visibleTeam": 3,
+      "damage": 28
+    },
+    {
+      "gameMs": 24550,
+      "videoSeconds": 24.593,
+      "videoTime": "00:24.593",
+      "id": "e38",
+      "kindId": "zombie_runner",
+      "visibleTeam": 3,
+      "damage": 28
+    },
+    {
+      "gameMs": 102950,
+      "videoSeconds": 103.04,
+      "videoTime": "01:43.040",
+      "id": "e193",
+      "kindId": "zombie_common",
+      "visibleTeam": 2,
+      "damage": 31
+    },
+    {
+      "gameMs": 106000,
+      "videoSeconds": 106.073,
+      "videoTime": "01:46.073",
+      "id": "e184",
+      "kindId": "zombie_common",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 111100,
+      "videoSeconds": 111.189,
+      "videoTime": "01:51.189",
+      "id": "e195",
+      "kindId": "zombie_common",
+      "visibleTeam": 4,
+      "damage": 38
+    },
+    {
+      "gameMs": 112450,
+      "videoSeconds": 112.539,
+      "videoTime": "01:52.539",
+      "id": "e198",
+      "kindId": "zombie_common",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 114850,
+      "videoSeconds": 114.939,
+      "videoTime": "01:54.939",
+      "id": "e197",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 115400,
+      "videoSeconds": 115.489,
+      "videoTime": "01:55.489",
+      "id": "e198",
+      "kindId": "zombie_common",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 116100,
+      "videoSeconds": 116.189,
+      "videoTime": "01:56.189",
+      "id": "e197",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 121450,
+      "videoSeconds": 121.522,
+      "videoTime": "02:01.522",
+      "id": "e202",
+      "kindId": "zombie_runner",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 139400,
+      "videoSeconds": 139.522,
+      "videoTime": "02:19.522",
+      "id": "e212",
+      "kindId": "zombie_runner",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 168550,
+      "videoSeconds": 168.621,
+      "videoTime": "02:48.621",
+      "id": "e218",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 172050,
+      "videoSeconds": 172.171,
+      "videoTime": "02:52.171",
+      "id": "e219",
+      "kindId": "zombie_runner",
+      "visibleTeam": 3,
+      "damage": 38
+    },
+    {
+      "gameMs": 185000,
+      "videoSeconds": 185.087,
+      "videoTime": "03:05.087",
+      "id": "e223",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 188250,
+      "videoSeconds": 188.337,
+      "videoTime": "03:08.337",
+      "id": "e227",
+      "kindId": "zombie_runner",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 189750,
+      "videoSeconds": 189.82,
+      "videoTime": "03:09.820",
+      "id": "e224",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 207650,
+      "videoSeconds": 207.753,
+      "videoTime": "03:27.753",
+      "id": "e240",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 222350,
+      "videoSeconds": 222.469,
+      "videoTime": "03:42.469",
+      "id": "e243",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 241000,
+      "videoSeconds": 241.118,
+      "videoTime": "04:01.118",
+      "id": "e246",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 250550,
+      "videoSeconds": 250.634,
+      "videoTime": "04:10.634",
+      "id": "e252",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 252800,
+      "videoSeconds": 252.884,
+      "videoTime": "04:12.884",
+      "id": "e252",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 258300,
+      "videoSeconds": 258.367,
+      "videoTime": "04:18.367",
+      "id": "e251",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 259400,
+      "videoSeconds": 259.501,
+      "videoTime": "04:19.501",
+      "id": "e259",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 261050,
+      "videoSeconds": 261.117,
+      "videoTime": "04:21.117",
+      "id": "e251",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 261600,
+      "videoSeconds": 261.801,
+      "videoTime": "04:21.801",
+      "id": "e255",
+      "kindId": "zombie_common",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 262150,
+      "videoSeconds": 262.234,
+      "videoTime": "04:22.234",
+      "id": "e259",
+      "kindId": "zombie_common",
+      "visibleTeam": 3,
+      "damage": 38
+    },
+    {
+      "gameMs": 262700,
+      "videoSeconds": 262.784,
+      "videoTime": "04:22.784",
+      "id": "e257",
+      "kindId": "zombie_brute",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 263800,
+      "videoSeconds": 263.884,
+      "videoTime": "04:23.884",
+      "id": "e257",
+      "kindId": "zombie_brute",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 264800,
+      "videoSeconds": 264.884,
+      "videoTime": "04:24.884",
+      "id": "e264",
+      "kindId": "zombie_common",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 265350,
+      "videoSeconds": 265.434,
+      "videoTime": "04:25.434",
+      "id": "e264",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 293900,
+      "videoSeconds": 294.083,
+      "videoTime": "04:54.083",
+      "id": "e274",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 294450,
+      "videoSeconds": 294.549,
+      "videoTime": "04:54.549",
+      "id": "e275",
+      "kindId": "zombie_runner",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 298200,
+      "videoSeconds": 298.249,
+      "videoTime": "04:58.249",
+      "id": "e277",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 320050,
+      "videoSeconds": 320.115,
+      "videoTime": "05:20.115",
+      "id": "e281",
+      "kindId": "zombie_common",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 332450,
+      "videoSeconds": 332.565,
+      "videoTime": "05:32.565",
+      "id": "e287",
+      "kindId": "zombie_runner",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 338550,
+      "videoSeconds": 338.864,
+      "videoTime": "05:38.864",
+      "id": "e291",
+      "kindId": "zombie_common",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 340150,
+      "videoSeconds": 340.248,
+      "videoTime": "05:40.248",
+      "id": "e293",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 342900,
+      "videoSeconds": 343.014,
+      "videoTime": "05:43.014",
+      "id": "e291",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 344000,
+      "videoSeconds": 344.114,
+      "videoTime": "05:44.114",
+      "id": "e293",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 352250,
+      "videoSeconds": 352.331,
+      "videoTime": "05:52.331",
+      "id": "e304",
+      "kindId": "zombie_runner",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 358100,
+      "videoSeconds": 358.68,
+      "videoTime": "05:58.680",
+      "id": "e5",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 359200,
+      "videoSeconds": 359.464,
+      "videoTime": "05:59.464",
+      "id": "e5",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 361400,
+      "videoSeconds": 361.48,
+      "videoTime": "06:01.480",
+      "id": "e296",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 364150,
+      "videoSeconds": 364.23,
+      "videoTime": "06:04.230",
+      "id": "e297",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 368650,
+      "videoSeconds": 368.73,
+      "videoTime": "06:08.730",
+      "id": "e308",
+      "kindId": "zombie_runner",
+      "visibleTeam": 4,
+      "damage": 38
+    },
+    {
+      "gameMs": 369200,
+      "videoSeconds": 369.297,
+      "videoTime": "06:09.297",
+      "id": "e308",
+      "kindId": "zombie_runner",
+      "visibleTeam": 3,
+      "damage": 38
+    },
+    {
+      "gameMs": 369750,
+      "videoSeconds": 369.813,
+      "videoTime": "06:09.813",
+      "id": "e31",
+      "kindId": "zombie_runner",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 380700,
+      "videoSeconds": 380.796,
+      "videoTime": "06:20.796",
+      "id": "e316",
+      "kindId": "zombie_common",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 395600,
+      "videoSeconds": 395.679,
+      "videoTime": "06:35.679",
+      "id": "e320",
+      "kindId": "zombie_brute",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 396150,
+      "videoSeconds": 396.246,
+      "videoTime": "06:36.246",
+      "id": "e321",
+      "kindId": "zombie_runner",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 409850,
+      "videoSeconds": 409.928,
+      "videoTime": "06:49.928",
+      "id": "e325",
+      "kindId": "zombie_runner",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 422450,
+      "videoSeconds": 422.545,
+      "videoTime": "07:02.545",
+      "id": "e334",
+      "kindId": "zombie_common",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 424100,
+      "videoSeconds": 424.161,
+      "videoTime": "07:04.161",
+      "id": "e335",
+      "kindId": "zombie_common",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 424750,
+      "videoSeconds": 424.861,
+      "videoTime": "07:04.861",
+      "id": "e335",
+      "kindId": "zombie_common",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 425300,
+      "videoSeconds": 425.395,
+      "videoTime": "07:05.395",
+      "id": "e330",
+      "kindId": "zombie_runner",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 430800,
+      "videoSeconds": 431.161,
+      "videoTime": "07:11.161",
+      "id": "e337",
+      "kindId": "zombie_runner",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 431900,
+      "videoSeconds": 431.978,
+      "videoTime": "07:11.978",
+      "id": "e340",
+      "kindId": "zombie_common",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 433000,
+      "videoSeconds": 433.111,
+      "videoTime": "07:13.111",
+      "id": "e338",
+      "kindId": "zombie_runner",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 439000,
+      "videoSeconds": 439.094,
+      "videoTime": "07:19.094",
+      "id": "e341",
+      "kindId": "zombie_brute",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 446550,
+      "videoSeconds": 446.627,
+      "videoTime": "07:26.627",
+      "id": "e355",
+      "kindId": "zombie_brute",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 447700,
+      "videoSeconds": 447.777,
+      "videoTime": "07:27.777",
+      "id": "e355",
+      "kindId": "zombie_brute",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 451750,
+      "videoSeconds": 451.827,
+      "videoTime": "07:31.827",
+      "id": "e354",
+      "kindId": "zombie_brute",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 452950,
+      "videoSeconds": 453.044,
+      "videoTime": "07:33.044",
+      "id": "e353",
+      "kindId": "zombie_brute",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 455900,
+      "videoSeconds": 455.993,
+      "videoTime": "07:35.993",
+      "id": "e353",
+      "kindId": "zombie_brute",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 456450,
+      "videoSeconds": 456.527,
+      "videoTime": "07:36.527",
+      "id": "e353",
+      "kindId": "zombie_brute",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 457000,
+      "videoSeconds": 457.093,
+      "videoTime": "07:37.093",
+      "id": "e353",
+      "kindId": "zombie_brute",
+      "visibleTeam": 2,
+      "damage": 38
+    },
+    {
+      "gameMs": 457550,
+      "videoSeconds": 457.627,
+      "videoTime": "07:37.627",
+      "id": "e353",
+      "kindId": "zombie_brute",
+      "visibleTeam": 3,
+      "damage": 38
+    },
+    {
+      "gameMs": 460300,
+      "videoSeconds": 460.377,
+      "videoTime": "07:40.377",
+      "id": "e358",
+      "kindId": "zombie_common",
+      "visibleTeam": 3,
+      "damage": 38
+    },
+    {
+      "gameMs": 466700,
+      "videoSeconds": 466.776,
+      "videoTime": "07:46.776",
+      "id": "e361",
+      "kindId": "zombie_brute",
+      "visibleTeam": 1,
+      "damage": 38
+    },
+    {
+      "gameMs": 467600,
+      "videoSeconds": 467.676,
+      "videoTime": "07:47.676",
+      "id": "e361",
+      "kindId": "zombie_brute",
+      "visibleTeam": 1,
+      "damage": 38
+    }
+  ]
+}

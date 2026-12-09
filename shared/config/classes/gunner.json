@@ -1,0 +1,13 @@
+{
+  "id": "gunner",
+  "name": "火力手",
+  "description": "用连续命中的减速守住近处街口，给队友留出转移时间。",
+  "maxHp": 125,
+  "moveSpeed": 240,
+  "visionRange": 520,
+  "startingAmmo": 66,
+  "skillIds": [
+    "gunner_lmg",
+    "gunner_suppress"
+  ]
+}

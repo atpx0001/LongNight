@@ -1,0 +1,13 @@
+{
+  "id": "commander_rifle",
+  "name": "勤务步枪",
+  "description": "在中线点射掩护队友领取补给与换位。",
+  "kind": "active",
+  "effectType": "hitscanShot",
+  "params": {
+    "damage": 28,
+    "ammoCost": 1,
+    "range": 650,
+    "cooldownMs": 550
+  }
+}

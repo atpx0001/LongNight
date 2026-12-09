@@ -1,0 +1,13 @@
+{
+  "id": "engineer",
+  "name": "工程兵",
+  "description": "在来敌必经处布置临时减速装置，给队伍搜点和转移留出距离。",
+  "maxHp": 115,
+  "moveSpeed": 240,
+  "visionRange": 480,
+  "startingAmmo": 54,
+  "skillIds": [
+    "engineer_smg",
+    "engineer_slow_device"
+  ]
+}

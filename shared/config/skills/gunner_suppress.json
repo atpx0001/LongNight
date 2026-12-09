@@ -1,0 +1,11 @@
+{
+  "id": "gunner_suppress",
+  "name": "压制",
+  "description": "命中使敌人短暂减速，连续命中刷新减速时间。",
+  "kind": "passive",
+  "effectType": "slowOnHit",
+  "params": {
+    "durationMs": 1200,
+    "speedMultiplier": 0.6
+  }
+}

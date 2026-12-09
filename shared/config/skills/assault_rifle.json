@@ -1,0 +1,13 @@
+{
+  "id": "assault_rifle",
+  "name": "突击步枪",
+  "description": "按住射击键，沿当前瞄准方向连续开火。",
+  "kind": "active",
+  "effectType": "hitscanShot",
+  "params": {
+    "damage": 30,
+    "ammoCost": 1,
+    "range": 620,
+    "cooldownMs": 400
+  }
+}

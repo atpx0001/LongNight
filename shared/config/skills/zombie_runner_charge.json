@@ -1,0 +1,16 @@
+{
+  "id": "zombie_runner_charge",
+  "name": "冲锋",
+  "description": "锁定地面危险线，预警后沿旧线冲锋。横移可避开，墙和关闭的门能阻断冲锋。",
+  "kind": "active",
+  "effectType": "chargeAttack",
+  "params": {
+    "damage": 24,
+    "windupMs": 650,
+    "recoveryMs": 4000,
+    "triggerRange": 300,
+    "length": 300,
+    "speed": 540,
+    "hitRadius": 28
+  }
+}

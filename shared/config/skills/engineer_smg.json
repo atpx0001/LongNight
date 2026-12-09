@@ -1,0 +1,13 @@
+{
+  "id": "engineer_smg",
+  "name": "工程冲锋枪",
+  "description": "用近中距离短点射守住装置和墙角。",
+  "kind": "active",
+  "effectType": "hitscanShot",
+  "params": {
+    "damage": 25,
+    "ammoCost": 1,
+    "range": 460,
+    "cooldownMs": 350
+  }
+}

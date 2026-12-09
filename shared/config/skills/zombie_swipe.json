@@ -1,0 +1,14 @@
+{
+  "id": "zombie_swipe",
+  "name": "挥抓",
+  "description": "抬手蓄势后挥抓近处的目标，也能抓坏关闭的卷帘门。",
+  "kind": "active",
+  "effectType": "meleeSwing",
+  "params": {
+    "damage": 24,
+    "range": 56,
+    "windupMs": 600,
+    "cooldownMs": 1200,
+    "doorHits": 1
+  }
+}

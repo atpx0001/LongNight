@@ -1,0 +1,533 @@
+{
+  "version": 1,
+  "assetRoot": "art/v2",
+  "defaultScale": 1,
+  "actorCell": [
+    128,
+    80
+  ],
+  "actorAnchor": [
+    64,
+    64
+  ],
+  "directions": {
+    "FL": {
+      "row": 0,
+      "mirrorX": false
+    },
+    "BL": {
+      "row": 1,
+      "mirrorX": false
+    },
+    "FR": {
+      "row": 0,
+      "mirrorX": true
+    },
+    "BR": {
+      "row": 1,
+      "mirrorX": true
+    }
+  },
+  "classes": {
+    "medic": {
+      "walk": {
+        "path": "sprites/anim/medic-walk.png",
+        "size": [
+          512,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "loop": true
+      },
+      "fire": {
+        "path": "sprites/anim/medic-fire.png",
+        "size": [
+          256,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1
+        ],
+        "loop": false,
+        "muzzleFirstFrame": {
+          "FL": [
+            39,
+            38
+          ],
+          "BL": [
+            39,
+            35
+          ]
+        }
+      },
+      "downed": {
+        "path": "sprites/anim/medic-downed.png",
+        "size": [
+          128,
+          80
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0
+        ],
+        "loop": false,
+        "rows": {
+          "FL": 0,
+          "BL": 0,
+          "FR": 0,
+          "BR": 0
+        }
+      },
+      "support": {
+        "path": "sprites/anim/medic-support.png",
+        "size": [
+          384,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1,
+          2
+        ],
+        "loop": false
+      },
+      "static": {
+        "path": "sprites/medic.png",
+        "size": [
+          512,
+          768
+        ],
+        "anchor": [
+          256,
+          700
+        ],
+        "scale": 0.2
+      }
+    },
+    "engineer": {
+      "walk": {
+        "path": "sprites/anim/engineer-walk.png",
+        "size": [
+          512,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "loop": true
+      },
+      "fire": {
+        "path": "sprites/anim/engineer-fire.png",
+        "size": [
+          256,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1
+        ],
+        "loop": false,
+        "muzzleFirstFrame": {
+          "FL": [
+            43,
+            40
+          ],
+          "BL": [
+            43,
+            37
+          ]
+        }
+      },
+      "downed": {
+        "path": "sprites/anim/engineer-downed.png",
+        "size": [
+          128,
+          80
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0
+        ],
+        "loop": false,
+        "rows": {
+          "FL": 0,
+          "BL": 0,
+          "FR": 0,
+          "BR": 0
+        }
+      },
+      "support": {
+        "path": "sprites/anim/engineer-support.png",
+        "size": [
+          384,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1,
+          2
+        ],
+        "loop": false
+      },
+      "static": {
+        "path": "sprites/engineer.png",
+        "size": [
+          512,
+          768
+        ],
+        "anchor": [
+          256,
+          700
+        ],
+        "scale": 0.2
+      }
+    },
+    "commander": {
+      "walk": {
+        "path": "sprites/anim/commander-walk.png",
+        "size": [
+          512,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "loop": true
+      },
+      "fire": {
+        "path": "sprites/anim/commander-fire.png",
+        "size": [
+          256,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1
+        ],
+        "loop": false,
+        "muzzleFirstFrame": {
+          "FL": [
+            33,
+            37
+          ],
+          "BL": [
+            33,
+            34
+          ]
+        }
+      },
+      "downed": {
+        "path": "sprites/anim/commander-downed.png",
+        "size": [
+          128,
+          80
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0
+        ],
+        "loop": false,
+        "rows": {
+          "FL": 0,
+          "BL": 0,
+          "FR": 0,
+          "BR": 0
+        }
+      },
+      "support": {
+        "path": "sprites/anim/commander-support.png",
+        "size": [
+          384,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1,
+          2
+        ],
+        "loop": false
+      },
+      "static": {
+        "path": "sprites/commander.png",
+        "size": [
+          512,
+          768
+        ],
+        "anchor": [
+          256,
+          700
+        ],
+        "scale": 0.2
+      }
+    }
+  },
+  "objects": {
+    "ammo_crate": {
+      "path": "scene/commander-ammo.png",
+      "size": [
+        120,
+        40
+      ],
+      "cell": [
+        40,
+        40
+      ],
+      "anchor": [
+        20,
+        32
+      ],
+      "states": {
+        "waiting": 0,
+        "available": 1,
+        "claimed": 2
+      }
+    },
+    "supply_crate": {
+      "path": "scene/commander-supplies.png",
+      "size": [
+        120,
+        40
+      ],
+      "cell": [
+        40,
+        40
+      ],
+      "anchor": [
+        20,
+        32
+      ],
+      "states": {
+        "waiting": 0,
+        "available": 1,
+        "claimed": 2
+      }
+    },
+    "slow_field": {
+      "path": "scene/engineer-device.png",
+      "size": [
+        120,
+        40
+      ],
+      "cell": [
+        40,
+        40
+      ],
+      "anchor": [
+        20,
+        32
+      ],
+      "states": {
+        "waiting": 0,
+        "available": 1,
+        "expired": 2
+      }
+    }
+  },
+  "fx": {
+    "heal": {
+      "path": "fx/medic-heal.png",
+      "size": [
+        144,
+        48
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        42
+      ],
+      "frames": [
+        0,
+        1,
+        2
+      ]
+    },
+    "slow_field_range": {
+      "path": "fx/engineer-range.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "radiusPx": 30,
+      "space": "world"
+    }
+  },
+  "hud": {
+    "path": "ui/support-class-icons.png",
+    "size": [
+      256,
+      32
+    ],
+    "cell": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "icons": {
+      "heal": 0,
+      "slow_field": 1,
+      "ammo_crate": 2,
+      "supply_crate": 3,
+      "voucher": 4,
+      "ready": 5,
+      "waiting": 6,
+      "claimed": 7
+    }
+  },
+  "skillVisuals": {
+    "medic_heal": {
+      "actor": "medic",
+      "clip": "support",
+      "icon": "heal",
+      "fx": "heal"
+    },
+    "engineer_slow_device": {
+      "actor": "engineer",
+      "clip": "support",
+      "icon": "slow_field",
+      "object": "slow_field",
+      "fx": "slow_field_range"
+    },
+    "commander_ammo_crate": {
+      "actor": "commander",
+      "clip": "support",
+      "icon": "ammo_crate",
+      "object": "ammo_crate"
+    },
+    "commander_supply_crate": {
+      "actor": "commander",
+      "clip": "support",
+      "icon": "supply_crate",
+      "object": "supply_crate"
+    },
+    "medic_carbine": {
+      "actor": "medic",
+      "clip": "fire",
+      "reuseFx": "fx/muzzle-flash.png"
+    },
+    "engineer_smg": {
+      "actor": "engineer",
+      "clip": "fire",
+      "reuseFx": "fx/muzzle-flash.png"
+    },
+    "commander_rifle": {
+      "actor": "commander",
+      "clip": "fire",
+      "reuseFx": "fx/muzzle-flash.png"
+    }
+  }
+}

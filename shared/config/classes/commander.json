@@ -1,0 +1,14 @@
+{
+  "id": "commander",
+  "name": "指挥官",
+  "description": "分别呼叫弹药箱和战地物资箱，安排队友拿弹或用补给券追加一次搜索。",
+  "maxHp": 100,
+  "moveSpeed": 240,
+  "visionRange": 730,
+  "startingAmmo": 42,
+  "skillIds": [
+    "commander_rifle",
+    "commander_ammo_crate",
+    "commander_supply_crate"
+  ]
+}

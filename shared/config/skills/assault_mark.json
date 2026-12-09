@@ -1,0 +1,11 @@
+{
+  "id": "assault_mark",
+  "name": "标记",
+  "description": "射击命中后短暂标记敌人。另一名队友的下一发命中消耗标记并造成额外伤害。",
+  "kind": "passive",
+  "effectType": "markOnHit",
+  "params": {
+    "durationMs": 2500,
+    "bonusDamage": 18
+  }
+}

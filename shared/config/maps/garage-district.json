@@ -1,0 +1,309 @@
+{
+  "id": "garage-district",
+  "name": "停电街区",
+  "description": "以车库为中心连接商店、药店、装卸区与外围街口。地面按固定世界坐标铺设。",
+  "grid": {
+    "columns": 300,
+    "rows": 300,
+    "tileSize": 96,
+    "chunkSize": 16
+  },
+  "garage": {
+    "id": "garage",
+    "x": 14264,
+    "y": 14296,
+    "width": 400,
+    "height": 300
+  },
+  "door": {
+    "id": "garage-door",
+    "x": 14264,
+    "y": 14378,
+    "width": 20,
+    "height": 116
+  },
+  "passages": [
+    {
+      "id": "garage-east-passage",
+      "x": 14644,
+      "y": 14396,
+      "width": 20,
+      "height": 104
+    }
+  ],
+  "playerSpawn": {
+    "x": 14464,
+    "y": 14436,
+    "spacing": 120,
+    "fullRoomSpacing": 96
+  },
+  "playerRadius": 18,
+  "enemyRadius": 16,
+  "walls": [
+    {
+      "id": "garage-north",
+      "x": 14264,
+      "y": 14296,
+      "width": 400,
+      "height": 20
+    },
+    {
+      "id": "garage-south",
+      "x": 14264,
+      "y": 14576,
+      "width": 400,
+      "height": 20
+    },
+    {
+      "id": "garage-west-north",
+      "x": 14264,
+      "y": 14316,
+      "width": 20,
+      "height": 62
+    },
+    {
+      "id": "garage-west-south",
+      "x": 14264,
+      "y": 14494,
+      "width": 20,
+      "height": 82
+    },
+    {
+      "id": "garage-east-north",
+      "x": 14644,
+      "y": 14316,
+      "width": 20,
+      "height": 80
+    },
+    {
+      "id": "garage-east-south",
+      "x": 14644,
+      "y": 14500,
+      "width": 20,
+      "height": 76
+    },
+    {
+      "id": "store-block",
+      "x": 13899,
+      "y": 14716,
+      "width": 250,
+      "height": 255
+    },
+    {
+      "id": "pharmacy-block",
+      "x": 14534,
+      "y": 14836,
+      "width": 240,
+      "height": 210
+    },
+    {
+      "id": "warehouse",
+      "x": 14944,
+      "y": 14186,
+      "width": 270,
+      "height": 220
+    },
+    {
+      "id": "north-block",
+      "x": 13554,
+      "y": 14061,
+      "width": 370,
+      "height": 235
+    },
+    {
+      "id": "landmark-north-depot",
+      "x": 16128,
+      "y": 6432,
+      "width": 288,
+      "height": 192
+    },
+    {
+      "id": "landmark-northwest",
+      "x": 9984,
+      "y": 9696,
+      "width": 288,
+      "height": 192
+    },
+    {
+      "id": "landmark-northeast",
+      "x": 21024,
+      "y": 9600,
+      "width": 288,
+      "height": 192
+    },
+    {
+      "id": "landmark-west",
+      "x": 9504,
+      "y": 14400,
+      "width": 288,
+      "height": 192
+    },
+    {
+      "id": "landmark-east",
+      "x": 21024,
+      "y": 14784,
+      "width": 288,
+      "height": 192
+    },
+    {
+      "id": "landmark-southwest",
+      "x": 9024,
+      "y": 19872,
+      "width": 288,
+      "height": 192
+    },
+    {
+      "id": "landmark-southeast",
+      "x": 21312,
+      "y": 20544,
+      "width": 288,
+      "height": 192
+    },
+    {
+      "id": "landmark-south-depot",
+      "x": 16128,
+      "y": 22464,
+      "width": 288,
+      "height": 192
+    }
+  ],
+  "supplies": [
+    {
+      "supplyId": "store-ammo",
+      "kind": "ammo",
+      "x": 14314,
+      "y": 14746
+    },
+    {
+      "supplyId": "loading-ammo",
+      "kind": "ammo",
+      "x": 15004,
+      "y": 14526
+    },
+    {
+      "supplyId": "pharmacy-medical",
+      "kind": "medical",
+      "x": 14644,
+      "y": 14754
+    }
+  ],
+  "entries": [
+    {
+      "side": "west",
+      "x": 13504,
+      "y": 14436
+    },
+    {
+      "side": "east",
+      "x": 15808,
+      "y": 14526
+    }
+  ],
+  "roads": [
+    {
+      "id": "garage-west-link",
+      "x": 9984,
+      "y": 14400,
+      "width": 4224,
+      "height": 96
+    },
+    {
+      "id": "garage-east-link",
+      "x": 14688,
+      "y": 14400,
+      "width": 3840,
+      "height": 96
+    },
+    {
+      "id": "supply-street",
+      "x": 13824,
+      "y": 14688,
+      "width": 2208,
+      "height": 96
+    },
+    {
+      "id": "loading-link",
+      "x": 14976,
+      "y": 14496,
+      "width": 96,
+      "height": 288
+    },
+    {
+      "id": "garage-south-link",
+      "x": 14208,
+      "y": 14496,
+      "width": 96,
+      "height": 288
+    },
+    {
+      "id": "east-artery",
+      "x": 15360,
+      "y": 4608,
+      "width": 96,
+      "height": 18816
+    },
+    {
+      "id": "west-artery",
+      "x": 9984,
+      "y": 7104,
+      "width": 96,
+      "height": 13632
+    },
+    {
+      "id": "north-cross",
+      "x": 7680,
+      "y": 8928,
+      "width": 13056,
+      "height": 96
+    },
+    {
+      "id": "south-cross",
+      "x": 7680,
+      "y": 20256,
+      "width": 13056,
+      "height": 96
+    },
+    {
+      "id": "outer-east-link",
+      "x": 20448,
+      "y": 8928,
+      "width": 96,
+      "height": 11424
+    },
+    {
+      "id": "outer-west-link",
+      "x": 8448,
+      "y": 8928,
+      "width": 96,
+      "height": 11424
+    },
+    {
+      "id": "east-link-middle",
+      "x": 18432,
+      "y": 14400,
+      "width": 2112,
+      "height": 96
+    },
+    {
+      "id": "south-courtyard-link",
+      "x": 14496,
+      "y": 14784,
+      "width": 96,
+      "height": 4512
+    },
+    {
+      "id": "north-depot-link",
+      "x": 15360,
+      "y": 6144,
+      "width": 768,
+      "height": 96
+    },
+    {
+      "id": "south-depot-link",
+      "x": 15360,
+      "y": 22176,
+      "width": 768,
+      "height": 96
+    }
+  ]
+}

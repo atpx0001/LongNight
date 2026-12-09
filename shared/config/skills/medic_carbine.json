@@ -1,0 +1,13 @@
+{
+  "id": "medic_carbine",
+  "name": "医疗卡宾枪",
+  "description": "从撤退侧用稳定点射掩护伤员。",
+  "kind": "active",
+  "effectType": "hitscanShot",
+  "params": {
+    "damage": 26,
+    "ammoCost": 1,
+    "range": 540,
+    "cooldownMs": 450
+  }
+}

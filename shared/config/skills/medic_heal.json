@@ -1,0 +1,12 @@
+{
+  "id": "medic_heal",
+  "name": "现场治疗",
+  "description": "治疗范围内有视线、站立且受伤的在线队友。没有合格队友时可治疗自己。",
+  "kind": "active",
+  "effectType": "fieldHeal",
+  "params": {
+    "healAmount": 32,
+    "range": 200,
+    "cooldownMs": 30000
+  }
+}

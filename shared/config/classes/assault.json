@@ -1,0 +1,13 @@
+{
+  "id": "assault",
+  "name": "突击手",
+  "description": "先手标记街口的敌人，让队友集中火力。",
+  "maxHp": 110,
+  "moveSpeed": 240,
+  "visionRange": 640,
+  "startingAmmo": 48,
+  "skillIds": [
+    "assault_rifle",
+    "assault_mark"
+  ]
+}

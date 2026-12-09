@@ -1,0 +1,20 @@
+{
+  "id": "zombie_brute",
+  "name": "重击感染者",
+  "description": "缓慢推进，双臂蓄势后重击。西侧来敌的重击对卷帘门扣两档耐久。",
+  "maxHp": 230,
+  "moveSpeed": 95,
+  "aggroRange": 410,
+  "roam": {
+    "speed": 30,
+    "radius": 115,
+    "turnMinMs": 1800,
+    "turnMaxMs": 4200
+  },
+  "hitRadius": 30,
+  "xpReward": 30,
+  "skillIds": [
+    "zombie_pursuit",
+    "zombie_brute_smash"
+  ]
+}

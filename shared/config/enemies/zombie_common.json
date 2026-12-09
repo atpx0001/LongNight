@@ -1,0 +1,20 @@
+{
+  "id": "zombie_common",
+  "name": "普通丧尸",
+  "description": "沿街巷逼近，抬起手臂后近身挥抓。",
+  "maxHp": 100,
+  "moveSpeed": 150,
+  "aggroRange": 435,
+  "roam": {
+    "speed": 46,
+    "radius": 150,
+    "turnMinMs": 1300,
+    "turnMaxMs": 3200
+  },
+  "hitRadius": 22,
+  "skillIds": [
+    "zombie_pursuit",
+    "zombie_swipe"
+  ],
+  "xpReward": 10
+}

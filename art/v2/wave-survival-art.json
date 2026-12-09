@@ -1,0 +1,226 @@
+{
+  "version": 1,
+  "assetRoot": "art/v2",
+  "enemyCell": [
+    128,
+    80
+  ],
+  "enemyAnchor": [
+    64,
+    64
+  ],
+  "defaultScale": 1,
+  "directions": {
+    "FL": {
+      "row": 0,
+      "mirrorX": false
+    },
+    "BL": {
+      "row": 1,
+      "mirrorX": false
+    },
+    "FR": {
+      "row": 0,
+      "mirrorX": true
+    },
+    "BR": {
+      "row": 1,
+      "mirrorX": true
+    }
+  },
+  "enemies": {
+    "zombie_common": {
+      "walk": {
+        "path": "sprites/anim/zombie_common-walk.png",
+        "size": [
+          512,
+          160
+        ],
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "loop": true
+      },
+      "windup": {
+        "path": "sprites/anim/zombie_common-windup.png",
+        "size": [
+          256,
+          160
+        ],
+        "frames": [
+          0,
+          1
+        ],
+        "loop": false
+      },
+      "swipe": {
+        "path": "sprites/anim/zombie_common-swipe.png",
+        "size": [
+          256,
+          160
+        ],
+        "frames": [
+          0,
+          1
+        ],
+        "loop": false
+      }
+    },
+    "zombie_runner": {
+      "walk": {
+        "path": "sprites/anim/zombie_runner-walk.png",
+        "size": [
+          512,
+          160
+        ],
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "loop": true
+      },
+      "windup": {
+        "path": "sprites/anim/zombie_runner-windup.png",
+        "size": [
+          256,
+          160
+        ],
+        "frames": [
+          0,
+          1
+        ],
+        "loop": false
+      },
+      "charge": {
+        "path": "sprites/anim/zombie_runner-charge.png",
+        "size": [
+          512,
+          160
+        ],
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "loop": false
+      },
+      "hit": {
+        "path": "sprites/anim/zombie_runner-hit.png",
+        "size": [
+          256,
+          160
+        ],
+        "frames": [
+          0,
+          1
+        ],
+        "loop": false
+      },
+      "downed": {
+        "path": "sprites/anim/zombie_runner-downed.png",
+        "size": [
+          128,
+          160
+        ],
+        "frames": [
+          0
+        ],
+        "loop": false
+      }
+    },
+    "zombie_brute": {
+      "walk": {
+        "path": "sprites/anim/zombie_brute-walk.png",
+        "size": [
+          512,
+          160
+        ],
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "loop": true
+      },
+      "windup": {
+        "path": "sprites/anim/zombie_brute-windup.png",
+        "size": [
+          256,
+          160
+        ],
+        "frames": [
+          0,
+          1
+        ],
+        "loop": false
+      },
+      "slam": {
+        "path": "sprites/anim/zombie_brute-slam.png",
+        "size": [
+          512,
+          160
+        ],
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "loop": false
+      },
+      "hit": {
+        "path": "sprites/anim/zombie_brute-hit.png",
+        "size": [
+          256,
+          160
+        ],
+        "frames": [
+          0,
+          1
+        ],
+        "loop": false
+      },
+      "downed": {
+        "path": "sprites/anim/zombie_brute-downed.png",
+        "size": [
+          128,
+          160
+        ],
+        "frames": [
+          0
+        ],
+        "loop": false
+      }
+    }
+  },
+  "hud": {
+    "path": "ui/wave-survival-icons.png",
+    "size": [
+      192,
+      32
+    ],
+    "cell": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "icons": {
+      "search_available": 0,
+      "search_active": 1,
+      "search_complete": 2,
+      "firepower": 3,
+      "vitality": 4,
+      "mobility": 5
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "zombie_runner_swipe",
+  "name": "轻抓",
+  "description": "冲锋以外的近身攻击，短暂蓄势后轻抓锁定目标。",
+  "kind": "active",
+  "effectType": "meleeSwing",
+  "params": {
+    "damage": 16,
+    "range": 48,
+    "windupMs": 450,
+    "cooldownMs": 1050,
+    "doorHits": 0
+  }
+}

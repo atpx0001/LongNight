@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10161e">
+  <meta name="longnight-ws-port" content="">
+  <title>LongNight</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./dist/main.js"></script>
+</head>
+<body>
+  <main id="viewport" class="viewport">
+    <section id="stage" class="stage" aria-label="LongNight 游戏画面">
+      <canvas id="scene" width="1624" height="750" aria-label="45 度俯瞰街区"></canvas>
+
+      <div id="menu" class="menu">
+        <section class="panel">
+          <header class="title">
+            <h1>LongNight</h1>
+            <p>多人合作生存</p>
+          </header>
+
+          <div id="entry-view">
+            <form id="connection-form" class="field">
+              <label for="server-address">服务器地址</label>
+              <div class="row">
+                <input id="server-address" type="url" spellcheck="false" autocapitalize="off" required>
+                <button id="connection-button" type="submit">连接</button>
+              </div>
+            </form>
+
+            <div class="field">
+              <label for="player-name">玩家名</label>
+              <div class="row"><input id="player-name" type="text" maxlength="64" autocomplete="off"></div>
+            </div>
+
+            <form id="room-form" class="field">
+              <label for="room-code">房号</label>
+              <div class="row">
+                <input id="room-code" type="text" inputmode="numeric" maxlength="6" spellcheck="false" autocapitalize="off" autocomplete="off" required>
+                <button id="join-button" type="submit" disabled>加入房间</button>
+              </div>
+            </form>
+
+            <div class="row menu-actions">
+              <button id="create-button" class="primary" type="button" disabled>创建房间</button>
+              <button id="demo-button" class="secondary" type="button">本地试玩</button>
+            </div>
+          </div>
+
+          <div id="room-view" hidden>
+            <div class="room-heading">
+              <h2>房间 <span id="room-number"></span></h2>
+              <button id="leave-button" class="text-button" type="button">离开房间</button>
+            </div>
+            <p id="level-info" class="level-info" hidden></p>
+            <ul id="room-members" class="members" aria-label="房间成员"></ul>
+            <fieldset id="role-picker" class="role-picker">
+              <legend>选择职业</legend>
+              <div id="role-options" class="roles"></div>
+            </fieldset>
+            <div id="class-info" class="class-info" hidden></div>
+            <div class="row menu-actions">
+              <button id="start-button" class="primary" type="button" disabled>开始游戏</button>
+            </div>
+            <p id="config-version" class="config-version" hidden></p>
+          </div>
+
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <section id="game" class="game" aria-label="局内操作" hidden>
+        <header class="game-header">
+          <div class="game-info">
+            <h2 id="game-title">
+              <span class="hud-icon" data-icon="clock" aria-hidden="true"></span>
+              <span id="game-title-text">LongNight</span>
+            </h2>
+            <p id="local-stats" class="local-stats" hidden>
+              <span id="local-role" class="local-role"></span>
+              <span class="stat-item"><span class="hud-icon" data-icon="health" aria-hidden="true"></span><span id="local-health"></span></span>
+              <span class="stat-item"><span class="hud-icon" data-icon="ammo" aria-hidden="true"></span><span id="local-ammo"></span></span>
+            </p>
+            <p id="team-supplies" class="team-supplies" hidden>
+              <span class="support-icon" data-support-icon="voucher" aria-hidden="true"></span>
+              <span id="team-voucher-count"></span>
+            </p>
+            <ul id="game-members" class="game-members" aria-label="队伍状态"></ul>
+            <section id="progression-panel" class="progression-panel" aria-label="局内成长" hidden>
+              <div class="progression-line">
+                <strong id="level-value"></strong>
+                <span id="kill-value"></span>
+              </div>
+              <div class="progression-line xp-line">
+                <progress id="experience-progress" aria-labelledby="experience-value" max="1" value="0"></progress>
+                <span id="experience-value"></span>
+              </div>
+              <p id="effective-stats" class="effective-stats"></p>
+              <div class="progression-line">
+                <span id="points-value"></span>
+                <div class="attribute-buttons" role="group" aria-label="分配属性">
+                  <button id="attribute-firepower" type="button" disabled><span class="battle-icon" data-battle-icon="firepower" aria-hidden="true"></span>火力 <span id="value-firepower"></span></button>
+                  <button id="attribute-vitality" type="button" disabled><span class="battle-icon" data-battle-icon="vitality" aria-hidden="true"></span>体魄 <span id="value-vitality"></span></button>
+                  <button id="attribute-mobility" type="button" disabled><span class="battle-icon" data-battle-icon="mobility" aria-hidden="true"></span>机动 <span id="value-mobility"></span></button>
+                </div>
+              </div>
+            </section>
+          </div>
+          <button id="back-button" type="button" class="secondary">返回大厅</button>
+        </header>
+        <section id="wave-panel" class="wave-panel" aria-label="波次进度" hidden>
+          <ol id="wave-steps" class="wave-steps"></ol>
+          <p class="wave-line"><strong id="wave-value"></strong><span id="pressure-value"></span></p>
+          <div class="wave-line wave-next">
+            <p id="wave-next"></p>
+            <p id="wave-queue" hidden></p>
+          </div>
+        </section>
+        <p id="wave-warning" class="wave-warning" role="status" hidden></p>
+        <div id="result-panel" class="result-panel" aria-live="polite" hidden>
+          <h2 id="result-title"></h2>
+          <p id="result-reason"></p>
+          <p id="result-stats" class="result-stats" hidden></p>
+          <ul id="result-members" class="result-members" hidden></ul>
+        </div>
+        <p id="game-notice" class="game-notice" role="status"></p>
+        <div id="joystick" class="joystick" role="group" aria-label="移动摇杆，可用 WASD 或方向键">
+          <div id="joystick-thumb" class="joystick-thumb"></div>
+        </div>
+        <div class="actions" aria-label="动作输入">
+          <div id="support-actions" class="support-actions" role="group" aria-label="支援技能" hidden></div>
+          <button id="look-button" class="action-button action-look" type="button" aria-label="按住并拖动观察，也可在街区按住鼠标右键" disabled hidden>
+            <span class="hud-icon" data-icon="aim" aria-hidden="true"></span>
+            <span>观察</span>
+          </button>
+          <button id="interact-button" class="action-button" type="button" aria-label="点按搜索或取消，按住救援，也可用 E 键" disabled>
+            <span id="interact-icon" class="hud-icon" data-icon="hand" aria-hidden="true"></span>
+            <span id="search-icon" class="battle-icon" data-battle-icon="search-available" aria-hidden="true" hidden></span>
+            <span id="support-interact-icon" class="support-icon" aria-hidden="true" hidden></span>
+            <span id="interact-label">交互</span>
+          </button>
+          <button id="fire-button" class="action-button action-main" type="button" aria-label="按住射击并拖动瞄准，可用空格键开火" disabled>
+            <span class="hud-icon" data-icon="aim" aria-hidden="true"></span>
+            <span>射击</span>
+          </button>
+          <div id="rescue-panel" class="rescue-panel" hidden>
+            <p id="rescue-label"></p>
+            <progress id="rescue-progress" aria-labelledby="rescue-label" max="1" value="0"></progress>
+          </div>
+        </div>
+        <output id="match-feedback" class="match-feedback" aria-live="polite"></output>
+      </section>
+    </section>
+    <p id="rotate-hint" class="rotate-hint" hidden>横屏可获得更大的操作区域</p>
+  </main>
+</body>
+</html>

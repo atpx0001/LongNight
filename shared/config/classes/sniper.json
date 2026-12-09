@@ -1,0 +1,13 @@
+{
+  "id": "sniper",
+  "name": "狙击手",
+  "description": "在远处掩护队友，在丧尸抬手时打断挥抓。",
+  "maxHp": 90,
+  "moveSpeed": 240,
+  "visionRange": 870,
+  "startingAmmo": 24,
+  "skillIds": [
+    "sniper_rifle",
+    "sniper_interrupt"
+  ]
+}

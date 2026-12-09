@@ -1,0 +1,16 @@
+{
+  "id": "commander_ammo_crate",
+  "name": "呼叫弹药箱",
+  "description": "在脚下投放单人份弹药箱，可由一名站立队员领取实际弹药。",
+  "kind": "active",
+  "effectType": "deployAmmoCrate",
+  "params": {
+    "ammoAmount": 18,
+    "pickupRange": 100,
+    "delayMs": 600,
+    "durationMs": 20000,
+    "cooldownMs": 65000,
+    "maxActive": 1,
+    "usesPerMatch": 4
+  }
+}

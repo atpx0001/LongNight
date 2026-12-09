@@ -1,0 +1,21 @@
+{
+  "id": "zombie_runner",
+  "name": "疾行感染者",
+  "description": "锁定冲锋线路、预警后直冲。玩家可横向避开锁定线路，贴近时会轻抓。",
+  "maxHp": 72,
+  "moveSpeed": 190,
+  "aggroRange": 510,
+  "roam": {
+    "speed": 66,
+    "radius": 185,
+    "turnMinMs": 900,
+    "turnMaxMs": 2200
+  },
+  "hitRadius": 18,
+  "xpReward": 16,
+  "skillIds": [
+    "zombie_pursuit",
+    "zombie_runner_swipe",
+    "zombie_runner_charge"
+  ]
+}

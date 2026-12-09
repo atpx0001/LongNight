@@ -1,0 +1,17 @@
+{
+  "id": "commander_supply_crate",
+  "name": "呼叫战地物资箱",
+  "description": "在脚下投放战地物资箱，领取后给队伍一张补给券，可用于冷却中的地图补给点。",
+  "kind": "active",
+  "effectType": "deploySupplyCrate",
+  "params": {
+    "voucherAmount": 1,
+    "teamVoucherCap": 2,
+    "pickupRange": 100,
+    "delayMs": 1000,
+    "durationMs": 25000,
+    "cooldownMs": 105000,
+    "maxActive": 1,
+    "usesPerMatch": 3
+  }
+}

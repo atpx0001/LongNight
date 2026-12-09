@@ -1,0 +1,15 @@
+{
+  "id": "zombie_brute_smash",
+  "name": "重击",
+  "description": "停步举拳，随后重击目标。有效砸门时扣两档耐久。",
+  "kind": "active",
+  "effectType": "meleeSwing",
+  "params": {
+    "damage": 40,
+    "range": 74,
+    "windupMs": 1100,
+    "cooldownMs": 1650,
+    "doorHits": 2,
+    "heavy": true
+  }
+}

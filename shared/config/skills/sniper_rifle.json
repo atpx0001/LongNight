@@ -1,0 +1,13 @@
+{
+  "id": "sniper_rifle",
+  "name": "狙击步枪",
+  "description": "按住射击键，间隔发射高伤害远程弹。",
+  "kind": "active",
+  "effectType": "hitscanShot",
+  "params": {
+    "damage": 62,
+    "ammoCost": 1,
+    "range": 1080,
+    "cooldownMs": 1000
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "sniper_interrupt",
+  "name": "打断",
+  "description": "命中正在蓄势的丧尸，打断本次挥抓、重击或冲锋，并推迟它的下次起手。",
+  "kind": "passive",
+  "effectType": "interruptOnHit",
+  "params": {
+    "lockoutMs": 1600
+  }
+}

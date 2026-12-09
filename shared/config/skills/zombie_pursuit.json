@@ -1,0 +1,8 @@
+{
+  "id": "zombie_pursuit",
+  "name": "追猎",
+  "description": "警戒后锁定目标并沿通路追击。警戒和巡游参数取各敌人定义。",
+  "kind": "passive",
+  "effectType": "pursue",
+  "params": {}
+}

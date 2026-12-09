@@ -1,0 +1,13 @@
+{
+  "id": "gunner_lmg",
+  "name": "轻机枪",
+  "description": "按住射击键快速连发，压制近处街口。",
+  "kind": "active",
+  "effectType": "hitscanShot",
+  "params": {
+    "damage": 18,
+    "ammoCost": 1,
+    "range": 480,
+    "cooldownMs": 250
+  }
+}

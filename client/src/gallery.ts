@@ -1,3 +1,4 @@
+import { stepLength } from "./locomotion.js";
 import { spineHeadroom } from "./actor-art.js";
 import { poseColumn, strideDuration, type ActorAnimations } from "./animation.js";
 import { classColor } from "./protocol.js";
@@ -15,7 +16,7 @@ const reviewSequence = [
 interface PreviewClip {
   period: number;
   repeats: number;
-  draw(phase: number): void;
+  draw(phase: number, elapsed: number): void;
 }
 
 export function setupGallery(art: ActorAnimations): void {
@@ -47,10 +48,19 @@ export function setupGallery(art: ActorAnimations): void {
       if (art.version === "v4") {
         const frame = art.spineFrame(skin, action, row === 1);
         if (!frame) continue;
+        if (action === "walk" && !skin.startsWith("zombie_")) {
+          frame.gait = { dx: -1, dy: 0, speed: 240, phase: 0, weight: 1, scale: art.layout.scale };
+        }
+        const period = frame.gait ? stepLength(frame.gait.speed) * 1000 / frame.gait.speed
+          : Math.max(frame.clip.duration * 1000, hold * 240);
         clips.push({
-          period: Math.max(frame.clip.duration * 1000, hold * 240), repeats,
-          draw(phase) {
+          period, repeats,
+          draw(phase, elapsed) {
             frame.phase = phase;
+            if (frame.gait) {
+              frame.gait.phase = phase;
+              frame.gait.idlePhase = (elapsed / (frame.actor.clip("idle", row === 1)!.duration * 1000)) % 1;
+            }
             frame.actor.paint(context, frame, anchorX, anchorY + padding);
           },
         });
@@ -76,7 +86,7 @@ export function setupGallery(art: ActorAnimations): void {
     for (const { period, repeats, draw } of playlist) {
       if (elapsed < period * repeats) {
         context.clearRect(0, 0, width, motion.height);
-        draw(elapsed % period / period);
+        draw(elapsed % period / period, elapsed);
         return;
       }
       elapsed -= period * repeats;

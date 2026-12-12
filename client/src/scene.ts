@@ -15,6 +15,7 @@ import { supportNames, supportObjectStatus } from "./support-hud.js";
 import { sceneryInOrder, SpriteDepth, surface, type Scenery, type WorldSprite } from "./scene-depth.js";
 import { buildingBase, drizzle, garageLighting, roadPaint, rooftop, streetDetail } from "./district-art.js";
 import { DistrictVision } from "./scene-vision.js";
+import { SceneMotion } from "./scene-motion.js";
 
 export interface Operator extends Vector {
   id: string;
@@ -148,6 +149,7 @@ export class CityScene {
   private supportRange?: { radius: number; color: string };
   private readonly searchAtlas = new Image();
   private readonly silhouettes = new WeakMap<HTMLImageElement, HTMLCanvasElement | null>();
+  private readonly motion = new SceneMotion();
   private frame: SceneFrame | null = null;
   private vision?: DistrictVision;
   private aim: Vector | null = null;
@@ -190,13 +192,12 @@ export class CityScene {
     window.addEventListener("resize", () => this.requestRender());
   }
 
-  show(frame: SceneFrame | null, effects: readonly SceneEffect[] = []): void {
+  // The visual pass can only narrow the server-visible set. Rechecking the
+  // interpolated eye position also keeps the fog anchored to the local feet.
+  private setFrame(frame: SceneFrame | null): void {
     this.vision = undefined;
     this.frame = frame;
-    if (!frame) {
-      this.effects = [];
-      this.setAim(null);
-    } else if (frame.map?.vision) {
+    if (frame?.map?.vision) {
       const { map, vision } = frame;
       const self = frame.players.find(({ id }) => id === frame.selfId);
       if (self && vision && map.vision) {
@@ -211,10 +212,22 @@ export class CityScene {
         slowFields: frame.slowFields?.filter((field) => this.sees(field)),
         supportObjects: frame.supportObjects?.filter((object) => this.sees(object)),
       };
+    }
+  }
+
+  show(frame: SceneFrame | null, effects: readonly SceneEffect[] = []): void {
+    this.setFrame(frame);
+    if (!frame) {
+      this.effects = [];
+      this.setAim(null);
+    } else if (frame.map?.vision) {
       this.effects = this.effects.filter(({ value }) => this.effectIsVisible(value));
       effects = effects.filter((value) => this.effectIsVisible(value));
     }
     const created = performance.now();
+    // StreetPreview already advances on animation frames.
+    const smooth = this.actors.version === "v4" && !this.reduceMotion.matches && frame?.selfId !== "local";
+    this.motion.observe(smooth ? this.frame : null, created);
     this.actors.observe(this.frame, effects, created);
     for (const value of effects) {
       const defeated = value.defeatedEnemy;
@@ -270,6 +283,8 @@ export class CityScene {
     const ctx = this.ctx;
     ctx.imageSmoothingEnabled = false;
     ctx.setTransform(width / DESIGN_WIDTH, 0, 0, height / DESIGN_HEIGHT, 0, 0);
+    const sample = this.motion.sample(performance.now());
+    if (sample) this.setFrame(sample);
     const players = this.frame?.players ?? [];
     const self = players.find((player) => player.id === this.frame?.selfId);
     const camera = self ?? { x: 750, y: 805 };
@@ -322,7 +337,7 @@ export class CityScene {
 
     const now = performance.now();
     for (const { value, body, created } of this.effects) {
-      if (!body) continue;
+      if (!body || !this.sees(value.at)) continue;
       const position = this.project(value.at.x, value.at.y, camera);
       const age = now - created;
       if (age >= 680 || !this.visible(position)) continue;
@@ -754,7 +769,7 @@ export class CityScene {
       ctx.ellipse(14, 0, 28, 9, 0, 0, 2 * Math.PI);
       ctx.stroke();
       const downed = player.classId && this.actors.frame(
-        player.id, player.classId, performance.now(), "downed", undefined, undefined, this.reduceMotion.matches,
+        player.id, player.classId, performance.now(), "downed", undefined, undefined, this.reduceMotion.matches, this.actorScale,
       );
       if (downed) this.drawFrame(downed, 0, ctx, player);
       else {
@@ -839,7 +854,8 @@ export class CityScene {
     const now = performance.now();
     const lastHit = this.effects.find(({ value, created }) => value.hitId === id && now - created < 125);
     const flash = lastHit ? .87 * (1 - (now - lastHit.created) / 125) : 0;
-    const frame = this.actors.frame(id, skin, now, pose, windup, charge, this.reduceMotion.matches);
+    const aiming = this.aim !== null && id === this.frame?.selfId;
+    const frame = this.actors.frame(id, skin, now, pose, windup, charge, this.reduceMotion.matches, this.actorScale, aiming, actor);
     if (frame) {
       this.drawFrame(frame, flash, ctx, actor);
       return true;
@@ -1444,10 +1460,11 @@ export class CityScene {
     });
     const ctx = this.ctx;
     for (const { value, created } of this.effects) {
+      if (!this.sees(value.at)) continue;
       const at = this.project(value.at.x, value.at.y, camera);
       const age = now - created;
       ctx.save();
-      if (value.from && age < 110) this.drawShot(value, this.project(value.from.x, value.from.y, camera), at, age);
+      if (value.from && age < 110) this.drawShot(value, camera, at, age);
       if (!this.visible(at)) {
         ctx.restore();
         continue;
@@ -1510,9 +1527,13 @@ export class CityScene {
     }
   }
 
-  private drawShot(effect: SceneEffect, origin: Vector, at: Vector, age: number): void {
+  private drawShot(effect: SceneEffect, camera: Vector, at: Vector, age: number): void {
     const ctx = this.ctx;
     const shooter = this.frame?.players.find(({ id }) => id === effect.cue?.actorId);
+    // Keep the flash on the displayed pose, without moving the confirmed hit.
+    const from = this.actors.version === "v4" && shooter ? shooter : effect.from;
+    if (!from || !this.effectIsVisible({ ...effect, from })) return;
+    const origin = this.project(from.x, from.y, camera);
     const facing = shooter ? this.actors.fireFacing(shooter.id) : undefined;
     const skin = shooter?.classId;
     const anchor = skin && facing ? this.actors.muzzle(skin, facing.back) : undefined;

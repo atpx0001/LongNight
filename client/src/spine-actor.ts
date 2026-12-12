@@ -1,3 +1,4 @@
+import { WalkingPose, type Locomotion } from "./locomotion.js";
 import {
   AtlasAttachmentLoader, MixBlend, MixDirection, Physics, RegionAttachment, Skeleton,
   SkeletonJson, TextureAtlas, type Animation, type Event as SpineEvent, type TextureAtlasRegion,
@@ -10,10 +11,12 @@ export interface SpineFrame {
   clip: Animation;
   phase: number;
   mirror: boolean;
+  gait?: Locomotion;
 }
 
 export class SpineActor {
   private readonly skeleton: Skeleton;
+  private readonly walks = new Map<Animation, WalkingPose>();
   private readonly clips: Map<string, Animation>;
   private readonly vertices = new Float32Array(8);
   private readonly events: SpineEvent[] = [];
@@ -43,21 +46,59 @@ export class SpineActor {
     return this.clips.get(action + (back ? "_BL" : "_FL")) ?? this.clips.get(action);
   }
 
-  paint(ctx: CanvasRenderingContext2D, frame: SpineFrame, x: number, y: number): void {
-    const { skeleton, vertices, events } = this;
-    // Some walk clips use the setup attachments instead of keying every slot.
-    // Sampling one complete pose keeps idle stance art off the walking legs.
-    skeleton.setToSetupPose();
-    events.length = 0;
-    frame.clip.apply(skeleton, -1, frame.phase * frame.clip.duration, false, events, 1,
-      MixBlend.setup, MixDirection.mixIn);
-    skeleton.updateWorldTransform(Physics.none);
+  private sample(clip: Animation, phase: number): void {
+    this.skeleton.setToSetupPose();
+    this.events.length = 0;
+    clip.apply(this.skeleton, -1, phase * clip.duration, false, this.events, 1, MixBlend.setup, MixDirection.mixIn);
+  }
 
+  paint(ctx: CanvasRenderingContext2D, frame: SpineFrame, x: number, y: number): void {
+    const { skeleton } = this;
+    const { gait, clip } = frame;
+    const back = clip.name.endsWith("_BL");
+    const walk = gait && this.clip("walk", back);
+    const hips = skeleton.findBone("pelvis");
     ctx.save();
     ctx.translate(x, y);
     ctx.imageSmoothingEnabled = false;
+    if (gait && walk && hips) {
+      const idle = this.clip("idle", back)!;
+      let pose = this.walks.get(walk);
+      if (!pose) {
+        this.sample(idle, 0);
+        skeleton.updateWorldTransform(Physics.none);
+        const standing = hips.y;
+        const neckOffset = skeleton.findBone("head")!.worldX - hips.worldX;
+        this.sample(walk, 0);
+        skeleton.updateWorldTransform(Physics.none);
+        this.walks.set(walk, pose = new WalkingPose(skeleton, hips, standing, neckOffset));
+      }
+
+      // Keep the same head, shoulders and equipment as the standing pose.
+      // Only actual shot cues play recoil, even if the trigger stays held.
+      const ready = gait.aiming ? this.clip("fire", back) : undefined;
+      const upper = clip === walk ? ready ?? idle : clip;
+      this.sample(upper, upper === idle ? gait.idlePhase ?? 0 : upper === clip ? frame.phase : 0);
+      pose.apply(gait, frame.mirror);
+      if (upper === idle) {
+        skeleton.findSlot("stance")?.setAttachment(null);
+        pose.settleUpperBody(gait, frame.mirror);
+      }
+      this.paintSlots(ctx, pose);
+    } else {
+      this.sample(clip, frame.phase);
+      this.paintSlots(ctx);
+    }
+    ctx.restore();
+  }
+
+  private paintSlots(ctx: CanvasRenderingContext2D, walking?: WalkingPose): void {
+    const { skeleton, vertices } = this;
+    skeleton.updateWorldTransform(Physics.none);
+    walking?.fitArt();
     const opacity = ctx.globalAlpha;
     for (const slot of skeleton.drawOrder) {
+      const name = slot.data.name;
       const attachment = slot.getAttachment();
       if (!slot.bone.active || !(attachment instanceof RegionAttachment)) continue;
 
@@ -71,14 +112,17 @@ export class SpineActor {
       // unrotated atlas rectangle onto those axes with y pointing down.
       const left = vertices[2], top = vertices[3];
       const { width, height } = region;
+      // A moving shot keeps only the waistband of the static leg image.
+      const rows = walking && name === "stance"
+        ? Math.min(height, Math.ceil(attachment.y + height / 2 + 3)) : height;
+      if (rows <= 0) continue;
       ctx.save();
       ctx.globalAlpha = opacity * alpha;
       ctx.transform((vertices[4] - left) / width, (top - vertices[5]) / width,
         (vertices[0] - left) / height, (top - vertices[1]) / height, left, -top);
-      ctx.drawImage(this.image, region.x, region.y, width, height, 0, 0, width, height);
+      ctx.drawImage(this.image, region.x, region.y, width, rows, 0, 0, width, rows);
       ctx.restore();
     }
-    ctx.restore();
   }
 }
 

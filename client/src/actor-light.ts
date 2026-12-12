@@ -1,6 +1,6 @@
 import { FLOOR_X, type Vector } from "./model.js";
 import type { ActorFrame } from "./animation.js";
-import { actorLayout, spineHeadroom } from "./actor-art.js";
+import { actorLayout, spineFootroom, spineHeadroom } from "./actor-art.js";
 
 export interface StreetLamp extends Vector {
   radius: number;
@@ -25,7 +25,7 @@ export function nearestLight(lamps: readonly StreetLamp[], at: Vector) {
 }
 
 const { cell: [w, cellHeight], anchor: [ax, cellAnchorY], scale } = actorLayout.v4;
-const h = cellHeight + spineHeadroom;
+const h = cellHeight + spineHeadroom + spineFootroom;
 const ay = cellAnchorY + spineHeadroom;
 
 // Only this small, reusable buffer is tinted. The gallery, UI, health bars

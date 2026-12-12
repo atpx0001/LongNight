@@ -2,6 +2,7 @@ import { FLOOR_X, FLOOR_Y, type Vector } from "./model.js";
 import type { SceneEffect, SceneFrame } from "./scene.js";
 import { loadArtImage } from "./support-art.js";
 import { actorLayout, readActors, spineActorIds, type ActorIndex, type ActorVersion } from "./actor-art.js";
+import { stepLength, updateContact, type Locomotion } from "./locomotion.js";
 import type { ActorAction, SpineActor, SpineFrame } from "./spine-actor.js";
 
 export interface AnimationCue {
@@ -24,9 +25,10 @@ interface ActorTrack {
   position: Vector;
   elapsed: number;
   moving: boolean;
-  stride: number;
+  stride: number; // Completed gait cycles for v4 players, clip time otherwise.
   sampledAt: number;
   speed: number;
+  gait?: Locomotion;
   transitionAt: number;
   moveFrom: number;
   seed: number;
@@ -132,11 +134,13 @@ function look(from: Vector, to: Vector, previous: Facing): Facing {
   const dy = to.y - from.y;
   const x = (dx - dy) * FLOOR_X;
   const y = (dx + dy) * FLOOR_Y;
-  if (Math.hypot(x, y) < .1) return previous;
+  const distance = Math.hypot(x, y);
+  if (distance < .1) return previous;
+  const margin = Math.max(.05, distance * .08);
 
   return {
-    back: y < -.05,
-    mirror: Math.abs(x) > .05 ? x > 0 : previous.mirror,
+    back: Math.abs(y) > margin ? y < 0 : previous.back,
+    mirror: Math.abs(x) > margin ? x > 0 : previous.mirror,
     angle: Math.atan2(y, x),
   };
 }
@@ -222,7 +226,7 @@ export class ActorAnimations {
     const elapsed = frame.elapsedMs ?? now;
     const current = new Set<string>();
     for (const player of frame.players) {
-      const track = this.advance(player.id, player, elapsed, now, 1);
+      const track = this.advance(player.id, player, elapsed, now, 1, player.classId, player.facing);
       current.add(player.id);
       if (player.facing) {
         track.facing = look(player, { x: player.x + player.facing.x, y: player.y + player.facing.y }, track.facing);
@@ -290,7 +294,7 @@ export class ActorAnimations {
     }
   }
 
-  private advance(id: string, position: Vector, elapsed: number, now: number, speedRatio: number): ActorTrack {
+  private advance(id: string, position: Vector, elapsed: number, now: number, speedRatio: number, role?: string, facing?: Vector): ActorTrack {
     let track = this.tracks.get(id);
     if (!track) {
       track = {
@@ -304,9 +308,9 @@ export class ActorAnimations {
     if (elapsed > track.elapsed) {
       const distance = Math.hypot(position.x - track.position.x, position.y - track.position.y);
       const moving = distance > .1;
-      if (moving) track.facing = look(track.position, position, track.facing);
+      if (moving && !facing) track.facing = look(track.position, position, track.facing);
       if (this.version === "v4") {
-        track.stride = strideClock(track, now);
+        if (!role) track.stride = strideClock(track, now);
         if (track.moving !== moving) {
           track.moveFrom = movement(track, now);
           track.transitionAt = now;
@@ -314,8 +318,30 @@ export class ActorAnimations {
       } else if (moving) {
         track.stride = track.moving ? track.stride + (elapsed - track.elapsed) * speedRatio : 0;
       }
+      if (this.version === "v4" && role) {
+        if (moving) {
+          // Measure in world units. Stick deflection, speed upgrades and sliding
+          // along a wall all affect the actual distance in the next snapshot.
+          const speed = Math.min(360, 1000 * distance / (elapsed - track.elapsed));
+          const dx = (position.x - track.position.x) / distance;
+          const dy = (position.y - track.position.y) / distance;
+          const gait = track.gait ??= { dx: 0, dy: 0, speed, phase: 0, weight: 0, scale: .5 };
+          gait.dx = (dx - dy) * FLOOR_X;
+          gait.speed = speed;
+          // Walk the same cycle backwards when backing away while aiming.
+          gait.reverse = facing && dx * facing.x + dy * facing.y < -.15;
+          gait.dy = (dx + dy) * FLOOR_Y;
+          // Accumulate real distance, including the first step. The render pass
+          // subtracts any portion that the scene has not displayed yet.
+          if (!track.moving || distance > 32) {
+            track.stride = .1;
+            gait.contact = undefined;
+          }
+          if (distance <= 32) track.stride += (gait.reverse ? -distance : distance) / stepLength(speed);
+        }
+        // Retain the last leg pose while the feet settle.
+      } else track.speed = speedRatio;
       track.sampledAt = now;
-      track.speed = speedRatio;
       track.moving = moving;
       track.position = { x: position.x, y: position.y };
       track.elapsed = elapsed;
@@ -325,7 +351,7 @@ export class ActorAnimations {
 
   frame(
     id: string, skin: string, now: number, pose: "active" | "downed" | "enemy",
-    windupProgress?: number, chargeProgress?: number, reducedMotion = false,
+    windupProgress?: number, chargeProgress?: number, reducedMotion = false, actorScale = 1, aiming = false, displayed?: Vector,
   ): ActorFrame | null {
     const track = this.tracks.get(id);
     if (!track) return null;
@@ -333,7 +359,13 @@ export class ActorAnimations {
     let facing = track.facing;
     const spine = this.version === "v4";
     const cycle = strideDuration(skin);
-    const stride = ((spine ? strideClock(track, now) : track.stride) % cycle) / cycle;
+    const at = displayed ?? track.position;
+    const walk = track.gait;
+    const remaining = walk ? Math.hypot(track.position.x - at.x, track.position.y - at.y) : 0;
+    const cycles = walk
+      ? track.stride - (walk.reverse ? -remaining : remaining) / stepLength(walk.speed)
+      : (spine ? strideClock(track, now) : track.stride) / cycle;
+    const stride = cycles - Math.floor(cycles);
     const move = spine ? movement(track, now) : Number(track.moving);
     let column = track.moving || move > 0 ? Math.floor(stride * 4) : 0;
     let phase = stride;
@@ -389,6 +421,26 @@ export class ActorAnimations {
       frame.actor = actor;
       frame.clip = clip;
       frame.mirror = facing.mirror;
+      frame.gait = undefined;
+      if (walk && pose === "active" &&
+          (action === "walk" || (action === "fire" && !reducedMotion && (track.moving || move > 0)))) {
+        const gait = walk;
+        gait.phase = reducedMotion ? column / 4 : stride;
+        gait.weight = reducedMotion ? 1 : move;
+        const idle = actor.clip("idle", facing.back)!;
+        gait.idlePhase = reducedMotion ? 0 : (now / (idle.duration * 1000) + track.seed) % 1;
+        gait.aiming = aiming && action === "walk" && track.moving;
+        gait.scale = this.layout.scale * actorScale;
+        gait.stopping = !track.moving;
+        if (!reducedMotion && (track.moving || gait.contact)) {
+          updateContact(gait, cycles, at, facing.mirror, facing.back);
+        } else {
+          gait.contact = undefined;
+        }
+        frame.gait = gait;
+      } else if (walk) {
+        walk.contact = undefined;
+      }
       const duration = clip.duration * 1000;
       if (reducedMotion) frame.phase = steppedPhase(action, column, skin);
       else if (action === "idle") frame.phase = (now / duration + track.seed) % 1;

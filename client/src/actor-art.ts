@@ -23,6 +23,9 @@ export const actorLayout = {
 
 // A raised brute arm reaches just above the original sprite cell.
 export const spineHeadroom = 8;
+// A boot projected downhill can extend past the original cell, especially
+// if speed changes after it has landed. Leave room below the shared pivot.
+export const spineFootroom = 16;
 export const spineActorIds = [
   "assault", "sniper", "gunner", "medic", "engineer", "commander", "zombie_common", "zombie_runner", "zombie_brute",
 ] as const;

@@ -599,10 +599,16 @@ const Match::Player* Match::nearestDowned(const Player& helper) const {
     return target;
 }
 
+bool Match::supplyActive(std::size_t index) const {
+    return !level_.ammoRoute || district_.supplies[index].kind == SupplyKind::medical ||
+           index == (*level_.ammoRoute)[ammoRouteIndex_].supplyIndex;
+}
+
 bool Match::canUseSupply(const Player& player, std::size_t index) const {
-    return district_.supplies[index].kind == SupplyKind::ammo
-        ? player.ammo < std::numeric_limits<int>::max()
-        : player.hp > 0 && player.hp < maxHp(player);
+    if (district_.supplies[index].kind == SupplyKind::ammo) {
+        return supplyActive(index) && player.ammo < std::numeric_limits<int>::max();
+    }
+    return player.hp > 0 && player.hp < maxHp(player);
 }
 
 std::optional<std::size_t> Match::nearestSupply(const Player& player) const {
@@ -678,6 +684,9 @@ void Match::useSupply(Player& player, std::size_t index, bool useVoucher) {
     } else {
         supplyAvailableAt_[index] = elapsedMs_ + rule.cooldownMs;
         voucherUsedInCooldown_[index] = false;
+    }
+    if (level_.ammoRoute && site.kind == SupplyKind::ammo) {
+        ammoRouteIndex_ = (ammoRouteIndex_ + 1) % level_.ammoRoute->size();
     }
     player.search.reset();
     ++searchesCompleted_;
@@ -865,13 +874,16 @@ Json::Object Match::snapshot(bool includeEvents, std::string_view viewerId) cons
     for (std::size_t i = 0; i < district_.supplies.size(); ++i) {
         const auto& supply = district_.supplies[i];
         if (!visible(supply.position)) continue;
-        supplies.emplace_back(Json::Object{
+        Json::Object site{
             {"supplyId", supply.id}, {"kind", supplyKindName(supply.kind)},
             {"x", supply.position.x}, {"y", supply.position.y}, {"availableAtMs", supplyAvailableAt_[i]},
             {"remainingMs", std::max<Milliseconds>(0, supplyAvailableAt_[i] - elapsedMs_)},
             {"searchMs", level_.supplies[i].durationMs},
-            {"voucherAvailable", supplyAvailableAt_[i] > elapsedMs_ && !voucherUsedInCooldown_[i] && teamSupplyVouchers_ > 0},
-        });
+            {"voucherAvailable", supplyAvailableAt_[i] > elapsedMs_ && supplyActive(i) &&
+                                 !voucherUsedInCooldown_[i] && teamSupplyVouchers_ > 0},
+        };
+        if (level_.ammoRoute && supply.kind == SupplyKind::ammo) site.emplace("active", supplyActive(i));
+        supplies.emplace_back(std::move(site));
     }
     Json warning;
     int wavesCleared = 0;
@@ -925,6 +937,13 @@ Json::Object Match::snapshot(bool includeEvents, std::string_view viewerId) cons
         {"reinforcementAlive", reinforcementAlive_}, {"activeEnemies", enemies_.size()},
         {"events", includeEvents ? (viewer ? Json(visibleEvents(*viewer, visibleEnemyIds)) : Json(events_)) : Json(Json::Array{})}, {"result", std::move(result)},
     };
+    if (level_.ammoRoute) {
+        const auto& waypoint = (*level_.ammoRoute)[ammoRouteIndex_];
+        state.emplace("ammoWaypoint", Json::Object{
+            {"supplyId", district_.supplies[waypoint.supplyIndex].id}, {"side", sideName(waypoint.side)},
+            {"x", waypoint.position.x}, {"y", waypoint.position.y},
+        });
+    }
     if (district_.large()) state.emplace("team", std::move(team));
     return state;
 }

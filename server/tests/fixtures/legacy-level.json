@@ -1,0 +1,274 @@
+{
+  "maxAlivePerPlayer": 5,
+  "waves": [
+    {
+      "startsAtMs": 45000,
+      "warningAtMs": 35000,
+      "sides": [
+        "west"
+      ],
+      "batches": [
+        {
+          "atMs": 45000,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 2, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 51000,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 2, "extraPerPlayer": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "startsAtMs": 110000,
+      "warningAtMs": 100000,
+      "sides": [
+        "east"
+      ],
+      "batches": [
+        {
+          "atMs": 110000,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 2, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 116000,
+          "groups": [
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+          ]
+        },
+        {
+          "atMs": 122000,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 2, "extraPerPlayer": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "startsAtMs": 180000,
+      "warningAtMs": 170000,
+      "sides": [
+        "west"
+      ],
+      "batches": [
+        {
+          "atMs": 180000,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+          ]
+        },
+        {
+          "atMs": 186000,
+          "groups": [
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+          ]
+        },
+        {
+          "atMs": 192000,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 2, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 198000,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "startsAtMs": 250000,
+      "warningAtMs": 240000,
+      "sides": [
+        "east"
+      ],
+      "batches": [
+        {
+          "atMs": 250000,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+          ]
+        },
+        {
+          "atMs": 256000,
+          "groups": [
+            {"enemyId": "zombie_brute", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 262000,
+          "groups": [
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+          ]
+        },
+        {
+          "atMs": 268000,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 2, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 274000,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+          ]
+        }
+      ]
+    },
+    {
+      "startsAtMs": 325000,
+      "warningAtMs": 315000,
+      "sides": [
+        "west",
+        "east"
+      ],
+      "batches": [
+        {
+          "atMs": 325000,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 330000,
+          "groups": [
+            {"enemyId": "zombie_brute", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 335000,
+          "groups": [
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 340000,
+          "groups": [
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+          ]
+        },
+        {
+          "atMs": 345000,
+          "groups": [
+            {"enemyId": "zombie_brute", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 350000,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "startsAtMs": 415000,
+      "warningAtMs": 405000,
+      "sides": [
+        "west",
+        "east"
+      ],
+      "batches": [
+        {
+          "atMs": 415000,
+          "groups": [
+            {"enemyId": "zombie_brute", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 419500,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+          ]
+        },
+        {
+          "atMs": 424000,
+          "groups": [
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+          ]
+        },
+        {
+          "atMs": 428500,
+          "groups": [
+            {"enemyId": "zombie_brute", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+          ]
+        },
+        {
+          "atMs": 433000,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 437500,
+          "groups": [
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+          ]
+        },
+        {
+          "atMs": 442000,
+          "groups": [
+            {"enemyId": "zombie_brute", "side": "west", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+          ]
+        }
+      ]
+    }
+  ],
+  "wandering": {
+    "enemyId": "zombie_common",
+    "startsAtMs": 20000,
+    "intervalMs": 55000,
+    "endsBeforeMs": 400000,
+    "sides": [
+      "west",
+      "east"
+    ]
+  },
+  "supplies": {
+    "store-ammo": {
+      "range": 120,
+      "durationMs": 2400,
+      "cooldownMs": 65000,
+      "amount": 24
+    },
+    "loading-ammo": {
+      "range": 120,
+      "durationMs": 3000,
+      "cooldownMs": 70000,
+      "amount": 28
+    },
+    "pharmacy-medical": {
+      "range": 120,
+      "durationMs": 2200,
+      "cooldownMs": 75000,
+      "amount": 40
+    }
+  }
+}

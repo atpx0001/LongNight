@@ -1,15 +1,15 @@
 {
   "id": "garage_night",
   "name": "车库长夜",
-  "description": "以停电车库为接应点，观察各路来敌，在六次入侵高峰之间保持搜救和补给。撑到八分钟天亮。",
+  "description": "以车库为接应点，沿东、西街口轮换搜索弹药，在六波入侵与伏击之间守到天亮。",
   "mapId": "garage-district",
   "durationMs": 480000,
-  "maxAlivePerPlayer": 6,
+  "maxAlivePerPlayer": 12,
   "spawnRules": {
     "minPlayerDistance": 640,
     "maxPlayerDistance": 1152,
     "localRadius": 1200,
-    "localAlivePerPlayer": 8
+    "localAlivePerPlayer": 16
   },
   "preplaced": [
     {
@@ -19,12 +19,12 @@
       "extraPerPlayer": 0,
       "points": [
         {
-          "x": 14918,
-          "y": 14475
+          "x": 15184,
+          "y": 14640
         },
         {
-          "x": 14994,
-          "y": 14557
+          "x": 15024,
+          "y": 14928
         }
       ]
     },
@@ -35,20 +35,20 @@
       "extraPerPlayer": 1,
       "points": [
         {
-          "x": 13888,
-          "y": 14420
+          "x": 13600,
+          "y": 14352
         },
         {
           "x": 13776,
-          "y": 14540
+          "y": 14688
         },
         {
-          "x": 13648,
-          "y": 14372
+          "x": 13440,
+          "y": 14544
         },
         {
-          "x": 13662,
-          "y": 14596
+          "x": 13440,
+          "y": 14208
         }
       ]
     },
@@ -59,24 +59,24 @@
       "extraPerPlayer": 1,
       "points": [
         {
-          "x": 15336,
-          "y": 14526
+          "x": 15552,
+          "y": 14400
         },
         {
-          "x": 15448,
-          "y": 14648
+          "x": 15744,
+          "y": 14832
         },
         {
-          "x": 15462,
-          "y": 14404
+          "x": 15408,
+          "y": 15120
         },
         {
-          "x": 15610,
-          "y": 14586
+          "x": 15840,
+          "y": 14640
         },
         {
-          "x": 15630,
-          "y": 14328
+          "x": 15744,
+          "y": 14256
         }
       ]
     },
@@ -88,7 +88,7 @@
       "points": [
         {
           "x": 14184,
-          "y": 14904
+          "y": 15024
         },
         {
           "x": 14178,
@@ -116,15 +116,15 @@
       "points": [
         {
           "x": 14350,
-          "y": 13960
+          "y": 13824
         },
         {
           "x": 14556,
-          "y": 13924
+          "y": 13728
         },
         {
           "x": 14770,
-          "y": 13982
+          "y": 13824
         },
         {
           "x": 15132,
@@ -144,7 +144,7 @@
       "points": [
         {
           "x": 14840,
-          "y": 14864
+          "y": 15024
         },
         {
           "x": 15068,
@@ -223,8 +223,8 @@
           "y": 14510
         },
         {
-          "x": 15152,
-          "y": 14850
+          "x": 15184,
+          "y": 14880
         },
         {
           "x": 15620,
@@ -938,691 +938,731 @@
       {
         "atMs": 8000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 9250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 15000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 1
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 1}
+        ]
+      },
+      {
+        "atMs": 16250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 1}
         ]
       },
       {
         "atMs": 22000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 23250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 29000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 30250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 32550,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 33800,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 36000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 37250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 64000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 65250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 67550,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 68800,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 71000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 1
-          }
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1}
+        ]
+      },
+      {
+        "atMs": 72250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1}
         ]
       },
       {
         "atMs": 78000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 79250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 81550,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 82800,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 85000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 1
-          }
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1}
+        ]
+      },
+      {
+        "atMs": 86250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1}
         ]
       },
       {
         "atMs": 92000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 93250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 95550,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 96800,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 99000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 100250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 106000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 1
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 1}
+        ]
+      },
+      {
+        "atMs": 107250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 1}
         ]
       },
       {
         "atMs": 129000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 130250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 136000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          },
-          {
-            "enemyId": "zombie_runner",
-            "side": "west",
-            "baseCount": 0,
-            "extraPerPlayer": 1
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+          {"enemyId": "zombie_runner", "side": "west", "baseCount": 0, "extraPerPlayer": 1}
+        ]
+      },
+      {
+        "atMs": 137250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+          {"enemyId": "zombie_runner", "side": "west", "baseCount": 0, "extraPerPlayer": 1}
         ]
       },
       {
         "atMs": 143000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 1
-          }
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1}
+        ]
+      },
+      {
+        "atMs": 144250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1}
         ]
       },
       {
         "atMs": 150000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 151250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 157000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 158250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 164000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          },
-          {
-            "enemyId": "zombie_runner",
-            "side": "west",
-            "baseCount": 0,
-            "extraPerPlayer": 1
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+          {"enemyId": "zombie_runner", "side": "west", "baseCount": 0, "extraPerPlayer": 1}
+        ]
+      },
+      {
+        "atMs": 165250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+          {"enemyId": "zombie_runner", "side": "west", "baseCount": 0, "extraPerPlayer": 1}
         ]
       },
       {
         "atMs": 171000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 172250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 175050,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 176300,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 205000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 206250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 208550,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 209800,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 212000,
         "groups": [
-          {
-            "enemyId": "zombie_runner",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 213250,
+        "groups": [
+          {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 219000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 220250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 222550,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 223800,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 226000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 1
-          }
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1}
+        ]
+      },
+      {
+        "atMs": 227250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1}
         ]
       },
       {
         "atMs": 233000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 234250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 236550,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 237800,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 240000,
         "groups": [
-          {
-            "enemyId": "zombie_runner",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
-        "atMs": 245100,
+        "atMs": 241250,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 247000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
-        "atMs": 281000,
+        "atMs": 248250,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 252000,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 253250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 274500,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 275750,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 288000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          },
-          {
-            "enemyId": "zombie_runner",
-            "side": "west",
-            "baseCount": 0,
-            "extraPerPlayer": 1
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+          {"enemyId": "zombie_runner", "side": "west", "baseCount": 0, "extraPerPlayer": 1}
+        ]
+      },
+      {
+        "atMs": 289250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+          {"enemyId": "zombie_runner", "side": "west", "baseCount": 0, "extraPerPlayer": 1}
         ]
       },
       {
         "atMs": 295000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 1
-          }
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1}
         ]
       },
       {
-        "atMs": 302000,
+        "atMs": 295750,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 296250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1}
+        ]
+      },
+      {
+        "atMs": 297000,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 305550,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 306800,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 309000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 310250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 316000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          },
-          {
-            "enemyId": "zombie_runner",
-            "side": "west",
-            "baseCount": 0,
-            "extraPerPlayer": 1
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+          {"enemyId": "zombie_runner", "side": "west", "baseCount": 0, "extraPerPlayer": 1}
         ]
       },
       {
-        "atMs": 322000,
+        "atMs": 317250,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+          {"enemyId": "zombie_runner", "side": "west", "baseCount": 0, "extraPerPlayer": 1}
+        ]
+      },
+      {
+        "atMs": 327500,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 328750,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 354000,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 355250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 357000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
-        "atMs": 360550,
+        "atMs": 358250,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 364000,
         "groups": [
-          {
-            "enemyId": "zombie_runner",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 365250,
+        "groups": [
+          {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 369500,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 370750,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 371000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
-        "atMs": 374550,
+        "atMs": 372250,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
-        "atMs": 378000,
+        "atMs": 376500,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 1
-          }
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1}
         ]
       },
       {
-        "atMs": 385000,
+        "atMs": 377750,
         "groups": [
-          {
-            "enemyId": "zombie_brute",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 1
-          }
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1}
         ]
       },
       {
-        "atMs": 392000,
+        "atMs": 381500,
         "groups": [
-          {
-            "enemyId": "zombie_runner",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_brute", "side": "west", "baseCount": 1, "extraPerPlayer": 1}
+        ]
+      },
+      {
+        "atMs": 382750,
+        "groups": [
+          {"enemyId": "zombie_brute", "side": "west", "baseCount": 1, "extraPerPlayer": 1}
+        ]
+      },
+      {
+        "atMs": 388000,
+        "groups": [
+          {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 389250,
+        "groups": [
+          {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 399000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 400250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 400500,
+        "groups": [
+          {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 401750,
+        "groups": [
+          {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 402550,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
-        "atMs": 406000,
+        "atMs": 403800,
         "groups": [
-          {
-            "enemyId": "zombie_runner",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
-        "atMs": 412000,
+        "atMs": 416500,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 1
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 1}
         ]
       },
       {
-        "atMs": 449000,
+        "atMs": 417750,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 1
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 1}
+        ]
+      },
+      {
+        "atMs": 440500,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1}
+        ]
+      },
+      {
+        "atMs": 441750,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1}
         ]
       },
       {
         "atMs": 456000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          },
-          {
-            "enemyId": "zombie_runner",
-            "side": "west",
-            "baseCount": 0,
-            "extraPerPlayer": 1
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+          {"enemyId": "zombie_runner", "side": "west", "baseCount": 0, "extraPerPlayer": 1}
         ]
       },
       {
-        "atMs": 463000,
+        "atMs": 456500,
         "groups": [
-          {
-            "enemyId": "zombie_brute",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_brute", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 457250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+          {"enemyId": "zombie_runner", "side": "west", "baseCount": 0, "extraPerPlayer": 1}
+        ]
+      },
+      {
+        "atMs": 457750,
+        "groups": [
+          {"enemyId": "zombie_brute", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 470000,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "west",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 471250,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
         ]
       },
       {
         "atMs": 473550,
         "groups": [
-          {
-            "enemyId": "zombie_common",
-            "side": "east",
-            "baseCount": 1,
-            "extraPerPlayer": 0
-          }
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+        ]
+      },
+      {
+        "atMs": 474800,
+        "groups": [
+          {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
         ]
       }
     ]
@@ -1638,34 +1678,37 @@
         {
           "atMs": 45000,
           "groups": [
-            {
-              "enemyId": "zombie_common",
-              "side": "west",
-              "baseCount": 2,
-              "extraPerPlayer": 1
-            }
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 2, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 46250,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 2, "extraPerPlayer": 1}
           ]
         },
         {
           "atMs": 51000,
           "groups": [
-            {
-              "enemyId": "zombie_common",
-              "side": "west",
-              "baseCount": 2,
-              "extraPerPlayer": 1
-            }
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 2, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 52250,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 2, "extraPerPlayer": 1}
           ]
         },
         {
           "atMs": 57000,
           "groups": [
-            {
-              "enemyId": "zombie_common",
-              "side": "west",
-              "baseCount": 2,
-              "extraPerPlayer": 1
-            }
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 2, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 58250,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 2, "extraPerPlayer": 1}
           ]
         }
       ]
@@ -1680,40 +1723,39 @@
         {
           "atMs": 110000,
           "groups": [
-            {
-              "enemyId": "zombie_common",
-              "side": "east",
-              "baseCount": 2,
-              "extraPerPlayer": 1
-            }
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 2, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 111250,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 2, "extraPerPlayer": 1}
           ]
         },
         {
           "atMs": 116000,
           "groups": [
-            {
-              "enemyId": "zombie_runner",
-              "side": "east",
-              "baseCount": 1,
-              "extraPerPlayer": 1
-            },
-            {
-              "enemyId": "zombie_common",
-              "side": "east",
-              "baseCount": 1,
-              "extraPerPlayer": 0
-            }
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
+          ]
+        },
+        {
+          "atMs": 117250,
+          "groups": [
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0}
           ]
         },
         {
           "atMs": 122000,
           "groups": [
-            {
-              "enemyId": "zombie_common",
-              "side": "east",
-              "baseCount": 2,
-              "extraPerPlayer": 1
-            }
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 2, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 123250,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 2, "extraPerPlayer": 1}
           ]
         }
       ]
@@ -1728,63 +1770,55 @@
         {
           "atMs": 180000,
           "groups": [
-            {
-              "enemyId": "zombie_common",
-              "side": "west",
-              "baseCount": 1,
-              "extraPerPlayer": 1
-            },
-            {
-              "enemyId": "zombie_runner",
-              "side": "west",
-              "baseCount": 1,
-              "extraPerPlayer": 0
-            }
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+          ]
+        },
+        {
+          "atMs": 181250,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
           ]
         },
         {
           "atMs": 186000,
           "groups": [
-            {
-              "enemyId": "zombie_runner",
-              "side": "west",
-              "baseCount": 1,
-              "extraPerPlayer": 1
-            },
-            {
-              "enemyId": "zombie_common",
-              "side": "west",
-              "baseCount": 1,
-              "extraPerPlayer": 0
-            }
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
+          ]
+        },
+        {
+          "atMs": 187250,
+          "groups": [
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0}
           ]
         },
         {
           "atMs": 192000,
           "groups": [
-            {
-              "enemyId": "zombie_common",
-              "side": "west",
-              "baseCount": 2,
-              "extraPerPlayer": 1
-            }
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 2, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 193250,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 2, "extraPerPlayer": 1}
           ]
         },
         {
           "atMs": 198000,
           "groups": [
-            {
-              "enemyId": "zombie_common",
-              "side": "west",
-              "baseCount": 1,
-              "extraPerPlayer": 0
-            },
-            {
-              "enemyId": "zombie_runner",
-              "side": "west",
-              "baseCount": 1,
-              "extraPerPlayer": 1
-            }
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 199250,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 1}
           ]
         }
       ]
@@ -1799,80 +1833,85 @@
         {
           "atMs": 250000,
           "groups": [
-            {
-              "enemyId": "zombie_common",
-              "side": "east",
-              "baseCount": 1,
-              "extraPerPlayer": 1
-            },
-            {
-              "enemyId": "zombie_runner",
-              "side": "east",
-              "baseCount": 1,
-              "extraPerPlayer": 0
-            }
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
           ]
         },
         {
-          "atMs": 256000,
+          "atMs": 251250,
           "groups": [
-            {
-              "enemyId": "zombie_brute",
-              "side": "east",
-              "baseCount": 1,
-              "extraPerPlayer": 0
-            },
-            {
-              "enemyId": "zombie_common",
-              "side": "east",
-              "baseCount": 1,
-              "extraPerPlayer": 1
-            }
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 254000,
+          "groups": [
+            {"enemyId": "zombie_brute", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 255250,
+          "groups": [
+            {"enemyId": "zombie_brute", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 258000,
+          "groups": [
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 259250,
+          "groups": [
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
           ]
         },
         {
           "atMs": 262000,
           "groups": [
-            {
-              "enemyId": "zombie_runner",
-              "side": "east",
-              "baseCount": 1,
-              "extraPerPlayer": 1
-            },
-            {
-              "enemyId": "zombie_common",
-              "side": "east",
-              "baseCount": 1,
-              "extraPerPlayer": 0
-            }
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 2, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
           ]
         },
         {
-          "atMs": 268000,
+          "atMs": 263250,
           "groups": [
-            {
-              "enemyId": "zombie_common",
-              "side": "east",
-              "baseCount": 2,
-              "extraPerPlayer": 1
-            }
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 2, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
           ]
         },
         {
-          "atMs": 274000,
+          "atMs": 266000,
           "groups": [
-            {
-              "enemyId": "zombie_common",
-              "side": "east",
-              "baseCount": 1,
-              "extraPerPlayer": 1
-            },
-            {
-              "enemyId": "zombie_runner",
-              "side": "east",
-              "baseCount": 1,
-              "extraPerPlayer": 0
-            }
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 267250,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
           ]
         }
       ]
@@ -1888,103 +1927,103 @@
         {
           "atMs": 325000,
           "groups": [
-            {
-              "enemyId": "zombie_common",
-              "side": "west",
-              "baseCount": 1,
-              "extraPerPlayer": 0
-            },
-            {
-              "enemyId": "zombie_runner",
-              "side": "west",
-              "baseCount": 1,
-              "extraPerPlayer": 1
-            }
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
           ]
         },
         {
-          "atMs": 330000,
+          "atMs": 326250,
           "groups": [
-            {
-              "enemyId": "zombie_brute",
-              "side": "east",
-              "baseCount": 1,
-              "extraPerPlayer": 0
-            },
-            {
-              "enemyId": "zombie_common",
-              "side": "east",
-              "baseCount": 1,
-              "extraPerPlayer": 1
-            }
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
           ]
         },
         {
-          "atMs": 335000,
+          "atMs": 328500,
           "groups": [
-            {
-              "enemyId": "zombie_runner",
-              "side": "west",
-              "baseCount": 1,
-              "extraPerPlayer": 0
-            },
-            {
-              "enemyId": "zombie_common",
-              "side": "west",
-              "baseCount": 1,
-              "extraPerPlayer": 1
-            }
+            {"enemyId": "zombie_brute", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 0, "extraPerPlayer": 1}
           ]
         },
         {
-          "atMs": 340000,
+          "atMs": 329750,
           "groups": [
-            {
-              "enemyId": "zombie_runner",
-              "side": "east",
-              "baseCount": 1,
-              "extraPerPlayer": 1
-            },
-            {
-              "enemyId": "zombie_common",
-              "side": "east",
-              "baseCount": 1,
-              "extraPerPlayer": 0
-            }
+            {"enemyId": "zombie_brute", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 0, "extraPerPlayer": 1}
           ]
         },
         {
-          "atMs": 345000,
+          "atMs": 332000,
           "groups": [
-            {
-              "enemyId": "zombie_brute",
-              "side": "west",
-              "baseCount": 1,
-              "extraPerPlayer": 0
-            },
-            {
-              "enemyId": "zombie_runner",
-              "side": "west",
-              "baseCount": 1,
-              "extraPerPlayer": 1
-            }
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
           ]
         },
         {
-          "atMs": 350000,
+          "atMs": 333250,
           "groups": [
-            {
-              "enemyId": "zombie_common",
-              "side": "east",
-              "baseCount": 1,
-              "extraPerPlayer": 0
-            },
-            {
-              "enemyId": "zombie_runner",
-              "side": "east",
-              "baseCount": 1,
-              "extraPerPlayer": 1
-            }
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 335500,
+          "groups": [
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 0, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 336750,
+          "groups": [
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 0, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 339000,
+          "groups": [
+            {"enemyId": "zombie_brute", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 340250,
+          "groups": [
+            {"enemyId": "zombie_brute", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 342500,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 0, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 343750,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 0, "extraPerPlayer": 1}
           ]
         }
       ]
@@ -2000,120 +2039,125 @@
         {
           "atMs": 415000,
           "groups": [
-            {
-              "enemyId": "zombie_brute",
-              "side": "west",
-              "baseCount": 1,
-              "extraPerPlayer": 0
-            },
-            {
-              "enemyId": "zombie_runner",
-              "side": "west",
-              "baseCount": 1,
-              "extraPerPlayer": 1
-            }
+            {"enemyId": "zombie_brute", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
           ]
         },
         {
-          "atMs": 419500,
+          "atMs": 416250,
           "groups": [
-            {
-              "enemyId": "zombie_common",
-              "side": "east",
-              "baseCount": 1,
-              "extraPerPlayer": 1
-            },
-            {
-              "enemyId": "zombie_runner",
-              "side": "east",
-              "baseCount": 1,
-              "extraPerPlayer": 0
-            }
+            {"enemyId": "zombie_brute", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 418000,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 0, "extraPerPlayer": 1},
+            {"enemyId": "zombie_brute", "side": "west", "baseCount": 0, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 419250,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 0, "extraPerPlayer": 1},
+            {"enemyId": "zombie_brute", "side": "west", "baseCount": 0, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 421000,
+          "groups": [
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_brute", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 422250,
+          "groups": [
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_brute", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
           ]
         },
         {
           "atMs": 424000,
           "groups": [
-            {
-              "enemyId": "zombie_runner",
-              "side": "west",
-              "baseCount": 1,
-              "extraPerPlayer": 1
-            },
-            {
-              "enemyId": "zombie_common",
-              "side": "west",
-              "baseCount": 1,
-              "extraPerPlayer": 0
-            }
+            {"enemyId": "zombie_brute", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 0, "extraPerPlayer": 1}
           ]
         },
         {
-          "atMs": 428500,
+          "atMs": 425250,
           "groups": [
-            {
-              "enemyId": "zombie_brute",
-              "side": "east",
-              "baseCount": 1,
-              "extraPerPlayer": 1
-            },
-            {
-              "enemyId": "zombie_common",
-              "side": "east",
-              "baseCount": 1,
-              "extraPerPlayer": 0
-            }
+            {"enemyId": "zombie_brute", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 0, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 427000,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 0, "extraPerPlayer": 1},
+            {"enemyId": "zombie_brute", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 428250,
+          "groups": [
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 0, "extraPerPlayer": 1},
+            {"enemyId": "zombie_brute", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 430000,
+          "groups": [
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 0, "extraPerPlayer": 1}
+          ]
+        },
+        {
+          "atMs": 431250,
+          "groups": [
+            {"enemyId": "zombie_runner", "side": "east", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "west", "baseCount": 0, "extraPerPlayer": 1}
           ]
         },
         {
           "atMs": 433000,
           "groups": [
-            {
-              "enemyId": "zombie_common",
-              "side": "west",
-              "baseCount": 1,
-              "extraPerPlayer": 0
-            },
-            {
-              "enemyId": "zombie_runner",
-              "side": "west",
-              "baseCount": 1,
-              "extraPerPlayer": 1
-            }
+            {"enemyId": "zombie_brute", "side": "west", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
           ]
         },
         {
-          "atMs": 437500,
+          "atMs": 434250,
           "groups": [
-            {
-              "enemyId": "zombie_runner",
-              "side": "east",
-              "baseCount": 1,
-              "extraPerPlayer": 1
-            },
-            {
-              "enemyId": "zombie_common",
-              "side": "east",
-              "baseCount": 1,
-              "extraPerPlayer": 0
-            }
-          ]
-        },
-        {
-          "atMs": 442000,
-          "groups": [
-            {
-              "enemyId": "zombie_brute",
-              "side": "west",
-              "baseCount": 1,
-              "extraPerPlayer": 1
-            },
-            {
-              "enemyId": "zombie_runner",
-              "side": "west",
-              "baseCount": 1,
-              "extraPerPlayer": 0
-            }
+            {"enemyId": "zombie_brute", "side": "west", "baseCount": 1, "extraPerPlayer": 1},
+            {"enemyId": "zombie_runner", "side": "west", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 1, "extraPerPlayer": 0},
+            {"enemyId": "zombie_common", "side": "east", "baseCount": 0, "extraPerPlayer": 1}
           ]
         }
       ]
@@ -2153,13 +2197,13 @@
     "store-ammo": {
       "range": 120,
       "durationMs": 2400,
-      "cooldownMs": 65000,
+      "cooldownMs": 30000,
       "amount": 24
     },
     "loading-ammo": {
       "range": 120,
       "durationMs": 3000,
-      "cooldownMs": 70000,
+      "cooldownMs": 32000,
       "amount": 28
     },
     "pharmacy-medical": {
@@ -2168,5 +2212,19 @@
       "cooldownMs": 75000,
       "amount": 40
     }
-  }
+  },
+  "ammoRoute": [
+    {
+      "supplyId": "loading-ammo",
+      "side": "east",
+      "x": 15216,
+      "y": 14736
+    },
+    {
+      "supplyId": "store-ammo",
+      "side": "west",
+      "x": 13920,
+      "y": 14448
+    }
+  ]
 }

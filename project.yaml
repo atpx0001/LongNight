@@ -1,0 +1,23 @@
+# LongNight 的 CCGS 接入配置。启动顺序与联机回归见 AGENTS.md。
+schema_version: 1
+
+modes:
+  rigor: minimal
+
+# CCGS 的 Web 源码和测试扫描以浏览器客户端为入口。
+engine:
+  name: Web
+  language: TypeScript
+  code_root: client/src
+  test_root: client/tests
+
+platform:
+  targets: [Web]
+  multiplayer: true
+
+commands:
+  build: "npm --prefix client run build && cmake -S server -B /tmp/longnight-demo-build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON && cmake --build /tmp/longnight-demo-build --parallel"
+  # 启动客户端前，先按 AGENTS.md 在另一个终端启动 WebSocket 服务。
+  run: "HOST=127.0.0.1 PORT=8084 LONGNIGHT_WS_PORT=8769 npm --prefix client start"
+  # 在构建完成后运行。覆盖视野、机器人决策和服务端规则。
+  test: "node --test client/tests/scene-vision.test.mjs shared/bots/tests/*.test.mjs && (cd /tmp/longnight-demo-build && ctest --output-on-failure)"

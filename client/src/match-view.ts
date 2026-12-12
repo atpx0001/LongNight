@@ -308,6 +308,7 @@ export class MatchView {
       vision: map?.vision && visionRange && self?.facing ? { facing: self.facing, range: visionRange } : undefined,
       enemies,
       supplies: snapshot.supplies,
+      ammoWaypoint: ended ? undefined : snapshot.ammoWaypoint,
       slowFields: snapshot.slowFields,
       supportObjects: snapshot.supportObjects,
       searchRules: level?.supplies,

@@ -103,6 +103,8 @@
 
 输入成功通过快照体现。普通搜点完成后由服务端发放补给并启动点位共享冷却。多人同时完成同一点时，服务器按加入顺序结算，只有一人领取。
 
+有弹药路线的关卡每房共享一个当前弹药点。只有该点成功完成普通或券搜索后，服务端才在发奖的同一模拟步将路线切到下一处。其他弹药点无法开启搜索或用券。当前点可以继续处于自然冷却。医疗独立结算和用券。
+
 ## 大地图与预置感染者
 
 `match.started.map.grid` 为 `{columns:300,rows:300,tileSize:96,chunkSize:16}`，与本房 `world.width/height` 一致。旧版小地图没有 `grid`。地图发送车库、门、墙、通道、道路和增援入口等稀疏静态地标。所有地标坐标已经是世界坐标。`map.roads[]` 是用于地面渲染的稀疏路段矩形 `{id,x,y,width,height}`，碰撞仍以门和墙为准。`chunkSize` 以格计，块原点从世界 (0,0) 开始，边缘块裁到地图边界。地面网格由客户端按相机范围绘制。
@@ -126,6 +128,8 @@
 新版 `players` 仅含本人与当前可见队友，`team` 包含全房的 `{playerId,classId,connected,hp,maxHp,downed,level}`，无位置。队伍姓名继续以大厅名单为准。
 
 固定弹药点和医疗点只有在收件人本人当前可见时，服务器才在该收件人的对局快照 `supplies[]` 中下发该点及其 `x`、`y` 坐标。点位离开本人视野后，后续快照省略整条记录，客户端随之隐藏位置和提示。新版静态地图的 `map.supplies` 为空数组。
+
+启用了弹药路线的关卡会向全队同步当前路标 `ammoWaypoint`。路标独立于个人视野，指向点位附近的地标。精确补给和预置敌人仍由个人视野决定。大厅目录省略 `ammoRoute`，重连取本房当前路标。
 
 静态地面、道路、墙、建筑和街区界标可在整个画幅内绘制。个人视野外叠一层 50% 半透明纯黑（`rgba(0,0,0,0.5)`），道路和建筑轮廓仍可辨认。箱子、装置、敌人和队友的精确动态位置按本人当前视野下发。动态事件也按收件人的通视过滤。可见的箱子或装置的施放者超出视野时，`ownerPlayerId:null`，箱子的领取者不可见时用 `claimedByPlayerId:null`。越出视野的射击只发可见的枪口反馈，落点归到枪口且省去命中对象。敌人的锁定对象或动作终点在视野外时，对应标识或精确坐标不会发给该收件人。队伍击杀、波次、共享券和最终结算仍使用同一份权威数值。
 
@@ -160,7 +164,8 @@
 | `players[]` | `{playerId,classId,x,y,hp,maxHp,ammo,downed,connected,rescue,interaction}`。救援中 `rescue` 为 `{targetPlayerId,elapsedMs,requiredMs}`，其余为 `null`。`interaction` 为当前附近可用对象 `{kind,targetId}` 或 `null`，`kind` 为 `rescue`、`ammo`、`medical` 或 `support`。 |
 | `enemies[]` | `{enemyId,kindId,x,y,hp,maxHp,targetPlayerId,swing,markedByPlayerId,markedUntilMs,slowedUntilMs,slowMultiplier}`。`enemyId` 标识本局实例，`kindId` 对应配置敌人 ID。蓄势时 `swing` 为 `{skillId,targetPlayerId,doorId,startedAtMs,resolvesAtMs}`，两个目标字段中只有一个有值。追踪、蓄势或标记结束后相关引用为 `null`。状态时间用本局 `elapsedMs` 判断。 |
 | `door` | `{id,closed,hitsRemaining}`。耐久扣至 0 后 `closed:false` 且 `hitsRemaining:0`。 |
-| `supplies[]` | `{supplyId,kind,x,y,availableAtMs,remainingMs}`。加 `searchMs` 表示该点需要的搜索时长，冷却结束时 `remainingMs:0`。新版仅含收件人本人当前可见的固定补给点。 |
+| `supplies[]` | `{supplyId,kind,x,y,availableAtMs,remainingMs}`。加 `searchMs` 表示搜索用时，冷却结束时 `remainingMs:0`。新版仅含本人当前可见的固定补给点。启用路线时可见弹药点带 `active`，`false` 表示等待队伍轮换。 |
+| `ammoWaypoint` | 启用路线时为 `{supplyId,side,x,y}`。方向 `side` 为 `east` 或 `west`，坐标为当前粗路标。 |
 | `startingPlayers` | 开局锁定的人数 N。 |
 | `waves[]` | `{number,side,startsAtMs,planned,spawned}`。每波总数取开局 N，掉线和离场不改变总数。 |
 | `warning` | `{wave,side,spawnsAtMs}` 或 `null`。预警开始时刻来自关卡配置，持续到该波开始。 |
@@ -264,7 +269,7 @@
 | `slowFields[]` | `{fieldId,ownerPlayerId,skillId,x,y,radius,speedMultiplier,expiresAtMs}`。仍在场的临时减速装置。 |
 | `supportObjects[]` | `{supportId,ownerPlayerId,skillId,kind,state,x,y,pickupRange,availableAtMs,expiresAtMs,claimedAtMs,claimedByPlayerId,amount,waitingReason}`。 |
 | `teamSupplyVouchers` | 全队共享的可用补给券数量。另有 `teamSupplyVoucherCap` 表示本房上限。新局从零开始，重连取当前服务器值。 |
-| `supplies[].voucherAvailable` | 点位尚处自然冷却、本周期尚未加搜且团队有券时为 `true`。 |
+| `supplies[].voucherAvailable` | 点位允许搜索、尚处自然冷却、本周期尚未加搜且团队有券时为 `true`。 |
 | `players[].search.useVoucher` | 该次搜索在冷却中的地图点开始时为 `true`。搜索结束时是否扣券由服务端再次检查。 |
 
 冷却结束且还有次数时，技能 `state` 为 `ready`。此时 `blockedReason` 可为 `no_heal_target`（没有有效伤员）、`voucher_capacity`（队伍券位不足）、`max_active`（装置或未领箱达到上限）、`downed`、`offline` 或 `invalid_position`。可直接施放及处在冷却或用尽状态时该字段为 `null`。剩余次数耗尽显示 `exhausted`。

@@ -171,20 +171,20 @@
     {
       "supplyId": "store-ammo",
       "kind": "ammo",
-      "x": 14314,
-      "y": 14746
+      "x": 13728,
+      "y": 14448
     },
     {
       "supplyId": "loading-ammo",
       "kind": "ammo",
-      "x": 15004,
-      "y": 14526
+      "x": 15408,
+      "y": 14736
     },
     {
       "supplyId": "pharmacy-medical",
       "kind": "medical",
-      "x": 14644,
-      "y": 14754
+      "x": 14544,
+      "y": 15312
     }
   ],
   "entries": [

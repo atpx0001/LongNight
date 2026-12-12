@@ -72,6 +72,7 @@ function chooseSite(ctx, memory) {
   if (!needAmmo && !needCare) return null;
   let best = null, high = -Infinity;
   for (const site of memory.sites.values()) {
+    if (site.kind === 'ammo' && frame.ammoWaypoint && site.supplyId !== frame.ammoWaypoint.supplyId) continue;
     if (site.availableAtMs > now && !(site.voucherAvailable && frame.teamSupplyVouchers > 0)) continue;
     if (site.kind === 'ammo' ? !needAmmo : !needCare) continue;
     if (mates.some(q => q.search?.supplyId === site.supplyId)) continue;
@@ -100,9 +101,16 @@ export function chooseActivity(ctx, memory) {
   const site = chooseSite(ctx, memory);
   if (site) return site;
 
+  const needAmmo = self.ammo <= ctx.definition.startingAmmo * 0.65;
+  const waypoint = frame.ammoWaypoint;
+  if (needAmmo && waypoint && !memory.sites.has(waypoint.supplyId)) {
+    if (distance(self, waypoint) > 56) return { goal: waypoint, face: waypoint };
+    return { face: { x: waypoint.x + (waypoint.side === 'east' ? 90 : -90), y: waypoint.y } };
+  }
+
   // Each seat keeps its own view. A shared street and a staggered formation
   // give players a rendezvous even when no teammate is visible.
-  const needsSupplies = self.ammo <= ctx.definition.startingAmmo * 0.65 || self.hp < self.maxHp * 0.78;
+  const needsSupplies = needAmmo || self.hp < self.maxHp * 0.78;
   if (needsSupplies) {
     const p = route[memory.street % route.length];
     if (distance(self, p) < 48 && now >= memory.nextStreetAt) {

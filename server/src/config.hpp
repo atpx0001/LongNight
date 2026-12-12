@@ -111,6 +111,12 @@ struct SearchDefinition {
     double range;
 };
 
+struct AmmoWaypoint {
+    std::size_t supplyIndex;
+    Side side;
+    Point position;
+};
+
 struct PreplacedGroup {
     std::string enemyId;
     int baseCount, extraPerPlayer;
@@ -134,6 +140,7 @@ struct LevelDefinition {
     std::shared_ptr<const District> map;
     std::vector<PreplacedGroup> preplaced;
     std::optional<SpawnRules> spawnRules;
+    std::optional<std::array<AmmoWaypoint, 2>> ammoRoute;
 
     const District& district() const { return map ? *map : legacyDistrict(); }
 };

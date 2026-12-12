@@ -76,7 +76,8 @@ try {
 
   const { a, b, host, guest } = await joinPair(endpoint, 'V4 wire');
   const aId = host.selfPlayerId, bId = guest.selfPlayerId;
-  assert.ok(host.config.levels.every(level => !('preplaced' in level)), 'The lobby omits private spawn positions');
+  assert.ok(host.config.levels.every(level => !('preplaced' in level) && !('ammoRoute' in level)),
+    'The lobby omits private spawn positions and upcoming ammo waypoints');
   const aStart = await a.request('match.start', {}, 'match.started');
   const bStart = await b.wait('match.started');
   assert.deepEqual(aStart.world, { width: 28800, height: 28800 });
@@ -84,6 +85,10 @@ try {
   assert.equal(aStart.map.grid.chunkSize, 16);
   assert.ok(aStart.map.roads.length && aStart.map.walls.length);
   assert.deepEqual(aStart.map.supplies, []);
+  assert.deepEqual(aStart.ammoWaypoint, { supplyId: 'loading-ammo', side: 'east', x: 15216, y: 14736 });
+  assert.deepEqual(bStart.ammoWaypoint, aStart.ammoWaypoint);
+  assert.deepEqual(aStart.supplies, []);
+  assert.deepEqual(bStart.supplies, []);
   assert.equal(aStart.tick, 0);
   assert.equal(enemy(aStart, second).state, 'dormant');
   assert.equal(enemy(aStart, second).source, 'preplaced');
@@ -167,6 +172,7 @@ try {
   assert.equal(legacyStart.players.length, 2);
   assert.equal(legacyStart.team, undefined);
   assert.equal(legacyStart.map.grid, undefined);
+  assert.equal(legacyStart.ammoWaypoint, undefined);
   assert.deepEqual(await legacy.b.wait('match.started'), legacyShared);
   console.log('V4 one process: live map/vision reload keeps the old room pinned, errors name the field, small maps still open');
 

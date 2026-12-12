@@ -161,6 +161,27 @@ test('a closed door blocks shots and routes movement around its padded footprint
   assert.equal(input(s.act(100, { enemies, door: { closed: false } }), 'fire').held, true);
 });
 
+test('an ammo route sends the bot to the current waypoint and clears stale exact site memory', () => {
+  const s = seat('gunner');
+  const low = { ammo: 2 };
+  const east = { supplyId: 'east-ammo', side: 'east', x: 740, y: 560 };
+  const west = { supplyId: 'west-ammo', side: 'west', x: 300, y: 500 };
+  const seenEast = { supplyId: east.supplyId, kind: 'ammo', x: 650, y: 500, active: true, availableAtMs: 0 };
+  const seenWest = { supplyId: west.supplyId, kind: 'ammo', x: 210, y: 500, active: true, availableAtMs: 0 };
+  assert.equal(input(s.act(0, { self: low, ammoWaypoint: east, supplies: [seenEast] }), 'move').dy, 0);
+  const switched = s.act(100, { self: low, ammoWaypoint: west, supplies: [{ ...seenEast, active: false }] });
+  assert.ok(input(switched, 'move').dx < 0);
+  assert.equal(input(switched, 'interact'), undefined);
+  const scout = s.act(200, { self: { ...low, x: west.x }, ammoWaypoint: west });
+  assert.ok(input(scout, 'look').dx < 0);
+  const search = s.act(300, { self: { ...low, x: west.x, interaction: { kind: 'ammo', targetId: west.supplyId } },
+    ammoWaypoint: west, supplies: [seenWest] });
+  assert.equal(input(search, 'interact').held, true);
+  const returnEast = s.act(400, { self: low, ammoWaypoint: east });
+  assert.ok(input(returnEast, 'move').dx > 0 && input(returnEast, 'move').dy > 0);
+  assert.equal(input(returnEast, 'interact').held, false);
+});
+
 test('a stocked commander leaves the opening ammo crate for a teammate, then retrieves an unclaimed box', () => {
   const box = { supportId: 'ammo', ownerPlayerId: 'me', kind: 'ammo_crate', state: 'available',
     x: 516, y: 508, pickupRange: 100, availableAtMs: 0, expiresAtMs: 20000 };

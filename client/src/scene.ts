@@ -7,7 +7,8 @@ import { placeLabels } from "./actor-labels.js";
 import type { ActorVersion } from "./actor-art.js";
 import { ActorAnimations, type ActorFrame, type AnimationCue } from "./animation.js";
 import type {
-  CatalogLevel, DistrictMap, DoorState, Entry, MapRectangle, MatchEnemy, SearchProgress, SlowField, SupplyState, SupportObject,
+  AmmoWaypoint, CatalogLevel, DistrictMap, DoorState, Entry, MapRectangle, MatchEnemy, SearchProgress,
+  SlowField, SupplyState, SupportObject,
 } from "./protocol.js";
 import { loadArtImage, readSupportArt, skillArt, type ArtStrip, type SkillArt, type SupportArt } from "./support-art.js";
 import { supportNames, supportObjectStatus } from "./support-hud.js";
@@ -71,6 +72,7 @@ export interface SceneFrame {
   door?: DoorState;
   enemies?: readonly DistrictEnemy[];
   supplies?: readonly SupplyState[];
+  ammoWaypoint?: AmmoWaypoint;
   slowFields?: readonly SlowField[];
   supportObjects?: readonly SupportObject[];
   searches?: readonly SearchProgress[];
@@ -402,6 +404,10 @@ export class CityScene {
     if (passage && this.sees(this.rectangleCenter(passage))) this.drawPassageMarker(passage, camera);
     for (const supply of supplies) {
       this.drawSupplyMarker(supply, camera, this.frame?.interactionTarget === supply.supplyId);
+    }
+    const waypoint = this.frame?.ammoWaypoint;
+    if (waypoint && !supplies.some(({ supplyId }) => supplyId === waypoint.supplyId)) {
+      this.drawAmmoWaypoint(waypoint, camera);
     }
     for (const field of fields) {
       const point = this.project(field.x, field.y, camera);
@@ -1146,7 +1152,7 @@ export class CityScene {
 
   private drawSearchRange(supply: SupplyState, camera: Vector): void {
     const range = this.frame?.searchRules?.[supply.supplyId]?.range;
-    if (!range || (supply.remainingMs > 0 && !supply.voucherAvailable) ||
+    if (!range || supply.active === false || (supply.remainingMs > 0 && !supply.voucherAvailable) ||
         Math.hypot(supply.x - camera.x, supply.y - camera.y) > range * 1.9) return;
     if (supply.voucherAvailable) {
       this.drawRadius(supply, range, camera, "#a9bdf5");
@@ -1235,7 +1241,8 @@ export class CityScene {
   private drawSupplyCrate(supply: SupplyState, { x, y }: Vector, ctx: CanvasRenderingContext2D): void {
     const image = this.texture(supply.kind === "medical" ? "medical-crate" : "ammo-crate");
     ctx.save();
-    if (supply.remainingMs > 0) ctx.globalAlpha = supply.voucherAvailable ? .82 : .54;
+    if (supply.active === false) ctx.globalAlpha = .44;
+    else if (supply.remainingMs > 0) ctx.globalAlpha = supply.voucherAvailable ? .82 : .54;
     if (image) ctx.drawImage(image, x - 16, y - 26, 32, 32);
     else {
       ctx.fillStyle = supply.kind === "medical" ? "#60a18b" : "#ad8848";
@@ -1247,6 +1254,10 @@ export class CityScene {
   private drawSupplyMarker(supply: SupplyState, camera: Vector, selected: boolean): void {
     const { x, y } = this.project(supply.x, supply.y, camera);
     if (!this.visible({ x, y })) return;
+    if (supply.active === false) {
+      this.drawLabel("弹药已换点", x, y - 30, "#a5b2bc");
+      return;
+    }
     const ctx = this.ctx;
     const medical = supply.kind === "medical";
     const ready = supply.remainingMs === 0;
@@ -1274,6 +1285,24 @@ export class CityScene {
     const label = medical ? "＋ 医疗" : "弹药";
     const time = Math.ceil(supply.remainingMs / 1000) + "s";
     this.drawLabel(ready ? label : label + " · " + (supply.voucherAvailable ? "可用券 · " : "") + time, x, y - 30, color);
+  }
+
+  private drawAmmoWaypoint(waypoint: AmmoWaypoint, camera: Vector): void {
+    const projected = this.project(waypoint.x, waypoint.y, camera);
+    const dx = projected.x - center.x;
+    const dy = projected.y - center.y;
+    const scale = Math.min(1, (center.x - 108) / Math.abs(dx), (center.y - 130) / Math.abs(dy));
+    const x = center.x + dx * scale;
+    const y = center.y + dy * scale;
+    const ctx = this.ctx;
+    const color = "#f0c674";
+    const direction = scale === 1 ? Math.PI / 2 : Math.atan2(dy, dx);
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(direction);
+    quad(ctx, [{ x: 11, y: 0 }, { x: -5, y: 7 }, { x: -2, y: 0 }, { x: -5, y: -7 }], color);
+    ctx.restore();
+    this.drawLabel(waypoint.side === "east" ? "东侧弹药路标" : "西侧弹药路标", x, y - 17, color);
   }
 
   private drawEnemy(

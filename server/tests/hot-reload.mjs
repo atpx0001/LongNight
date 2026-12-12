@@ -31,7 +31,7 @@ async function file(relative, change) {
   const path = join(copied, relative);
   const value = JSON.parse(await readFile(path, 'utf8'));
   change(value);
-  await writeFile(path, JSON.stringify(value, null, 2) + '\n');
+  await writeFile(path, JSON.stringify(value) + '\n');
 }
 
 async function connect(endpoint) {

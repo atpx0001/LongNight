@@ -236,6 +236,12 @@ export interface SupplyState extends SupplySite {
   remainingMs: number;
   searchMs?: number;
   voucherAvailable?: boolean;
+  active?: boolean;
+}
+
+export interface AmmoWaypoint extends Vector {
+  supplyId: string;
+  side: ArrivalSide;
 }
 
 export interface EnemyAction {
@@ -361,6 +367,7 @@ export interface MatchState extends MessageBase {
   enemies?: MatchEnemy[];
   door?: DoorState | null;
   supplies?: SupplyState[];
+  ammoWaypoint?: AmmoWaypoint;
   slowFields?: SlowField[];
   supportObjects?: SupportObject[];
   teamSupplyVouchers?: number;
@@ -493,7 +500,12 @@ function site(value: unknown): value is SupplySite {
 
 function supply(value: unknown): value is SupplyState {
   return object(value) && nonNegative(value.availableAtMs) && nonNegative(value.remainingMs) &&
-    optional(value.searchMs, positive) && optional(value.voucherAvailable, boolean) && site(value);
+    optional(value.searchMs, positive) && optional(value.voucherAvailable, boolean) &&
+    optional(value.active, boolean) && site(value);
+}
+
+function ammoWaypoint(value: unknown): value is AmmoWaypoint {
+  return object(value) && isString(value.supplyId) && side(value.side) && point(value);
 }
 
 function entry(value: unknown): value is Entry {
@@ -794,6 +806,7 @@ function isServerMessage(value: unknown): value is ServerMessage {
         optional(value.queuedSpawns, nonNegative) && optional(value.configVersion, isString) && optional(value.map, map) &&
         optional(value.enemies, (items) => array(items, enemy)) && optional(value.door, (status) => nullable(status, door)) &&
         optional(value.supplies, (items) => array(items, supply)) &&
+        optional(value.ammoWaypoint, ammoWaypoint) &&
         optional(value.slowFields, (items) => array(items, slowField)) &&
         optional(value.supportObjects, (items) => array(items, supportObject)) &&
         optional(value.teamSupplyVouchers, nonNegative) && optional(value.teamSupplyVoucherCap, nonNegative) &&

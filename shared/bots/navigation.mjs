@@ -103,17 +103,20 @@ export function navigation(map, world, closed) {
 const center = rect => ({ x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 });
 const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
 
-export function patrolPoints(map, self, nav, slot, forward) {
+export function patrolPoints(map, self, nav, slot, forward, ammoWaypoint) {
   if (!map?.garage) return [self];
   const home = center(map.garage);
   const gate = map.passages?.length ? center(map.passages[0]) : home;
-  const heading = map.passages?.length ? direction(home, gate) : direction(center(map.door), home);
+  const heading = ammoWaypoint ? direction(home, ammoWaypoint) :
+    map.passages?.length ? direction(home, gate) : direction(center(map.door), home);
   const shift = (p, along, side) => ({
     x: p.x + heading.dx * along - heading.dy * side,
     y: p.y + heading.dy * along + heading.dx * side,
   });
   const span = Math.max(map.garage.width, map.garage.height);
-  const rally = shift(gate, span * 0.80 + forward, (slot % 4 - 1.5) * 26 + 34);
+  const lateral = (slot % 4 - 1.5) * 26 + 34;
+  const rally = ammoWaypoint ? shift(ammoWaypoint, forward - 210, lateral) :
+    shift(gate, span * 0.80 + forward, lateral);
   const route = [rally, shift(rally, -100, 115), shift(rally, 72, 94)];
   // Room roads are public landmarks even in fog. Walk their nearest sections
   // when supplies are scarce until this player actually sights a fixed site.

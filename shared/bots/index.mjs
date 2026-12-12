@@ -25,7 +25,7 @@ export function createBot(room) {
   const level = room.config.levels?.find(l => l.id === room.levelId);
   const memory = { sites: new Map(), street: 0, nextStreetAt: 0 };
   const skillRetryAt = new Map();
-  let map, nav, doorClosed, route;
+  let map, nav, doorClosed, route, routeWaypoint;
   let lastTick = -1, lastActedAt = -Infinity, targetId = null, finished = false;
   let interactHeld = false, nextTapAt = 0, nextAllocationAt = 0;
 
@@ -40,7 +40,16 @@ export function createBot(room) {
     if (frame.map) map = frame.map;
     // Dynamic lists are personal. Only fixed sites that this seat has actually
     // seen are remembered; all enemy/ally/box positions come from this frame.
-    for (const site of frame.supplies ?? []) memory.sites.set(site.supplyId, site);
+    const waypointId = frame.ammoWaypoint?.supplyId;
+    if (waypointId !== memory.ammoWaypointId) {
+      for (const [id, site] of memory.sites) {
+        if (site.kind === 'ammo') memory.sites.delete(id);
+      }
+      memory.ammoWaypointId = waypointId;
+    }
+    for (const site of frame.supplies ?? []) {
+      if (site.active !== false) memory.sites.set(site.supplyId, site);
+    }
     if (!self || self.downed || self.connected === false) {
       interactHeld = false;
       targetId = null;
@@ -51,10 +60,14 @@ export function createBot(room) {
     const lostTarget = targetId !== null && !visible.some(e => e.enemyId === targetId && e.hp > 0);
     if (now - lastActedAt < decisionMs && !lostTarget) return [];
     lastActedAt = now;
-    if (!nav || frame.map || doorClosed !== Boolean(frame.door?.closed)) {
+    const geometryChanged = !nav || frame.map || doorClosed !== Boolean(frame.door?.closed);
+    if (geometryChanged) {
       doorClosed = Boolean(frame.door?.closed);
       nav = navigation(map, frame.world, doorClosed);
-      route = patrolPoints(map, self, nav, slot, role.forward);
+    }
+    if (geometryChanged || routeWaypoint !== waypointId) {
+      route = patrolPoints(map, self, nav, slot, role.forward, frame.ammoWaypoint);
+      routeWaypoint = waypointId;
     }
     const mates = frame.players.filter(p => p.playerId !== selfId && p.connected !== false);
     const threats = visible.filter(e => e.state !== 'dormant' && e.hp > 0);

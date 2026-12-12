@@ -655,6 +655,37 @@ SpawnRules readSpawnRules(const Definition& level, const District& district) {
     return rules;
 }
 
+std::array<AmmoWaypoint, 2> readAmmoRoute(const Definition& level, const LevelDefinition& result) {
+    const auto& route = arrayField(level, level.json, "ammoRoute");
+    if (!result.map || route.size() != 2) {
+        level.invalid("ammoRoute", "An ammo route requires a district map and two waypoints.");
+    }
+    const auto& district = result.district();
+    const Point world{double(district.width()), double(district.height())};
+    std::array<AmmoWaypoint, 2> waypoints;
+    for (std::size_t i = 0; i < waypoints.size(); ++i) {
+        const auto field = indexed("ammoRoute", i);
+        const auto* id = route[i].get<std::string>("supplyId");
+        const auto site = std::find_if(district.supplies.begin(), district.supplies.end(), [&](const SupplySite& value) {
+            return id && value.id == *id && value.kind == SupplyKind::ammo;
+        });
+        if (site == district.supplies.end()) level.invalid(field + ".supplyId", "Expected a map ammo supply ID.");
+        const auto index = static_cast<std::size_t>(site - district.supplies.begin());
+        const auto side = readSide(level, route[i].get<std::string>("side"), field + ".side");
+        if (i > 0 && (index == waypoints[0].supplyIndex || side == waypoints[0].side)) {
+            level.invalid(field, "Route waypoints require different ammo supplies and sides.");
+        }
+        const auto point = readPoint({level, route[i], field + '.'}, world, district.playerRadius);
+        if (!district.openGround(site->position, true, district.playerRadius) ||
+            !district.openGround(point, true, district.playerRadius) ||
+            distance(point, site->position) <= result.supplies[index].range) {
+            level.invalid(field, "Expected open ground and a waypoint outside the supply interaction circle.");
+        }
+        waypoints[i] = {index, side, point};
+    }
+    return waypoints;
+}
+
 LevelDefinition readLevel(const Definition& level, const Config& config) {
     const auto& mapId = level.text("mapId");
     const auto map = config.maps.find(mapId);
@@ -667,7 +698,7 @@ LevelDefinition readLevel(const Definition& level, const Config& config) {
     const int duration = alignedTime(values, "durationMs", 50);
     LevelDefinition result{level.id, duration, values.integer("maxAlivePerPlayer", 1, 32),
                            readWandering(level, config, duration), readWaves(level, config, duration),
-                           readProgression(level), readSearch(level), std::move(district), {}, std::nullopt};
+                           readProgression(level), readSearch(level), std::move(district), {}, std::nullopt, std::nullopt};
     if (result.map) {
         for (const auto& entry : config.classes) {
             if (entry.second.visionRange == 0) {
@@ -677,6 +708,7 @@ LevelDefinition readLevel(const Definition& level, const Config& config) {
         result.preplaced = readPreplaced(level, config, result.district());
         result.spawnRules = readSpawnRules(level, result.district());
     }
+    if (level.json.find("ammoRoute")) result.ammoRoute = readAmmoRoute(level, result);
     const auto validateBatch = [&](const WaveBatch& batch, const std::string& field) {
         for (int players = 2; players <= 4; ++players) {
             const int count = batch.count(players);
@@ -743,9 +775,10 @@ Config loadConfig(const std::filesystem::path& directory) {
     for (const auto& definition : maps) config.maps.emplace(definition.id, readMap(definition));
     for (auto& definition : levels) {
         config.levels.emplace(definition.id, readLevel(definition, config));
-        // Spawn coordinates are authoritative server data and remain outside the lobby catalogue.
+        // Spawn coordinates and upcoming route waypoints stay outside the lobby catalogue.
         auto publicLevel = *definition.json.as<Json::Object>();
         publicLevel.erase("preplaced");
+        publicLevel.erase("ammoRoute");
         definition.json = std::move(publicLevel);
     }
 

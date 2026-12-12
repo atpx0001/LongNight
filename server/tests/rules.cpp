@@ -4,7 +4,9 @@
 #include <array>
 #include <chrono>
 #include <cmath>
+#include <fstream>
 #include <iostream>
+#include <iterator>
 #include <map>
 #include <stdexcept>
 
@@ -89,16 +91,47 @@ std::shared_ptr<Config> quietConfig(const std::shared_ptr<const Config>& config,
 }
 
 std::shared_ptr<const Config> legacyRules(const std::shared_ptr<const Config>& current) {
+    std::ifstream file(LONGNIGHT_TEST_DIR "/fixtures/legacy-level.json");
+    const std::string encoded((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+    const auto fixture = parseJson(encoded);
+    require(fixture.has_value(), "The legacy schedule fixture is valid JSON");
+
     auto copy = std::make_shared<Config>(*current);
     auto& level = copy->levels.at(std::string(defaultLevelId));
     level.map.reset();
     level.preplaced.clear();
     level.spawnRules.reset();
-    level.maxAlivePerPlayer = 5;
-    level.waves.front().batches.resize(2);
+    level.ammoRoute.reset();
+    level.maxAlivePerPlayer = number(*fixture, "maxAlivePerPlayer");
+    level.waves.clear();
+    for (const auto& wave : array(*fixture, "waves")) {
+        WaveDefinition parsed{int(number(wave, "startsAtMs")), int(number(wave, "warningAtMs")), {}, {}};
+        for (const auto& side : array(wave, "sides")) {
+            parsed.sides.push_back(*side.as<std::string>() == "west" ? Side::west : Side::east);
+        }
+        for (const auto& batch : array(wave, "batches")) {
+            WaveBatch parsedBatch{int(number(batch, "atMs")), {}};
+            for (const auto& group : array(batch, "groups")) {
+                parsedBatch.groups.push_back({text(group, "enemyId"), text(group, "side") == "west" ? Side::west : Side::east,
+                                              int(number(group, "baseCount")), int(number(group, "extraPerPlayer"))});
+            }
+            parsed.batches.push_back(std::move(parsedBatch));
+        }
+        level.waves.push_back(std::move(parsed));
+    }
+    const auto& wandering = field(*fixture, "wandering");
     level.wandering.clear();
-    for (int i = 0; i < 7; ++i) {
-        level.wandering.push_back({20000 + 55000 * i, {{std::string(commonEnemyId), i % 2 == 0 ? Side::west : Side::east, 1, 0}}});
+    int side = 0;
+    for (auto time = int(number(wandering, "startsAtMs")); time < number(wandering, "endsBeforeMs");
+         time += int(number(wandering, "intervalMs"))) {
+        const auto& name = *array(wandering, "sides")[side++ % 2].as<std::string>();
+        level.wandering.push_back({time, {{text(wandering, "enemyId"), name == "west" ? Side::west : Side::east, 1, 0}}});
+    }
+    const auto& supplies = legacyDistrict().supplies;
+    for (std::size_t i = 0; i < supplies.size(); ++i) {
+        const auto& rule = field(field(*fixture, "supplies"), supplies[i].id);
+        level.supplies[i] = {int(number(rule, "durationMs")), int(number(rule, "cooldownMs")),
+                             int(number(rule, "amount")), number(rule, "range")};
     }
     return copy;
 }
@@ -1024,6 +1057,9 @@ void checkReconnect(const std::filesystem::path& directory) {
     game.update(base + 200ms);
     const auto before = wire.last(1, "match.state");
     const auto guestBefore = wire.last(2, "match.state");
+    require(field(before, "ammoWaypoint").dump() == field(guestBefore, "ammoWaypoint").dump() &&
+            array(before, "supplies").empty() && array(guestBefore, "supplies").empty(),
+            "Game broadcasts the same coarse waypoint to both connections while the exact sites remain hidden");
     send(1, 200, {{"type", "player.look"}, {"held", true}, {"dx", 0}, {"dy", -1}});
     game.disconnect(1, base + 200ms);
     const auto hostChange = wire.last(2, "room.state");
@@ -1277,6 +1313,7 @@ void checkPersistentEnemies(const std::shared_ptr<const Config>& config) {
 
 void checkFogSupport(const std::shared_ptr<const Config>& config) {
     auto copy = districtFixture(config);
+    copy->levels.at(std::string(defaultLevelId)).ammoRoute.reset();
     const auto& district = districtLevel(*copy).district();
     const auto site = district.supplies[1].position;
     Match match(copy, {{"a", "engineer", site + Point{-90, 0}, true},
@@ -1319,6 +1356,222 @@ void checkFogSupport(const std::shared_ptr<const Config>& config) {
             "A successful visible voucher search rewards once and keeps the original deadline");
 }
 
+const Json* supplyBy(const Json& state, std::string_view id) {
+    for (const auto& supply : array(state, "supplies")) {
+        if (text(supply, "supplyId") == id) return &supply;
+    }
+    return nullptr;
+}
+
+const std::string& ammoWaypointId(const Json& state) {
+    return text(field(state, "ammoWaypoint"), "supplyId");
+}
+
+void checkAmmoRoute(const std::shared_ptr<const Config>& config) {
+    const auto fixture = districtFixture(config);
+    const auto& level = districtLevel(*fixture);
+    const auto& route = *level.ammoRoute;
+    const auto& east = level.district().supplies[route[0].supplyIndex];
+    const auto& west = level.district().supplies[route[1].supplyIndex];
+    Match match(fixture, {{"a", "commander", east.position + Point{-45, 0}, true},
+                          {"b", "gunner", east.position + Point{65, 0}, true},
+                          {"w", "engineer", west.position + Point{-50, 0}, true}});
+    auto eastView = Json(match.snapshot(true, "a"));
+    const auto behind = Json(match.snapshot(true, "b"));
+    auto westView = Json(match.snapshot(true, "w"));
+    require(east.id == "loading-ammo" && west.id == "store-ammo" &&
+            position(field(eastView, "ammoWaypoint")).x == route[0].position.x &&
+            field(eastView, "ammoWaypoint").dump() == field(westView, "ammoWaypoint").dump() &&
+            !supplyBy(behind, east.id) && !supplyBy(westView, east.id) &&
+            boolean(*supplyBy(eastView, east.id), "active") && !boolean(*supplyBy(westView, west.id), "active"),
+            "The shared coarse east waypoint does not reveal exact sites outside each player's view");
+    const auto tap = [&](std::string_view id) {
+        tapInteraction(match, id);
+        match.advanceTo(match.elapsedMs() + 50);
+    };
+    Json::Object ack;
+    require(match.useSkill("a", "commander_supply_crate", "route-test", ack) == SkillError::none, "Voucher crate deployed");
+    match.advanceTo(1000);
+    tap("a");
+    tap("w");
+    require(number(frame(match), "teamSupplyVouchers") == 1 && isNull(field(player(frame(match), "w"), "search")),
+            "The west point is locked even with a voucher before the east search");
+    tap("a");
+    tap("a");
+    match.look("b", true, {-1, 0});
+    tap("b");
+    match.setConnected("b", false);
+    match.setConnected("b", true);
+    auto state = frame(match);
+    require(ammoWaypointId(state) == east.id && number(state, "searchesCompleted") == 0 &&
+            isNull(field(player(state, "a"), "search")) && isNull(field(player(state, "b"), "search")),
+            "Cancel and disconnect leave the active waypoint and all awards untouched");
+
+    match.clearEvents();
+    tapInteraction(match, "a");
+    tap("b");
+    state = frame(match);
+    require(!isNull(field(player(state, "a"), "search")) && !isNull(field(player(state, "b"), "search")),
+            "The two east interactions start on the same step");
+    match.advanceTo(match.elapsedMs() + level.supplies[route[0].supplyIndex].durationMs);
+    state = frame(match);
+    const auto naturalDeadline = number(*supplyBy(state, east.id), "availableAtMs");
+    require(ammoWaypointId(state) == west.id && countEvents(state, "supplyUsed") == 1 &&
+            text(event(state, "supplyUsed"), "playerId") == "a" && number(event(state, "supplyUsed"), "amount") == 84 &&
+            text(event(state, "searchCancelled"), "reason") == "taken" && number(state, "teamSupplyVouchers") == 1,
+            "Same-step ordinary search pays once, rotates once and preserves the voucher");
+    tap("a");
+    state = frame(match);
+    require(isNull(field(player(state, "a"), "search")) && !boolean(*supplyBy(state, east.id), "voucherAvailable") &&
+            ammoWaypointId(state) == west.id, "The cooling east point cannot take a voucher while west is active");
+
+    tap("w");
+    match.advanceTo(match.elapsedMs() + level.supplies[route[1].supplyIndex].durationMs);
+    state = frame(match);
+    require(ammoWaypointId(state) == east.id && number(state, "searchesCompleted") == 2 &&
+            boolean(*supplyBy(state, east.id), "voucherAvailable"),
+            "Success at west returns to east even while east is cooling");
+    match.clearEvents();
+    tapInteraction(match, "a");
+    tap("b");
+    require(boolean(field(player(frame(match), "a"), "search"), "useVoucher") &&
+            boolean(field(player(frame(match), "b"), "search"), "useVoucher"), "Both east taps may compete for the voucher");
+    match.advanceTo(match.elapsedMs() + level.supplies[route[0].supplyIndex].durationMs);
+    tap("w");
+    state = frame(match);
+    require(ammoWaypointId(state) == west.id && number(state, "searchesCompleted") == 3 &&
+            number(state, "teamSupplyVouchers") == 0 && countEvents(state, "supplyUsed") == 1 &&
+            boolean(event(state, "supplyUsed"), "usedVoucher") && number(*supplyBy(state, east.id), "availableAtMs") == naturalDeadline &&
+            isNull(field(player(state, "w"), "search")) && !boolean(*supplyBy(state, east.id), "active"),
+            "A contested voucher pays and rotates once, retains the original cooldown, and cooling west remains selected");
+}
+
+void checkRouteMedicalAndDamage(const std::shared_ptr<const Config>& config) {
+    auto fixture = districtFixture(config);
+    fixture->enemies.at(std::string(commonEnemyId)).maxHp = 1;
+    const auto& level = districtLevel(*fixture);
+    const auto east = level.district().supplies[1].position;
+    const auto medical = level.district().supplies[2].position;
+    Match match(fixture, {{"east", "assault", east, true}, {"med", "commander", medical, true}});
+    tapInteraction(match, "east");
+    match.advanceTo(50);
+    match.spawnEnemy(commonEnemyId, Side::east, east + Point{40, 0});
+    match.advanceTo(700);
+    require(text(event(frame(match), "searchCancelled"), "reason") == "damaged" &&
+            number(frame(match), "searchesCompleted") == 0 && ammoWaypointId(frame(match)) == "loading-ammo",
+            "Damage interrupts the active ammo search without rotating");
+    shot(match, "east", {1, 0});
+
+    Json::Object ack;
+    require(match.useSkill("med", "commander_supply_crate", "medical-test", ack) == SkillError::none, "Medical fixture gets a voucher");
+    match.advanceTo(match.elapsedMs() + 1000);
+    tapInteraction(match, "med");
+    match.advanceTo(match.elapsedMs() + 50);
+    for (int search = 0; search < 2; ++search) {
+        match.spawnEnemy(commonEnemyId, Side::east, medical + Point{40, 0});
+        match.advanceTo(match.elapsedMs() + 650);
+        shot(match, "med", {1, 0});
+        tapInteraction(match, "med");
+        match.advanceTo(match.elapsedMs() + 50 + level.supplies[2].durationMs);
+        const auto state = frame(match);
+        require(ammoWaypointId(state) == "loading-ammo" && number(player(state, "med"), "hp") == number(player(state, "med"), "maxHp") &&
+                number(state, "teamSupplyVouchers") == 1 - search &&
+                boolean(event(state, "supplyUsed"), "usedVoucher") == (search == 1),
+                "Normal and voucher medical searches preserve the ammo waypoint and original medical behavior");
+    }
+}
+
+void checkDistrictQueueRecovery(const std::shared_ptr<const Config>& config) {
+    for (const bool globalCap : {false, true}) {
+        auto fixture = districtFixture(config);
+        auto& level = fixture->levels.at(std::string(defaultLevelId));
+        if (globalCap) level.maxAlivePerPlayer = 1;
+        else level.spawnRules->localAlivePerPlayer = 1;
+        const std::string kind(commonEnemyId);
+        level.waves = {{50, 0, {Side::west}, {{50, {{kind, Side::west, 2, 0}}}}}};
+        level.wandering = {{50, {{kind, Side::east, 1, 0}}}};
+        fixture->enemies.at(kind).maxHp = 1;
+        Match match(fixture, {{"a", "assault", {25600, 25000}, true}, {"b", "assault", {25700, 25000}, true}});
+        match.spawnEnemy(kind, Side::east, {25900, 25000});
+        match.advanceTo(50);
+        require(number(frame(match), "queuedSpawns") == 3 && number(frame(match), "reinforcementAlive") == 1,
+                "The full two-unit wave waits and blocks the smaller waiting batch on the same tick");
+        shot(match, "a", {1, 0});
+        match.advanceTo(150);
+        const auto state = frame(match);
+        require(number(array(state, "waves")[0], "spawned") == 2 && number(state, "wanderingSpawned") == 0 &&
+                number(state, "queuedSpawns") == 1 && number(state, "reinforcementAlive") == 2,
+                "Freeing either district cap admits the complete head batch before the smaller batch");
+    }
+}
+
+void checkAmmoRouteTraversal(const std::shared_ptr<const Config>& config) {
+    auto fixture = std::make_shared<Config>(*config);
+    auto& level = fixture->levels.at(std::string(defaultLevelId));
+    const auto& district = level.district();
+    const auto& east = district.supplies[1];
+    const auto& west = district.supplies[0];
+    const auto& medical = district.supplies[2];
+    level.waves.clear();
+    level.wandering.clear();
+    for (auto& item : fixture->skills) {
+        if (auto* swing = std::get_if<MeleeSwing>(&item.second)) swing->damage = swing->doorHits = 0;
+        if (auto* charge = std::get_if<ChargeAttack>(&item.second)) charge->damage = 0;
+    }
+    for (int players = 2; players <= 4; ++players) {
+        const auto spacing = players == 4 ? district.fullRoomSpacing : district.spacing;
+        std::vector<StartingPlayer> seats;
+        for (int i = 0; i < players; ++i) {
+            seats.push_back({std::to_string(i), "sniper", district.startCenter + Point{(i - (players - 1) / 2.0) * spacing, 0}, true});
+        }
+        const Match home(fixture, seats);
+        require(number(frame(home), "activeEnemies") == 0, "No relocated preplaced enemy starts inside a garage seat's alert range");
+    }
+    Match walk(fixture, {{"a", "sniper", district.startCenter - Point{60, 0}, true},
+                         {"b", "sniper", district.startCenter + Point{60, 0}, true}});
+    const auto seesAmbush = [](const Json& view) {
+        const auto self = position(player(view, "a"));
+        for (const auto& enemy : array(view, "enemies")) {
+            if (text(enemy, "source") == "preplaced" && text(enemy, "state") == "active" &&
+                distance(self, position(enemy)) <= nearbyEnemyRange) return true;
+        }
+        return false;
+    };
+    const auto travel = [&](std::initializer_list<Point> path) {
+        bool encountered = false;
+        for (const auto goal : path) {
+            for (int step = 0; step < 200; ++step) {
+                const Json view(walk.snapshot(false, "a"));
+                const auto& self = player(view, "a");
+                const auto delta = goal - position(self);
+                if (magnitude(delta) < 1) break;
+                if (step == 199) throw std::runtime_error("The closed-door route must stay traversable");
+                const auto stride = number(self, "moveSpeed") * simulationStepMs / 1000;
+                walk.move("a", delta * (1 / std::max(stride, magnitude(delta))));
+                encountered = encountered || seesAmbush(view);
+                walk.advanceTo(walk.elapsedMs() + simulationStepMs);
+            }
+        }
+        return encountered;
+    };
+    require(travel({{14712, 14448}, {14712, 14640}, {15216, 14640}, {15216, 14736}, east.position - Point{35, 0}}) &&
+            supplyBy(Json(walk.snapshot(false, "a")), east.id), "Moving out east reveals a preplaced ambush and the exact east supply");
+    bool encounteredWest = travel({{15408, 14640}, {13920, 14640}, {13920, 14448}, west.position + Point{35, 0}});
+    require(supplyBy(Json(walk.snapshot(false, "a")), west.id), "The south detour reaches the west supply");
+    for (const auto facing : {Point{1, 0}, Point{0, 1}, Point{-1, 0}, Point{0, -1}}) {
+        walk.look("a", true, facing);
+        encounteredWest = encounteredWest || seesAmbush(Json(walk.snapshot(false, "a")));
+    }
+    walk.look("a", false, {});
+    require(encounteredWest, "The west approach or a turn at the supply reveals a preplaced ambush");
+    travel({{13920, 14448}, {13920, 14640}, {14496, 14640}, {14496, 15312}, medical.position - Point{35, 0}});
+    require(supplyBy(Json(walk.snapshot(false, "a")), medical.id), "The southern medical point has a reachable detour");
+    travel({{14496, 15312}, {14496, 14640}, {14712, 14640}, {14712, 14448}, district.startCenter});
+    const auto retreat = frame(walk);
+    require(district.insideGarage(position(player(retreat, "a"))) && boolean(field(retreat, "door"), "closed"),
+            "The team can return to the garage with the west shutter still closed");
+}
+
 void checkLargeSchedule(const std::shared_ptr<const Config>& config) {
     const auto& level = districtLevel(*config);
     const auto& district = level.district();
@@ -1358,6 +1611,16 @@ void checkLargeSchedule(const std::shared_ptr<const Config>& config) {
         if (auto* charge = std::get_if<ChargeAttack>(&skill.second)) charge->damage = 0;
     }
     require(!level.wandering.empty(), "The formal level has a wandering reinforcement schedule");
+    require(level.waves.size() == 6 && level.wandering.size() == 120 && level.durationMs == 480000 &&
+            level.maxAlivePerPlayer == 12 && level.spawnRules->localAlivePerPlayer == 16,
+            "Formal schedules retain six warnings and dawn with the raised global and local caps");
+    for (std::size_t i = 0; i < level.waves.size(); ++i) {
+        const auto& wave = level.waves[i];
+        require(wave.startsAtMs - wave.warningAtMs == 10000 &&
+                wave.sides.size() == (i >= 4 ? 2u : 1u), "Ten-second wave warnings preserve the entrance count");
+    }
+    constexpr std::array<int, 3> expectedMain{132, 228, 324};
+    constexpr std::array<int, 3> expectedBetween{120, 152, 184};
     const auto& firstBatch = level.wandering.front();
     for (int players = 2; players <= 4; ++players) {
         std::vector<StartingPlayer> party;
@@ -1370,6 +1633,7 @@ void checkLargeSchedule(const std::shared_ptr<const Config>& config) {
         int wanderingPlanned = 0;
         for (const auto& batch : level.wandering) wanderingPlanned += expectedBatchCount(batch);
         const int firstCount = expectedBatchCount(firstBatch);
+        require(wanderingPlanned == expectedBetween[players - 2], "The refined candidate's wave gaps are doubled for every room size");
 
         Match arena(safe, party);
         arena.advanceTo(firstBatch.atMs);
@@ -1390,14 +1654,16 @@ void checkLargeSchedule(const std::shared_ptr<const Config>& config) {
                 require(!visibleGround(member.position, position(enemy)), "Spawns start outside all drawing rectangles");
                 closest = std::min(closest, distance(member.position, position(enemy)));
             }
-            require(closest >= 630 && closest <= 1152, "Reinforcements appear within fighting distance in remote regions");
+            require(closest >= level.spawnRules->minPlayerDistance - .002 &&
+                    closest <= level.spawnRules->maxPlayerDistance + .002,
+                    "Reinforcements obey the minimum and maximum distances in remote regions");
         }
         require(activeWandering == firstCount, "The first-batch active enemy records match the configured group count");
         arena.advanceTo(480000);
         const auto final = frame(arena);
         int planned = 0;
         for (const auto& wave : array(final, "waves")) planned += static_cast<int>(number(wave, "planned"));
-        require(planned == 28 * players && number(final, "reinforcementAlive") <= 6 * players &&
+        require(planned == expectedMain[players - 2] && number(final, "reinforcementAlive") <= 12 * players &&
                 number(final, "queuedSpawns") > 0 && number(final, "elapsedMs") == 480000,
                 "Six full plans reach dawn and unconsumed batches cannot exceed the live cap");
         const auto pressure = field(field(final, "result"), "pressure");
@@ -1417,7 +1683,12 @@ int main(int argc, char** argv) {
         checkDistrictVision(current);
         checkPersistentEnemies(current);
         checkFogSupport(current);
+        checkAmmoRoute(current);
+        checkRouteMedicalAndDamage(current);
+        checkAmmoRouteTraversal(current);
+        checkDistrictQueueRecovery(current);
         checkLargeSchedule(current);
+        std::cout << "Garage route  doubled 2/3/4 plans, placement, queue recovery, closed-door travel, fog and atomic searches\n";
         std::cout << "V4  large map, individual fog, deterministic patrol, target locks, reinforcements and pressure\n";
         std::cout << "Config " << original->version << '\n';
         checkMovement(original);

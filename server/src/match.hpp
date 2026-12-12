@@ -196,6 +196,7 @@ private:
     bool reachesDoor(Point from, double range) const;
 
     void updateInteractions();
+    bool supplyActive(std::size_t index) const;
     bool canUseSupply(const Player& player, std::size_t index) const;
     void startSearch(Player& player, std::size_t index);
     void cancelSearch(Player& player, std::string_view reason);
@@ -222,6 +223,7 @@ private:
     Json::Array events_, departed_;
     std::array<Milliseconds, baseSupplySites.size()> supplyAvailableAt_{};
     std::array<bool, baseSupplySites.size()> voucherUsedInCooldown_{};
+    std::size_t ammoRouteIndex_ = 0;
     struct WaveState { std::size_t nextBatch = 0; int planned = 0, spawned = 0, enqueued = 0, spawnedBatches = 0; };
     struct PendingBatch { const WaveBatch* batch; int waveIndex; };
     std::vector<WaveState> waveState_;

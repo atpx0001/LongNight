@@ -53,7 +53,7 @@ HOST=0.0.0.0 PORT=8084 LONGNIGHT_WS_PORT=8769 npm --prefix client start
 
 ## 大地图与个人视野
 
-每格 96 世界单位，地图范围 28800 × 28800。地面、有限路段、车库、门和围墙都取本房地图数据，客户端仅绘制镜头附近。门框的装饰梁让出名牌，身体继续按脚点与墙、屋顶和门板逐面判断深度。[旧房 427888 同帧遮挡对照](evidence/occlusion-same-frame-427888.png)
+每格 96 世界单位，地图范围 28800 × 28800。地面、有限路段、车库、门和围墙都取本房地图数据，客户端仅绘制镜头附近。道路中心虚线从每条路的起点开始重复，镜头移动时黄线与斑马线的相对位置保持不变。门框的装饰梁让出名牌，身体继续按脚点与墙、屋顶和门板逐面判断深度。[旧房 427888 同帧遮挡对照](evidence/occlusion-same-frame-427888.png)
 
 视野以世界朝向为基准，前方左右各 60°，并受职业视距、画幅、实墙和闭门限制。瞄准开火优先，其次是明确观察，再次是移动。停下后保持最后朝向。暗区的静态道路和建筑叠一层 50% 黑色，敌人、队友、箱子、装置、地图补给和相应的世界提示随个人视野显隐。队伍名单始终显示血量，重连以服务端保存的朝向恢复。
 
@@ -61,7 +61,7 @@ HOST=0.0.0.0 PORT=8084 LONGNIGHT_WS_PORT=8769 npm --prefix client start
 
 ```sh
 npm --prefix client run build
-node --test client/tests/scene-vision.test.mjs
+node --test client/tests/*.test.mjs
 node server/tests/district.mjs /tmp/longnight-demo-build/longnight-server
 ```
 

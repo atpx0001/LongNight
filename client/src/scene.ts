@@ -603,7 +603,8 @@ export class CityScene {
       ctx.strokeStyle = "#dcb673";
       ctx.lineWidth = 2;
       ctx.setLineDash([size * .35, size * .65]);
-      ctx.lineDashOffset = -(horizontal ? x - road.x : y - road.y);
+      // Continue the dash pattern from the road's world origin after viewport clipping.
+      ctx.lineDashOffset = (horizontal ? x - road.x : y - road.y) % size;
       ctx.beginPath();
       if (horizontal) {
         const middle = road.y + road.height / 2;

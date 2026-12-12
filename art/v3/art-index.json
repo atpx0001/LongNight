@@ -1,0 +1,1855 @@
+{
+  "version": 1,
+  "assetRoot": "art/v3",
+  "defaultScale": 1,
+  "directions": {
+    "FL": {
+      "row": 0,
+      "mirrorX": false
+    },
+    "BL": {
+      "row": 1,
+      "mirrorX": false
+    },
+    "FR": {
+      "row": 0,
+      "mirrorX": true
+    },
+    "BR": {
+      "row": 1,
+      "mirrorX": true
+    }
+  },
+  "artVersion": 3,
+  "designSize": [
+    1624,
+    750
+  ],
+  "actorCell": [
+    128,
+    80
+  ],
+  "actorAnchor": [
+    64,
+    64
+  ],
+  "classes": {
+    "assault": {
+      "walk": {
+        "path": "sprites/anim/assault-walk.png",
+        "size": [
+          512,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "loop": true,
+        "frameMs": [
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "fire": {
+        "path": "sprites/anim/assault-fire.png",
+        "size": [
+          256,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1
+        ],
+        "loop": false,
+        "frameMs": [
+          50,
+          50
+        ],
+        "muzzleFirstFrame": {
+          "FL": [
+            38,
+            39
+          ],
+          "BL": [
+            38,
+            35
+          ]
+        }
+      },
+      "downed": {
+        "path": "sprites/anim/assault-downed.png",
+        "size": [
+          128,
+          80
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0
+        ],
+        "loop": false,
+        "rows": {
+          "FL": 0,
+          "BL": 0,
+          "FR": 0,
+          "BR": 0
+        }
+      },
+      "static": {
+        "path": "sprites/assault.png",
+        "size": [
+          512,
+          768
+        ],
+        "anchor": [
+          256,
+          700
+        ],
+        "scale": 0.2,
+        "direction": "FL",
+        "source": "walk",
+        "frame": 0
+      }
+    },
+    "sniper": {
+      "walk": {
+        "path": "sprites/anim/sniper-walk.png",
+        "size": [
+          512,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "loop": true,
+        "frameMs": [
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "fire": {
+        "path": "sprites/anim/sniper-fire.png",
+        "size": [
+          256,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1
+        ],
+        "loop": false,
+        "frameMs": [
+          60,
+          80
+        ],
+        "muzzleFirstFrame": {
+          "FL": [
+            20,
+            39
+          ],
+          "BL": [
+            20,
+            34
+          ]
+        }
+      },
+      "downed": {
+        "path": "sprites/anim/sniper-downed.png",
+        "size": [
+          128,
+          80
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0
+        ],
+        "loop": false,
+        "rows": {
+          "FL": 0,
+          "BL": 0,
+          "FR": 0,
+          "BR": 0
+        }
+      },
+      "static": {
+        "path": "sprites/sniper.png",
+        "size": [
+          512,
+          768
+        ],
+        "anchor": [
+          256,
+          700
+        ],
+        "scale": 0.2,
+        "direction": "FL",
+        "source": "walk",
+        "frame": 0
+      }
+    },
+    "gunner": {
+      "walk": {
+        "path": "sprites/anim/gunner-walk.png",
+        "size": [
+          512,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "loop": true,
+        "frameMs": [
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "fire": {
+        "path": "sprites/anim/gunner-fire.png",
+        "size": [
+          256,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1
+        ],
+        "loop": false,
+        "frameMs": [
+          40,
+          60
+        ],
+        "muzzleFirstFrame": {
+          "FL": [
+            28,
+            42
+          ],
+          "BL": [
+            28,
+            36
+          ]
+        }
+      },
+      "downed": {
+        "path": "sprites/anim/gunner-downed.png",
+        "size": [
+          128,
+          80
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0
+        ],
+        "loop": false,
+        "rows": {
+          "FL": 0,
+          "BL": 0,
+          "FR": 0,
+          "BR": 0
+        }
+      },
+      "static": {
+        "path": "sprites/gunner.png",
+        "size": [
+          512,
+          768
+        ],
+        "anchor": [
+          256,
+          700
+        ],
+        "scale": 0.2,
+        "direction": "FL",
+        "source": "walk",
+        "frame": 0
+      }
+    },
+    "medic": {
+      "walk": {
+        "path": "sprites/anim/medic-walk.png",
+        "size": [
+          512,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "loop": true,
+        "frameMs": [
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "fire": {
+        "path": "sprites/anim/medic-fire.png",
+        "size": [
+          256,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1
+        ],
+        "loop": false,
+        "frameMs": [
+          48,
+          58
+        ],
+        "muzzleFirstFrame": {
+          "FL": [
+            39,
+            38
+          ],
+          "BL": [
+            39,
+            35
+          ]
+        }
+      },
+      "downed": {
+        "path": "sprites/anim/medic-downed.png",
+        "size": [
+          128,
+          80
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0
+        ],
+        "loop": false,
+        "rows": {
+          "FL": 0,
+          "BL": 0,
+          "FR": 0,
+          "BR": 0
+        }
+      },
+      "support": {
+        "path": "sprites/anim/medic-support.png",
+        "size": [
+          384,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1,
+          2
+        ],
+        "loop": false,
+        "frameMs": [
+          105,
+          105,
+          105
+        ]
+      },
+      "static": {
+        "path": "sprites/medic.png",
+        "size": [
+          512,
+          768
+        ],
+        "anchor": [
+          256,
+          700
+        ],
+        "scale": 0.2,
+        "direction": "FL",
+        "source": "walk",
+        "frame": 0
+      }
+    },
+    "engineer": {
+      "walk": {
+        "path": "sprites/anim/engineer-walk.png",
+        "size": [
+          512,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "loop": true,
+        "frameMs": [
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "fire": {
+        "path": "sprites/anim/engineer-fire.png",
+        "size": [
+          256,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1
+        ],
+        "loop": false,
+        "frameMs": [
+          40,
+          52
+        ],
+        "muzzleFirstFrame": {
+          "FL": [
+            43,
+            40
+          ],
+          "BL": [
+            43,
+            37
+          ]
+        }
+      },
+      "downed": {
+        "path": "sprites/anim/engineer-downed.png",
+        "size": [
+          128,
+          80
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0
+        ],
+        "loop": false,
+        "rows": {
+          "FL": 0,
+          "BL": 0,
+          "FR": 0,
+          "BR": 0
+        }
+      },
+      "support": {
+        "path": "sprites/anim/engineer-support.png",
+        "size": [
+          384,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1,
+          2
+        ],
+        "loop": false,
+        "frameMs": [
+          105,
+          105,
+          105
+        ]
+      },
+      "static": {
+        "path": "sprites/engineer.png",
+        "size": [
+          512,
+          768
+        ],
+        "anchor": [
+          256,
+          700
+        ],
+        "scale": 0.2,
+        "direction": "FL",
+        "source": "walk",
+        "frame": 0
+      }
+    },
+    "commander": {
+      "walk": {
+        "path": "sprites/anim/commander-walk.png",
+        "size": [
+          512,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "loop": true,
+        "frameMs": [
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "fire": {
+        "path": "sprites/anim/commander-fire.png",
+        "size": [
+          256,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1
+        ],
+        "loop": false,
+        "frameMs": [
+          53,
+          58
+        ],
+        "muzzleFirstFrame": {
+          "FL": [
+            33,
+            37
+          ],
+          "BL": [
+            33,
+            34
+          ]
+        }
+      },
+      "downed": {
+        "path": "sprites/anim/commander-downed.png",
+        "size": [
+          128,
+          80
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0
+        ],
+        "loop": false,
+        "rows": {
+          "FL": 0,
+          "BL": 0,
+          "FR": 0,
+          "BR": 0
+        }
+      },
+      "support": {
+        "path": "sprites/anim/commander-support.png",
+        "size": [
+          384,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1,
+          2
+        ],
+        "loop": false,
+        "frameMs": [
+          105,
+          105,
+          105
+        ]
+      },
+      "static": {
+        "path": "sprites/commander.png",
+        "size": [
+          512,
+          768
+        ],
+        "anchor": [
+          256,
+          700
+        ],
+        "scale": 0.2,
+        "direction": "FL",
+        "source": "walk",
+        "frame": 0
+      }
+    }
+  },
+  "enemies": {
+    "zombie_common": {
+      "walk": {
+        "path": "sprites/anim/zombie_common-walk.png",
+        "size": [
+          512,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "loop": true,
+        "frameMs": [
+          150,
+          150,
+          150,
+          150
+        ]
+      },
+      "windup": {
+        "path": "sprites/anim/zombie_common-windup.png",
+        "size": [
+          256,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1
+        ],
+        "loop": false,
+        "fractions": [
+          0.35,
+          0.65
+        ],
+        "clock": "windupProgress"
+      },
+      "swipe": {
+        "path": "sprites/anim/zombie_common-swipe.png",
+        "size": [
+          256,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1
+        ],
+        "loop": false,
+        "frameMs": [
+          60,
+          100
+        ]
+      },
+      "static": {
+        "path": "sprites/zombie_common.png",
+        "size": [
+          512,
+          768
+        ],
+        "anchor": [
+          256,
+          700
+        ],
+        "scale": 0.2,
+        "direction": "FR",
+        "source": "windup",
+        "frame": 1
+      }
+    },
+    "zombie_runner": {
+      "walk": {
+        "path": "sprites/anim/zombie_runner-walk.png",
+        "size": [
+          512,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "loop": true,
+        "frameMs": [
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "windup": {
+        "path": "sprites/anim/zombie_runner-windup.png",
+        "size": [
+          256,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1
+        ],
+        "loop": false,
+        "fractions": [
+          0.35,
+          0.65
+        ],
+        "clock": "windupProgress"
+      },
+      "charge": {
+        "path": "sprites/anim/zombie_runner-charge.png",
+        "size": [
+          512,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "loop": false,
+        "fractions": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "clock": "chargeProgress"
+      },
+      "hit": {
+        "path": "sprites/anim/zombie_runner-hit.png",
+        "size": [
+          256,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1
+        ],
+        "loop": false,
+        "frameMs": [
+          70,
+          70
+        ]
+      },
+      "downed": {
+        "path": "sprites/anim/zombie_runner-downed.png",
+        "size": [
+          128,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0
+        ],
+        "loop": false
+      },
+      "static": {
+        "path": "sprites/zombie_runner.png",
+        "size": [
+          512,
+          768
+        ],
+        "anchor": [
+          256,
+          700
+        ],
+        "scale": 0.2,
+        "direction": "FR",
+        "source": "walk",
+        "frame": 0
+      }
+    },
+    "zombie_brute": {
+      "walk": {
+        "path": "sprites/anim/zombie_brute-walk.png",
+        "size": [
+          512,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "loop": true,
+        "frameMs": [
+          245,
+          245,
+          245,
+          245
+        ]
+      },
+      "windup": {
+        "path": "sprites/anim/zombie_brute-windup.png",
+        "size": [
+          256,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1
+        ],
+        "loop": false,
+        "fractions": [
+          0.35,
+          0.65
+        ],
+        "clock": "windupProgress"
+      },
+      "slam": {
+        "path": "sprites/anim/zombie_brute-slam.png",
+        "size": [
+          512,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "loop": false,
+        "frameMs": [
+          80,
+          80,
+          80,
+          80
+        ]
+      },
+      "hit": {
+        "path": "sprites/anim/zombie_brute-hit.png",
+        "size": [
+          256,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0,
+          1
+        ],
+        "loop": false,
+        "frameMs": [
+          70,
+          70
+        ]
+      },
+      "downed": {
+        "path": "sprites/anim/zombie_brute-downed.png",
+        "size": [
+          128,
+          160
+        ],
+        "cell": [
+          128,
+          80
+        ],
+        "anchor": [
+          64,
+          64
+        ],
+        "frames": [
+          0
+        ],
+        "loop": false
+      },
+      "static": {
+        "path": "sprites/zombie_brute.png",
+        "size": [
+          512,
+          768
+        ],
+        "anchor": [
+          256,
+          700
+        ],
+        "scale": 0.2,
+        "direction": "FR",
+        "source": "walk",
+        "frame": 0
+      }
+    }
+  },
+  "objects": {
+    "ammo_crate": {
+      "path": "scene/commander-ammo.png",
+      "size": [
+        120,
+        40
+      ],
+      "cell": [
+        40,
+        40
+      ],
+      "anchor": [
+        20,
+        32
+      ],
+      "states": {
+        "waiting": 0,
+        "available": 1,
+        "claimed": 2
+      }
+    },
+    "supply_crate": {
+      "path": "scene/commander-supplies.png",
+      "size": [
+        120,
+        40
+      ],
+      "cell": [
+        40,
+        40
+      ],
+      "anchor": [
+        20,
+        32
+      ],
+      "states": {
+        "waiting": 0,
+        "available": 1,
+        "claimed": 2
+      }
+    },
+    "slow_field": {
+      "path": "scene/engineer-device.png",
+      "size": [
+        120,
+        40
+      ],
+      "cell": [
+        40,
+        40
+      ],
+      "anchor": [
+        20,
+        32
+      ],
+      "states": {
+        "waiting": 0,
+        "available": 1,
+        "expired": 2
+      }
+    }
+  },
+  "fx": {
+    "heal": {
+      "path": "fx/medic-heal.png",
+      "size": [
+        144,
+        48
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        42
+      ],
+      "frames": [
+        0,
+        1,
+        2
+      ],
+      "frameMs": [
+        120,
+        120,
+        120
+      ]
+    },
+    "slow_field_range": {
+      "path": "fx/engineer-range.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "radiusPx": 30,
+      "space": "world"
+    },
+    "muzzle": {
+      "path": "fx/muzzle-flash.png",
+      "size": [
+        64,
+        24
+      ],
+      "cell": [
+        32,
+        24
+      ],
+      "anchor": [
+        4,
+        12
+      ],
+      "frames": [
+        0,
+        1
+      ],
+      "frameMs": [
+        35,
+        45
+      ],
+      "direction": "+X"
+    },
+    "swipe": {
+      "path": "fx/claw-swipe.png",
+      "size": [
+        128,
+        48
+      ],
+      "cell": [
+        64,
+        48
+      ],
+      "anchor": [
+        12,
+        24
+      ],
+      "frames": [
+        0,
+        1
+      ],
+      "frameMs": [
+        60,
+        100
+      ],
+      "direction": "+X"
+    }
+  },
+  "hud": {
+    "demo-hud-icons": {
+      "path": "ui/demo-hud-icons.png",
+      "size": [
+        160,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "icons": {
+        "clock": 0,
+        "health": 1,
+        "ammo": 2,
+        "aim": 3,
+        "hand": 4
+      }
+    },
+    "wave-survival-icons": {
+      "path": "ui/wave-survival-icons.png",
+      "size": [
+        192,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "icons": {
+        "search_available": 0,
+        "search_active": 1,
+        "search_complete": 2,
+        "firepower": 3,
+        "vitality": 4,
+        "mobility": 5
+      }
+    },
+    "support-class-icons": {
+      "path": "ui/support-class-icons.png",
+      "size": [
+        256,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "icons": {
+        "heal": 0,
+        "slow_field": 1,
+        "ammo_crate": 2,
+        "supply_crate": 3,
+        "voucher": 4,
+        "ready": 5,
+        "waiting": 6,
+        "claimed": 7
+      }
+    },
+    "skill-icons": {
+      "path": "ui/skill-icons.png",
+      "size": [
+        576,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "icons": {
+        "assault_rifle": 0,
+        "assault_mark": 1,
+        "sniper_rifle": 2,
+        "sniper_interrupt": 3,
+        "gunner_lmg": 4,
+        "gunner_suppress": 5,
+        "medic_carbine": 6,
+        "medic_heal": 7,
+        "engineer_smg": 8,
+        "engineer_slow_device": 9,
+        "commander_rifle": 10,
+        "commander_ammo_crate": 11,
+        "commander_supply_crate": 12,
+        "zombie_pursuit": 13,
+        "zombie_swipe": 14,
+        "zombie_runner_swipe": 15,
+        "zombie_runner_charge": 16,
+        "zombie_brute_smash": 17
+      },
+      "optional": true
+    }
+  },
+  "skillIconSheet": "skill-icons",
+  "skillVisuals": {
+    "assault_rifle": {
+      "actors": [
+        "assault"
+      ],
+      "name": "突击步枪",
+      "icon": 0,
+      "clip": "fire",
+      "fx": "muzzle"
+    },
+    "assault_mark": {
+      "actors": [
+        "assault"
+      ],
+      "name": "标记",
+      "icon": 1,
+      "program": "markOnHit"
+    },
+    "sniper_rifle": {
+      "actors": [
+        "sniper"
+      ],
+      "name": "狙击步枪",
+      "icon": 2,
+      "clip": "fire",
+      "fx": "muzzle"
+    },
+    "sniper_interrupt": {
+      "actors": [
+        "sniper"
+      ],
+      "name": "打断",
+      "icon": 3,
+      "program": "interruptOnHit"
+    },
+    "gunner_lmg": {
+      "actors": [
+        "gunner"
+      ],
+      "name": "轻机枪",
+      "icon": 4,
+      "clip": "fire",
+      "fx": "muzzle"
+    },
+    "gunner_suppress": {
+      "actors": [
+        "gunner"
+      ],
+      "name": "压制",
+      "icon": 5,
+      "program": "slowOnHit"
+    },
+    "medic_carbine": {
+      "actors": [
+        "medic"
+      ],
+      "name": "医疗卡宾枪",
+      "icon": 6,
+      "actor": "medic",
+      "clip": "fire",
+      "reuseFx": "fx/muzzle-flash.png"
+    },
+    "medic_heal": {
+      "actors": [
+        "medic"
+      ],
+      "name": "现场治疗",
+      "icon": 7,
+      "actor": "medic",
+      "clip": "support",
+      "fx": "heal"
+    },
+    "engineer_smg": {
+      "actors": [
+        "engineer"
+      ],
+      "name": "工程冲锋枪",
+      "icon": 8,
+      "actor": "engineer",
+      "clip": "fire",
+      "reuseFx": "fx/muzzle-flash.png"
+    },
+    "engineer_slow_device": {
+      "actors": [
+        "engineer"
+      ],
+      "name": "减速装置",
+      "icon": 9,
+      "actor": "engineer",
+      "clip": "support",
+      "object": "slow_field",
+      "fx": "slow_field_range"
+    },
+    "commander_rifle": {
+      "actors": [
+        "commander"
+      ],
+      "name": "勤务步枪",
+      "icon": 10,
+      "actor": "commander",
+      "clip": "fire",
+      "reuseFx": "fx/muzzle-flash.png"
+    },
+    "commander_ammo_crate": {
+      "actors": [
+        "commander"
+      ],
+      "name": "呼叫弹药箱",
+      "icon": 11,
+      "actor": "commander",
+      "clip": "support",
+      "object": "ammo_crate"
+    },
+    "commander_supply_crate": {
+      "actors": [
+        "commander"
+      ],
+      "name": "呼叫战地物资箱",
+      "icon": 12,
+      "actor": "commander",
+      "clip": "support",
+      "object": "supply_crate"
+    },
+    "zombie_pursuit": {
+      "actors": [
+        "zombie_common",
+        "zombie_runner",
+        "zombie_brute"
+      ],
+      "name": "追猎",
+      "icon": 13,
+      "clip": "walk"
+    },
+    "zombie_swipe": {
+      "actors": [
+        "zombie_common"
+      ],
+      "name": "挥抓",
+      "icon": 14,
+      "clips": [
+        "windup",
+        "swipe"
+      ]
+    },
+    "zombie_runner_swipe": {
+      "actors": [
+        "zombie_runner"
+      ],
+      "name": "轻抓",
+      "icon": 15,
+      "clip": "windup",
+      "fx": "swipe"
+    },
+    "zombie_runner_charge": {
+      "actors": [
+        "zombie_runner"
+      ],
+      "name": "冲锋",
+      "icon": 16,
+      "clips": [
+        "windup",
+        "charge"
+      ]
+    },
+    "zombie_brute_smash": {
+      "actors": [
+        "zombie_brute"
+      ],
+      "name": "重击",
+      "icon": 17,
+      "clips": [
+        "windup",
+        "slam"
+      ]
+    }
+  },
+  "scene": {
+    "ammo-crate": {
+      "path": "scene/ammo-crate.png",
+      "size": [
+        32,
+        32
+      ],
+      "space": "screen",
+      "anchor": [
+        16,
+        26
+      ]
+    },
+    "asphalt": {
+      "path": "scene/asphalt.png",
+      "size": [
+        48,
+        48
+      ],
+      "space": "world",
+      "tile": [
+        96,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "concrete": {
+      "path": "scene/concrete.png",
+      "size": [
+        48,
+        32
+      ],
+      "space": "facade",
+      "alignment": "base",
+      "repeat": 96
+    },
+    "cyan-threshold": {
+      "path": "scene/cyan-threshold.png",
+      "size": [
+        32,
+        32
+      ],
+      "space": "world",
+      "anchor": [
+        16,
+        0
+      ],
+      "extent": [
+        104,
+        64
+      ],
+      "axis": "+X"
+    },
+    "east-passage": {
+      "path": "scene/east-passage.png",
+      "size": [
+        64,
+        32
+      ],
+      "space": "gate",
+      "alignment": "base",
+      "height": 60,
+      "transparentPassage": true
+    },
+    "garage-floor": {
+      "path": "scene/garage-floor.png",
+      "size": [
+        48,
+        48
+      ],
+      "space": "world",
+      "tile": [
+        96,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "medical-crate": {
+      "path": "scene/medical-crate.png",
+      "size": [
+        32,
+        32
+      ],
+      "space": "screen",
+      "anchor": [
+        16,
+        26
+      ]
+    },
+    "metal-roof": {
+      "path": "scene/metal-roof.png",
+      "size": [
+        48,
+        32
+      ],
+      "space": "world",
+      "tile": [
+        96,
+        64
+      ],
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "metal-wall": {
+      "path": "scene/metal-wall.png",
+      "size": [
+        48,
+        32
+      ],
+      "space": "facade",
+      "alignment": "base",
+      "repeat": 96
+    },
+    "north-front": {
+      "path": "scene/north-front.png",
+      "size": [
+        64,
+        32
+      ],
+      "space": "facade",
+      "alignment": "base",
+      "face": "south",
+      "repeat": false,
+      "height": 118
+    },
+    "oil-spill": {
+      "path": "scene/oil-spill.png",
+      "size": [
+        192,
+        96
+      ],
+      "space": "screen",
+      "anchor": [
+        96,
+        48
+      ],
+      "rotation": 0,
+      "layer": "ground-before-fog",
+      "interactive": false
+    },
+    "pavement": {
+      "path": "scene/pavement.png",
+      "size": [
+        48,
+        48
+      ],
+      "space": "world",
+      "tile": [
+        96,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "pharmacy-front": {
+      "path": "scene/pharmacy-front.png",
+      "size": [
+        64,
+        32
+      ],
+      "space": "facade",
+      "alignment": "base",
+      "face": "south",
+      "repeat": false,
+      "height": 118
+    },
+    "store-front": {
+      "path": "scene/store-front.png",
+      "size": [
+        64,
+        32
+      ],
+      "space": "facade",
+      "alignment": "base",
+      "face": "south",
+      "repeat": false,
+      "height": 118
+    },
+    "warehouse-front": {
+      "path": "scene/warehouse-front.png",
+      "size": [
+        64,
+        32
+      ],
+      "space": "facade",
+      "alignment": "base",
+      "face": "south",
+      "repeat": false,
+      "height": 118
+    },
+    "warm-threshold": {
+      "path": "scene/warm-threshold.png",
+      "size": [
+        32,
+        32
+      ],
+      "space": "world",
+      "anchor": [
+        16,
+        0
+      ],
+      "extent": [
+        104,
+        64
+      ],
+      "axis": "-X"
+    },
+    "weeds": {
+      "path": "scene/weeds.png",
+      "size": [
+        192,
+        96
+      ],
+      "space": "screen",
+      "anchor": [
+        96,
+        48
+      ],
+      "rotation": 0,
+      "layer": "ground-before-fog",
+      "interactive": false
+    },
+    "west-shutter-closed": {
+      "path": "scene/west-shutter-closed.png",
+      "size": [
+        64,
+        32
+      ],
+      "space": "gate",
+      "alignment": "base",
+      "height": 60,
+      "transparentPassage": false
+    },
+    "west-shutter-open": {
+      "path": "scene/west-shutter-open.png",
+      "size": [
+        64,
+        32
+      ],
+      "space": "gate",
+      "alignment": "base",
+      "height": 60,
+      "transparentPassage": true
+    },
+    "wet-amber": {
+      "path": "scene/wet-amber.png",
+      "size": [
+        192,
+        96
+      ],
+      "space": "screen",
+      "anchor": [
+        96,
+        48
+      ],
+      "rotation": 0,
+      "layer": "ground-before-fog",
+      "interactive": false
+    },
+    "wet-mint": {
+      "path": "scene/wet-mint.png",
+      "size": [
+        192,
+        96
+      ],
+      "space": "screen",
+      "anchor": [
+        96,
+        48
+      ],
+      "rotation": 0,
+      "layer": "ground-before-fog",
+      "interactive": false
+    }
+  },
+  "mapId": "garage-district",
+  "grid": {
+    "columns": 300,
+    "rows": 300,
+    "tileSize": 96,
+    "chunkSize": 16
+  },
+  "mapSource": "../../shared/config/maps/garage-district.json",
+  "storefronts": {
+    "store-block": "store-front",
+    "pharmacy-block": "pharmacy-front",
+    "warehouse": "warehouse-front",
+    "north-block": "north-front"
+  },
+  "supportIndex": "support-classes-art.json",
+  "waveIndex": "wave-survival-art.json"
+}

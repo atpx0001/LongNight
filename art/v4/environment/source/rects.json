@@ -1,0 +1,89 @@
+{
+  "store-front": {
+    "id": "store-block",
+    "source": "fronts",
+    "rect": [
+      4,
+      4,
+      923,
+      415
+    ],
+    "size": [
+      264,
+      120
+    ]
+  },
+  "pharmacy-front": {
+    "id": "pharmacy-block",
+    "source": "fronts",
+    "rect": [
+      933,
+      4,
+      923,
+      415
+    ],
+    "size": [
+      264,
+      120
+    ]
+  },
+  "warehouse-front": {
+    "id": "warehouse",
+    "source": "fronts",
+    "rect": [
+      4,
+      424,
+      923,
+      417
+    ],
+    "size": [
+      264,
+      120
+    ]
+  },
+  "north-front": {
+    "id": "north-block",
+    "source": "fronts",
+    "rect": [
+      933,
+      424,
+      923,
+      417
+    ],
+    "size": [
+      264,
+      120
+    ]
+  },
+  "metal-wall": {
+    "id": "east",
+    "source": "side",
+    "rect": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "size": [
+      128,
+      128
+    ],
+    "repeatWorldX": 96
+  },
+  "concrete": {
+    "id": "short-south",
+    "source": "service-bay",
+    "rect": [
+      0,
+      0,
+      1339,
+      1175
+    ],
+    "size": [
+      144,
+      126
+    ],
+    "repeatWorldX": 96,
+    "edge": "steel-post"
+  }
+}

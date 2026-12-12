@@ -1,0 +1,46 @@
+{
+  "url": "http://127.0.0.1:8084/?demo=1",
+  "clientArea": [
+    1624,
+    750
+  ],
+  "phoneArea": [
+    812,
+    375
+  ],
+  "input": "E, right mouse",
+  "roles": [
+    "指挥官",
+    "突击手",
+    "狙击手",
+    "火力手",
+    "医疗兵",
+    "工程兵"
+  ],
+  "native": [
+    "asphalt.png",
+    "concrete.png",
+    "garage-floor.png",
+    "metal-roof.png",
+    "metal-wall.png",
+    "north-front.png",
+    "pavement.png",
+    "pharmacy-front.png",
+    "store-front.png",
+    "warehouse-front.png",
+    "wet-amber.png",
+    "wet-mint.png"
+  ],
+  "idleLoaded": [
+    "assault",
+    "commander",
+    "engineer",
+    "gunner",
+    "medic",
+    "sniper",
+    "zombie_brute",
+    "zombie_common",
+    "zombie_runner"
+  ],
+  "trialOverrides": []
+}

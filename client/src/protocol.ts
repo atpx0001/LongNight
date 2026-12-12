@@ -12,12 +12,12 @@ export const previewClasses = [
 ];
 
 const colors: Readonly<Record<string, string>> = {
-  assault: "#f0c674",
-  sniper: "#8bd7ca",
-  gunner: "#de9b87",
-  medic: "#a8eadb",
-  engineer: "#f8b65a",
-  commander: "#a3bbff",
+  assault: "#ffa389",
+  sniper: "#93baff",
+  gunner: "#efb673",
+  medic: "#83f1b0",
+  engineer: "#ff9c3f",
+  commander: "#53f1de",
 };
 
 export function classColor(classId: string | null): string {

@@ -1,0 +1,368 @@
+{
+  "cell": [
+    256,
+    200
+  ],
+  "anchor": [
+    128,
+    168
+  ],
+  "muzzle": {
+    "assault": {
+      "FL": [
+        76,
+        54
+      ],
+      "BL": [
+        65,
+        54
+      ]
+    },
+    "sniper": {
+      "FL": [
+        67,
+        56
+      ],
+      "BL": [
+        64,
+        54
+      ]
+    },
+    "gunner": {
+      "FL": [
+        60,
+        58
+      ],
+      "BL": [
+        60,
+        57
+      ]
+    },
+    "medic": {
+      "FL": [
+        78,
+        57
+      ],
+      "BL": [
+        78,
+        58
+      ]
+    },
+    "engineer": {
+      "FL": [
+        75,
+        52
+      ],
+      "BL": [
+        72,
+        50
+      ]
+    },
+    "commander": {
+      "FL": [
+        62,
+        54
+      ],
+      "BL": [
+        58,
+        53
+      ]
+    }
+  },
+  "idle": [
+    "assault",
+    "sniper",
+    "gunner",
+    "medic",
+    "engineer",
+    "commander",
+    "zombie_common",
+    "zombie_runner",
+    "zombie_brute"
+  ],
+  "scale": 0.5,
+  "rows": [
+    "FL",
+    "BL"
+  ],
+  "actors": {
+    "assault": {
+      "name": "突击手",
+      "static": "sprites/assault.png",
+      "height": 143,
+      "actions": {
+        "idle": {
+          "path": "sprites/anim/assault-idle.png",
+          "cols": 1,
+          "rows": 2
+        },
+        "walk": {
+          "path": "sprites/anim/assault-walk.png",
+          "cols": 4,
+          "rows": 2
+        },
+        "fire": {
+          "path": "sprites/anim/assault-fire.png",
+          "cols": 2,
+          "rows": 2
+        },
+        "downed": {
+          "path": "sprites/anim/assault-downed.png",
+          "cols": 1,
+          "rows": 1
+        }
+      }
+    },
+    "sniper": {
+      "name": "狙击手",
+      "static": "sprites/sniper.png",
+      "height": 146,
+      "actions": {
+        "idle": {
+          "path": "sprites/anim/sniper-idle.png",
+          "cols": 1,
+          "rows": 2
+        },
+        "walk": {
+          "path": "sprites/anim/sniper-walk.png",
+          "cols": 4,
+          "rows": 2
+        },
+        "fire": {
+          "path": "sprites/anim/sniper-fire.png",
+          "cols": 2,
+          "rows": 2
+        },
+        "downed": {
+          "path": "sprites/anim/sniper-downed.png",
+          "cols": 1,
+          "rows": 1
+        }
+      }
+    },
+    "gunner": {
+      "name": "火力手",
+      "static": "sprites/gunner.png",
+      "height": 150,
+      "actions": {
+        "idle": {
+          "path": "sprites/anim/gunner-idle.png",
+          "cols": 1,
+          "rows": 2
+        },
+        "walk": {
+          "path": "sprites/anim/gunner-walk.png",
+          "cols": 4,
+          "rows": 2
+        },
+        "fire": {
+          "path": "sprites/anim/gunner-fire.png",
+          "cols": 2,
+          "rows": 2
+        },
+        "downed": {
+          "path": "sprites/anim/gunner-downed.png",
+          "cols": 1,
+          "rows": 1
+        }
+      }
+    },
+    "medic": {
+      "name": "医疗兵",
+      "static": "sprites/medic.png",
+      "height": 141,
+      "actions": {
+        "idle": {
+          "path": "sprites/anim/medic-idle.png",
+          "cols": 1,
+          "rows": 2
+        },
+        "walk": {
+          "path": "sprites/anim/medic-walk.png",
+          "cols": 4,
+          "rows": 2
+        },
+        "fire": {
+          "path": "sprites/anim/medic-fire.png",
+          "cols": 2,
+          "rows": 2
+        },
+        "downed": {
+          "path": "sprites/anim/medic-downed.png",
+          "cols": 1,
+          "rows": 1
+        },
+        "support": {
+          "path": "sprites/anim/medic-support.png",
+          "cols": 3,
+          "rows": 2
+        }
+      }
+    },
+    "engineer": {
+      "name": "工程兵",
+      "static": "sprites/engineer.png",
+      "height": 145,
+      "actions": {
+        "idle": {
+          "path": "sprites/anim/engineer-idle.png",
+          "cols": 1,
+          "rows": 2
+        },
+        "walk": {
+          "path": "sprites/anim/engineer-walk.png",
+          "cols": 4,
+          "rows": 2
+        },
+        "fire": {
+          "path": "sprites/anim/engineer-fire.png",
+          "cols": 2,
+          "rows": 2
+        },
+        "downed": {
+          "path": "sprites/anim/engineer-downed.png",
+          "cols": 1,
+          "rows": 1
+        },
+        "support": {
+          "path": "sprites/anim/engineer-support.png",
+          "cols": 3,
+          "rows": 2
+        }
+      }
+    },
+    "commander": {
+      "name": "指挥官",
+      "static": "sprites/commander.png",
+      "height": 147,
+      "actions": {
+        "idle": {
+          "path": "sprites/anim/commander-idle.png",
+          "cols": 1,
+          "rows": 2
+        },
+        "walk": {
+          "path": "sprites/anim/commander-walk.png",
+          "cols": 4,
+          "rows": 2
+        },
+        "fire": {
+          "path": "sprites/anim/commander-fire.png",
+          "cols": 2,
+          "rows": 2
+        },
+        "downed": {
+          "path": "sprites/anim/commander-downed.png",
+          "cols": 1,
+          "rows": 1
+        },
+        "support": {
+          "path": "sprites/anim/commander-support.png",
+          "cols": 3,
+          "rows": 2
+        }
+      }
+    },
+    "zombie_common": {
+      "name": "游荡者",
+      "static": "sprites/zombie_common.png",
+      "height": 137,
+      "actions": {
+        "idle": {
+          "path": "sprites/anim/zombie_common-idle.png",
+          "cols": 1,
+          "rows": 2
+        },
+        "walk": {
+          "path": "sprites/anim/zombie_common-walk.png",
+          "cols": 4,
+          "rows": 2
+        },
+        "windup": {
+          "path": "sprites/anim/zombie_common-windup.png",
+          "cols": 2,
+          "rows": 2
+        },
+        "swipe": {
+          "path": "sprites/anim/zombie_common-swipe.png",
+          "cols": 2,
+          "rows": 2
+        }
+      }
+    },
+    "zombie_runner": {
+      "name": "疾行者",
+      "static": "sprites/zombie_runner.png",
+      "height": 127,
+      "actions": {
+        "idle": {
+          "path": "sprites/anim/zombie_runner-idle.png",
+          "cols": 1,
+          "rows": 2
+        },
+        "walk": {
+          "path": "sprites/anim/zombie_runner-walk.png",
+          "cols": 4,
+          "rows": 2
+        },
+        "windup": {
+          "path": "sprites/anim/zombie_runner-windup.png",
+          "cols": 2,
+          "rows": 2
+        },
+        "charge": {
+          "path": "sprites/anim/zombie_runner-charge.png",
+          "cols": 4,
+          "rows": 2
+        },
+        "hit": {
+          "path": "sprites/anim/zombie_runner-hit.png",
+          "cols": 2,
+          "rows": 2
+        },
+        "downed": {
+          "path": "sprites/anim/zombie_runner-downed.png",
+          "cols": 1,
+          "rows": 2
+        }
+      }
+    },
+    "zombie_brute": {
+      "name": "重击者",
+      "static": "sprites/zombie_brute.png",
+      "height": 160,
+      "actions": {
+        "idle": {
+          "path": "sprites/anim/zombie_brute-idle.png",
+          "cols": 1,
+          "rows": 2
+        },
+        "walk": {
+          "path": "sprites/anim/zombie_brute-walk.png",
+          "cols": 4,
+          "rows": 2
+        },
+        "windup": {
+          "path": "sprites/anim/zombie_brute-windup.png",
+          "cols": 2,
+          "rows": 2
+        },
+        "slam": {
+          "path": "sprites/anim/zombie_brute-slam.png",
+          "cols": 4,
+          "rows": 2
+        },
+        "hit": {
+          "path": "sprites/anim/zombie_brute-hit.png",
+          "cols": 2,
+          "rows": 2
+        },
+        "downed": {
+          "path": "sprites/anim/zombie_brute-downed.png",
+          "cols": 1,
+          "rows": 2
+        }
+      }
+    }
+  }
+}

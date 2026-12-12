@@ -1,0 +1,333 @@
+{
+  "location": "http://127.0.0.1:8084/?demo=1",
+  "width": 1624,
+  "height": 750,
+  "title": "LongNight",
+  "images": [
+    {
+      "file": "/art/v4/actors.json",
+      "status": 200,
+      "bytes": 7636
+    },
+    {
+      "file": "/art/v4/environment/asphalt.png",
+      "status": 200,
+      "bytes": 8450
+    },
+    {
+      "file": "/art/v4/environment/pavement.png",
+      "status": 200,
+      "bytes": 6529
+    },
+    {
+      "file": "/art/v4/environment/garage-floor.png",
+      "status": 200,
+      "bytes": 6612
+    },
+    {
+      "file": "/art/v4/environment/metal-roof.png",
+      "status": 200,
+      "bytes": 5195
+    },
+    {
+      "file": "/art/v4/environment/metal-wall.png",
+      "status": 200,
+      "bytes": 15612
+    },
+    {
+      "file": "/art/v4/environment/store-front.png",
+      "status": 200,
+      "bytes": 65733
+    },
+    {
+      "file": "/art/v4/environment/warehouse-front.png",
+      "status": 200,
+      "bytes": 63664
+    },
+    {
+      "file": "/art/v4/environment/pharmacy-front.png",
+      "status": 200,
+      "bytes": 63641
+    },
+    {
+      "file": "/art/v4/environment/wet-amber.png",
+      "status": 200,
+      "bytes": 11974
+    },
+    {
+      "file": "/art/v4/environment/wet-mint.png",
+      "status": 200,
+      "bytes": 11948
+    },
+    {
+      "file": "/art/v4/environment/north-front.png",
+      "status": 200,
+      "bytes": 66561
+    },
+    {
+      "file": "/art/v4/sprites/assault.png",
+      "status": 200,
+      "bytes": 18540
+    },
+    {
+      "file": "/art/v4/sprites/anim/assault-idle.png",
+      "status": 200,
+      "bytes": 36789
+    },
+    {
+      "file": "/art/v4/sprites/anim/assault-walk.png",
+      "status": 200,
+      "bytes": 152591
+    },
+    {
+      "file": "/art/v4/sprites/anim/assault-fire.png",
+      "status": 200,
+      "bytes": 59405
+    },
+    {
+      "file": "/art/v4/sprites/sniper.png",
+      "status": 200,
+      "bytes": 27018
+    },
+    {
+      "file": "/art/v4/sprites/anim/sniper-idle.png",
+      "status": 200,
+      "bytes": 51905
+    },
+    {
+      "file": "/art/v4/sprites/anim/assault-downed.png",
+      "status": 200,
+      "bytes": 12957
+    },
+    {
+      "file": "/art/v4/sprites/anim/sniper-fire.png",
+      "status": 200,
+      "bytes": 87132
+    },
+    {
+      "file": "/art/v4/sprites/anim/sniper-walk.png",
+      "status": 200,
+      "bytes": 203248
+    },
+    {
+      "file": "/art/v4/sprites/anim/sniper-downed.png",
+      "status": 200,
+      "bytes": 16439
+    },
+    {
+      "file": "/art/v4/sprites/gunner.png",
+      "status": 200,
+      "bytes": 26681
+    },
+    {
+      "file": "/art/v4/sprites/anim/gunner-idle.png",
+      "status": 200,
+      "bytes": 51979
+    },
+    {
+      "file": "/art/v4/sprites/anim/gunner-fire.png",
+      "status": 200,
+      "bytes": 81580
+    },
+    {
+      "file": "/art/v4/sprites/anim/gunner-walk.png",
+      "status": 200,
+      "bytes": 194211
+    },
+    {
+      "file": "/art/v4/sprites/anim/gunner-downed.png",
+      "status": 200,
+      "bytes": 14585
+    },
+    {
+      "file": "/art/v4/sprites/anim/medic-idle.png",
+      "status": 200,
+      "bytes": 46529
+    },
+    {
+      "file": "/art/v4/sprites/medic.png",
+      "status": 200,
+      "bytes": 24604
+    },
+    {
+      "file": "/art/v4/sprites/anim/medic-walk.png",
+      "status": 200,
+      "bytes": 156360
+    },
+    {
+      "file": "/art/v4/sprites/anim/medic-downed.png",
+      "status": 200,
+      "bytes": 15373
+    },
+    {
+      "file": "/art/v4/sprites/anim/medic-fire.png",
+      "status": 200,
+      "bytes": 66289
+    },
+    {
+      "file": "/art/v4/sprites/anim/medic-support.png",
+      "status": 200,
+      "bytes": 133778
+    },
+    {
+      "file": "/art/v4/sprites/engineer.png",
+      "status": 200,
+      "bytes": 26706
+    },
+    {
+      "file": "/art/v4/sprites/anim/engineer-idle.png",
+      "status": 200,
+      "bytes": 50626
+    },
+    {
+      "file": "/art/v4/sprites/anim/engineer-walk.png",
+      "status": 200,
+      "bytes": 187277
+    },
+    {
+      "file": "/art/v4/sprites/anim/engineer-downed.png",
+      "status": 200,
+      "bytes": 17270
+    },
+    {
+      "file": "/art/v4/sprites/anim/engineer-fire.png",
+      "status": 200,
+      "bytes": 73996
+    },
+    {
+      "file": "/art/v4/sprites/anim/engineer-support.png",
+      "status": 200,
+      "bytes": 155852
+    },
+    {
+      "file": "/art/v4/sprites/commander.png",
+      "status": 200,
+      "bytes": 27459
+    },
+    {
+      "file": "/art/v4/sprites/anim/commander-idle.png",
+      "status": 200,
+      "bytes": 52515
+    },
+    {
+      "file": "/art/v4/sprites/anim/commander-walk.png",
+      "status": 200,
+      "bytes": 179022
+    },
+    {
+      "file": "/art/v4/sprites/anim/commander-downed.png",
+      "status": 200,
+      "bytes": 14216
+    },
+    {
+      "file": "/art/v4/sprites/zombie_common.png",
+      "status": 200,
+      "bytes": 24223
+    },
+    {
+      "file": "/art/v4/sprites/anim/commander-fire.png",
+      "status": 200,
+      "bytes": 81524
+    },
+    {
+      "file": "/art/v4/sprites/anim/commander-support.png",
+      "status": 200,
+      "bytes": 140093
+    },
+    {
+      "file": "/art/v4/sprites/anim/zombie_common-idle.png",
+      "status": 200,
+      "bytes": 46613
+    },
+    {
+      "file": "/art/v4/sprites/anim/zombie_common-walk.png",
+      "status": 200,
+      "bytes": 157146
+    },
+    {
+      "file": "/art/v4/sprites/zombie_runner.png",
+      "status": 200,
+      "bytes": 25284
+    },
+    {
+      "file": "/art/v4/sprites/anim/zombie_common-windup.png",
+      "status": 200,
+      "bytes": 96093
+    },
+    {
+      "file": "/art/v4/sprites/anim/zombie_runner-idle.png",
+      "status": 200,
+      "bytes": 49058
+    },
+    {
+      "file": "/art/v4/sprites/anim/zombie_common-swipe.png",
+      "status": 200,
+      "bytes": 96841
+    },
+    {
+      "file": "/art/v4/sprites/anim/zombie_runner-windup.png",
+      "status": 200,
+      "bytes": 81278
+    },
+    {
+      "file": "/art/v4/sprites/anim/zombie_runner-walk.png",
+      "status": 200,
+      "bytes": 154515
+    },
+    {
+      "file": "/art/v4/sprites/anim/zombie_runner-hit.png",
+      "status": 200,
+      "bytes": 96059
+    },
+    {
+      "file": "/art/v4/sprites/anim/zombie_runner-charge.png",
+      "status": 200,
+      "bytes": 137280
+    },
+    {
+      "file": "/art/v4/sprites/anim/zombie_runner-downed.png",
+      "status": 200,
+      "bytes": 20614
+    },
+    {
+      "file": "/art/v4/sprites/zombie_brute.png",
+      "status": 200,
+      "bytes": 43297
+    },
+    {
+      "file": "/art/v4/sprites/anim/zombie_brute-idle.png",
+      "status": 200,
+      "bytes": 84642
+    },
+    {
+      "file": "/art/v4/sprites/anim/zombie_brute-walk.png",
+      "status": 200,
+      "bytes": 271104
+    },
+    {
+      "file": "/art/v4/sprites/anim/zombie_brute-windup.png",
+      "status": 200,
+      "bytes": 137733
+    },
+    {
+      "file": "/art/v4/sprites/anim/zombie_brute-slam.png",
+      "status": 200,
+      "bytes": 259447
+    },
+    {
+      "file": "/art/v4/sprites/anim/zombie_brute-hit.png",
+      "status": 200,
+      "bytes": 150936
+    },
+    {
+      "file": "/art/v4/sprites/anim/zombie_brute-downed.png",
+      "status": 200,
+      "bytes": 36112
+    },
+    {
+      "file": "/art/v4/portraits/crew.png",
+      "status": 200,
+      "bytes": 1760455
+    }
+  ]
+}

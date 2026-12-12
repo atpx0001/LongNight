@@ -19,10 +19,18 @@ export class BattleHud {
   private readonly rankButtons = new Map(attributes.map((attribute) => [
     attribute, element<HTMLButtonElement>("attribute-" + attribute),
   ]));
+  private readonly statsButton = element<HTMLButtonElement>("toggle-stats");
   private readonly xp = element<HTMLProgressElement>("experience-progress");
   private readonly wavePanel = element("wave-panel");
   private readonly waveSteps = element("wave-steps");
   private waveItems = new Map<number, HTMLLIElement>();
+
+  constructor() {
+    this.statsButton.addEventListener("click", () => {
+      const open = this.panel.classList.toggle("stats-open");
+      this.statsButton.setAttribute("aria-expanded", String(open));
+    });
+  }
 
   onUpgrade(callback: (attribute: UpgradeAttribute) => void): void {
     for (const [attribute, button] of this.rankButtons) {
@@ -38,6 +46,7 @@ export class BattleHud {
     text(element("level-value"), "等级 " + progress.level);
     text(element("kill-value"), "个人击杀 " + progress.kills);
     const { xp, nextLevelXp, unspentPoints, stats } = progress;
+    this.panel.classList.toggle("has-points", unspentPoints > 0);
     text(element("points-value"), "可分配 " + unspentPoints + " 点");
     text(element("experience-value"), nextLevelXp === null ? "累计经验 " + xp : "经验 " + xp + "/" + nextLevelXp);
     const previousXp = level?.progression.thresholds[progress.level - 2] ?? 0;
@@ -99,6 +108,8 @@ export class BattleHud {
   }
 
   clear(): void {
+    this.panel.classList.remove("stats-open", "has-points");
+    this.statsButton.setAttribute("aria-expanded", "false");
     this.panel.hidden = true;
     this.wavePanel.hidden = true;
   }

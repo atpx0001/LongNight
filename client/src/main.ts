@@ -10,11 +10,15 @@ import {
   type CatalogSkill, type DistrictMap, type MatchPlayer, type MatchState, type RoomCommand, type RoomState, type ServerMessage,
   type UpgradeAttribute,
 } from "./protocol.js";
-import type { SceneFrame } from "./scene.js";
-import { element, fitStage, text } from "./view.js";
+import { skillArt, type SkillArt } from "./support-art.js";
+import { setupGallery } from "./gallery.js";
+import { StreetPreview, loadPreview } from "./street-preview.js";
+import { element, fitStage, setPortrait, text } from "./view.js";
 
 fitStage();
 const play = new MatchView(useSkill);
+setupGallery(play.actors);
+const network = element<HTMLDetailsElement>("network");
 const serverAddress = element<HTMLInputElement>("server-address");
 const nameField = element<HTMLInputElement>("player-name");
 const roomCode = element<HTMLInputElement>("room-code");
@@ -40,12 +44,14 @@ interface SavedSession {
 
 const sessionKey = "longnight.room.session";
 const botRequested = new URLSearchParams(window.location.search).get("bot") === "1";
-const botScripts = botRequested ? await import("../../shared/bots/index.mjs").catch(() => null) : null;
+let botScripts: typeof import("../../shared/bots/index.mjs") | null = null;
 const botLoadError = "职业脚本加载失败，请用新版 client/serve.mjs 重启网页服务。";
 let bot: ReturnType<typeof createBot> | null = null;
 let saved = loadSession();
 let recovery: { deadline: number; timer: number; awaitingSnapshot: boolean } | null = null;
 let connectionState: ConnectionState = "closed";
+type LobbyCommand = Extract<RoomCommand, { type: "room.join" | "room.create" }>;
+let onConnect: LobbyCommand | undefined;
 let room: RoomState | null = null;
 let match: MatchState | null = null;
 let district: DistrictMap | undefined;
@@ -53,8 +59,8 @@ let notice: { text: string; error: boolean } | null = null;
 let pending: { id: string; command: RoomCommand["type"]; timer: number } | null = null;
 let pendingAllocation: { id: string; timer: number } | null = null;
 const pendingSkills = new Map<string, { requestId: string; timer: number }>();
-let demo: SceneFrame | null = null;
-let demoDirection: Vector = { x: 0, y: 0 };
+let demo: StreetPreview | null = null;
+let loadingDemo = false;
 let demoRequest = 0;
 let demoTime: number | null = null;
 
@@ -77,12 +83,13 @@ const combat = new CombatInput(
   (intent) => {
     if (botScripts && !demo) return;
     play.setAim(intent.fire ? intent.aim : null);
-    if (room?.config) connection.setCombat(intent);
+    if (demo) demo.control(intent);
+    else if (room?.config) connection.setCombat(intent);
   },
 );
 const input = new MovementInput(element("joystick"), element("joystick-thumb"), (direction) => {
   if (botScripts && !demo) return;
-  if (demo) demoDirection = direction;
+  if (demo) demo.movement = direction;
   else connection.setMovement(direction);
   combat.face(direction);
 });
@@ -91,6 +98,11 @@ play.onUpgrade(allocateAttribute);
 
 const radioFields = new Map<string, { field: HTMLInputElement; label: HTMLLabelElement }>();
 let choicesVersion: string | null = null;
+let skillSheet: SkillArt | undefined;
+void skillArt.then(art => {
+  skillSheet = art;
+  if (room?.phase === "lobby") updateRoles();
+});
 const initialServer = new URL(DEFAULT_SERVER);
 const servedWsPort = document.querySelector<HTMLMetaElement>('meta[name="longnight-ws-port"]')?.content;
 if (servedWsPort) initialServer.port = servedWsPort;
@@ -124,11 +136,11 @@ element<HTMLFormElement>("room-form").addEventListener("submit", (event) => {
     return;
   }
   const name = playerName();
-  if (name) send({ type: "room.join", roomCode: code, name });
+  if (name) enterRoom({ type: "room.join", roomCode: code, name });
 });
 createButton.addEventListener("click", () => {
   const name = playerName();
-  if (name) send({ type: "room.create", name });
+  if (name) enterRoom({ type: "room.create", name });
 });
 rolePicker.addEventListener("change", (event) => {
   if (event.target instanceof HTMLInputElement && radioFields.has(event.target.value)) {
@@ -156,6 +168,29 @@ backButton.addEventListener("click", () => {
   } else if (room) {
     send({ type: "room.leave" });
   }
+});
+
+// A player can enter a room directly with the supplied address, or connect
+// manually from the settings panel. Only replay the explicit lobby action.
+function enterRoom(command: LobbyCommand): void {
+  if (connectionState === "open") return send(command);
+  if (connectionState !== "closed" || recovery || pending) return;
+  onConnect = command;
+  try {
+    connection.connect(serverAddress.value.trim());
+  } catch {
+    onConnect = undefined;
+    network.open = true;
+    report("请输入有效的 ws:// 或 wss:// 服务器地址。", true);
+    serverAddress.focus();
+  }
+}
+
+document.addEventListener("pointerdown", (event) => {
+  if (network.open && event.target instanceof Node && !network.contains(event.target)) network.open = false;
+});
+network.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") network.open = false;
 });
 
 function playerName(): string | null {
@@ -339,6 +374,7 @@ function cancelRecovery(): void {
 function updateConnection(state: ConnectionState, message?: string): void {
   connectionState = state;
   if (state === "closed") {
+    onConnect = undefined;
     clearPending();
     clearPendingAllocation();
     clearPendingSkills();
@@ -355,6 +391,13 @@ function updateConnection(state: ConnectionState, message?: string): void {
     resetRoom();
     if (!notice) notice = { text: message ?? "已断开服务器。", error: Boolean(message) };
   } else if (state === "open") {
+    network.open = false;
+    if (onConnect) {
+      const command = onConnect;
+      onConnect = undefined;
+      send(command);
+      return;
+    }
     if (recovery) {
       tryRecovery();
       return;
@@ -523,8 +566,13 @@ function menuHint(): string {
 function updateView(): void {
   const inGame = Boolean(demo || match);
   const online = connectionState === "open";
-  const busy = Boolean(pending || recovery);
+  const busy = Boolean(pending || recovery || loadingDemo);
   element("menu").hidden = inGame;
+  element("menu").classList.toggle("in-room", Boolean(room));
+  network.hidden = Boolean(room);
+  network.dataset.state = connectionState;
+  text(element("network-label"), recovery ? "正在重连" : online ? "已连接" :
+    connectionState === "connecting" ? "连接中" : "联机设置");
   element("game").hidden = !inGame;
   element("rotate-hint").hidden = !inGame;
   element("entry-view").hidden = Boolean(room);
@@ -538,8 +586,8 @@ function updateView(): void {
   serverAddress.disabled = connectionState !== "closed" || busy;
   connectButton.disabled = !recovery && (connectionState === "connecting" || Boolean(pending));
   text(connectButton, recovery ? "取消重连" : online ? "断开" : "连接");
-  joinButton.disabled = createButton.disabled = !online || busy;
-  demoButton.disabled = busy;
+  joinButton.disabled = createButton.disabled = busy || connectionState === "connecting";
+  nameField.disabled = roomCode.disabled = demoButton.disabled = busy || Boolean(onConnect);
   leaveButton.disabled = Boolean(pending && !recovery);
   text(leaveButton, recovery ? "取消重连" : "离开房间");
   backButton.disabled = Boolean(pending && !recovery);
@@ -574,7 +622,7 @@ function updateControls(): void {
   const networkInput = acceptsMatchInput(self);
   connection.enableInput(networkInput);
   input.setEnabled(Boolean(demo) || networkInput);
-  combat.setEnabled(Boolean(demo) || networkInput, Boolean(match && district?.vision));
+  combat.setEnabled(Boolean(demo) || networkInput, Boolean(demo || (match && district?.vision)));
   if (self?.facing) combat.face(self.facing);
   play.setProgression(self, !pendingAllocation && networkInput, roomLevel(room));
   play.setSupport(room, match, self, networkInput, pendingSkills);
@@ -595,7 +643,12 @@ function updateRoles(): void {
       field.name = "character-class";
       field.value = choice.id;
       name.textContent = choice.name;
-      label.append(field, name);
+      const portrait = document.createElement("span");
+      portrait.className = "portrait";
+      portrait.setAttribute("aria-hidden", "true");
+      setPortrait(portrait, choice.id);
+      label.style.setProperty("--role", classColor(choice.id));
+      label.append(field, portrait, name);
       roomRoles.append(label);
       radioFields.set(choice.id, { field, label });
     }
@@ -616,11 +669,25 @@ function updateRoles(): void {
     const label = player.classId ? choices.find(({ id }) => id === player.classId)?.name ?? player.classId : "待选职业";
     const tags = [label, player.playerId === room?.hostPlayerId ? "房主" : "", player.connected === false ? "离线" : ""];
     info.textContent = tags.filter(Boolean).join(" · ");
+    if (player.classId) row.style.setProperty("--role", classColor(player.classId));
+    const portrait = document.createElement("span");
+    portrait.className = "portrait";
+    portrait.setAttribute("aria-hidden", "true");
+    setPortrait(portrait, player.classId ?? undefined);
+    name.prepend(portrait);
     row.append(name, info);
     roomMembers.append(row);
   }
 
-  configVersion.hidden = room?.configVersion === undefined;
+  for (let n = room?.players.length ?? 4; n < 4; n++) {
+    const slot = document.createElement("li");
+    slot.className = "vacant";
+    slot.setAttribute("aria-hidden", "true");
+    slot.textContent = "等待加入";
+    roomMembers.append(slot);
+  }
+
+  element("build-info").hidden = configVersion.hidden = room?.configVersion === undefined;
   text(configVersion, room?.configVersion === undefined ? "" : "配置 " + room.configVersion);
 
   const selected = room?.config?.classes.find(({ id }) => id === selfClass);
@@ -640,7 +707,19 @@ function updateRoles(): void {
     const row = document.createElement("p");
     const heading = document.createElement("strong");
     heading.textContent = skill.name;
-    row.append(heading, " · " + skill.description, skillParams(skill));
+    const column = skillSheet?.icons[id];
+    if (skillSheet && typeof column === "number") {
+      const icon = document.createElement("span");
+      icon.setAttribute("aria-hidden", "true");
+      row.className = "skill-row";
+      icon.className = "skill-icon";
+      icon.style.setProperty("--columns", String(skillSheet.size[0] / skillSheet.cell[0]));
+      icon.style.setProperty("--column", String(column));
+      row.append(icon);
+    }
+    const values = document.createElement("small");
+    values.textContent = skillParams(skill);
+    row.append(heading, " · " + skill.description, values);
     classInfo.append(row);
   }
 }
@@ -660,43 +739,60 @@ function skillParams({ params }: CatalogSkill): string {
         key === "speedMultiplier" ? Math.round(value * 100) + "%" : String(value);
       return labels[key] + " " + unit;
     });
-  return values.length ? "（" + values.join(" · ") + "）" : "";
+  return values.join(" · ");
 }
 
-function startDemo(): void {
-  demoDirection = { x: 0, y: 0 };
-  demo = {
-    selfId: "local",
-    world: { width: 3200, height: 1800 },
-    players: [
-      { id: "local", label: nameField.value.trim() || "玩家", classId: "assault", color: classColor("assault"), x: 1540, y: 900 },
-      { id: "partner", label: "演示队友", classId: "sniper", color: classColor("sniper"), x: 1660, y: 900 },
-    ],
-  };
+async function startDemo(): Promise<void> {
+  if (demo || loadingDemo || room || pending || recovery) return;
+  loadingDemo = true;
   updateView();
-  play.showDemo(demo);
-  demoRequest = window.requestAnimationFrame(advanceDemo);
+  try {
+    const data = await loadPreview();
+    demo = new StreetPreview(data, nameField.value.trim() || "玩家");
+    combat.face(demo.player.facing!);
+    play.showDemo(demo.frame, demo.role.name);
+    demoRequest = window.requestAnimationFrame(advanceDemo);
+    notice = null;
+  } catch {
+    demo = null;
+    notice = { text: "街区预览加载失败，请检查客户端服务和本地配置。", error: true };
+  } finally {
+    loadingDemo = false;
+    updateView();
+  }
 }
 
 function advanceDemo(now: number): void {
   if (!demo) return;
-  const seconds = demoTime === null ? 0 : Math.min((now - demoTime) / 1000, 0.05);
-  demoTime = now;
-  if (demoDirection.x !== 0 || demoDirection.y !== 0) {
-    const [player] = demo.players;
-    player.x = Math.max(0, Math.min(demo.world.width, player.x + demoDirection.x * seconds * 240));
-    player.y = Math.max(0, Math.min(demo.world.height, player.y + demoDirection.y * seconds * 240));
-    play.showDemo(demo);
+  if (demoTime === null || now - demoTime >= 30) {
+    const seconds = demoTime === null ? 0 : Math.min((now - demoTime) / 1000, 0.05);
+    demoTime = now;
+    const effects = demo.advance(now, seconds);
+    play.showDemo(demo.frame, demo.role.name, effects);
   }
   demoRequest = window.requestAnimationFrame(advanceDemo);
 }
 
-updateView();
-play.clear();
-if (saved) {
-  try {
-    if (serverUrl(serverAddress.value) === saved.address) startRecovery();
-  } catch {
-    // The connection form displays validation for a malformed override.
+async function startClient(): Promise<void> {
+  if (botRequested) {
+    connectButton.disabled = true;
+    demoButton.disabled = true;
+    botScripts = await import("../../shared/bots/index.mjs").catch(() => null);
+  }
+  updateView();
+  play.clear();
+  if (!saved && !botRequested) {
+    const params = new URLSearchParams(location.search);
+    if (params.has("guide")) element("guide-button").click();
+    else if (params.get("demo") === "1") await startDemo();
+  }
+  if (saved) {
+    try {
+      if (serverUrl(serverAddress.value) === saved.address) startRecovery();
+    } catch {
+      // The connection form displays validation for a malformed override.
+    }
   }
 }
+
+void startClient();

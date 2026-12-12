@@ -1,0 +1,68 @@
+{
+  "removedIsolatedPixels": 2,
+  "changed": [
+    {
+      "file": "medic-walk.png",
+      "before": "6dedaec2e2f09f7b9b343d754395e2d388acfdd7afc9af5a1a8fcbc6e8303315",
+      "after": "8edd8dffcb8abcb39ae1abb44e2710ff6c6ef6704669caeef41b619a2c1fdb07",
+      "diffPixels": 1,
+      "frame": [
+        3,
+        1
+      ],
+      "xy": [
+        142,
+        47
+      ],
+      "atlasXY": [
+        910,
+        247
+      ],
+      "fromRGBA": [
+        61,
+        45,
+        51,
+        255
+      ],
+      "toRGBA": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "medic-fire.png",
+      "before": "a89c1d16d8a869d4bcb9cabb073f0f22e91224091670745f2689513a3c61de3f",
+      "after": "43b0448ad0ac82c211483b28e2c85cc1266c5f78296dd3bfda29e785108b773b",
+      "diffPixels": 1,
+      "frame": [
+        1,
+        0
+      ],
+      "xy": [
+        147,
+        40
+      ],
+      "atlasXY": [
+        403,
+        40
+      ],
+      "fromRGBA": [
+        42,
+        35,
+        36,
+        255
+      ],
+      "toRGBA": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "unchangedRuntimePNG": 50,
+  "unchangedMasterSheets": 13,
+  "indexUnchanged": true
+}

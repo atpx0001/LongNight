@@ -1,0 +1,585 @@
+{
+  "status": "PASS — structural checks. Style values are observations, not a palette change.",
+  "counts": {
+    "runtimePng": 52,
+    "static": 9,
+    "originalActions": 34,
+    "idle": 9,
+    "atlasCels": 182,
+    "distinctAtlasCels": 182,
+    "groundedCels": 170,
+    "airborneChargeCels": 2,
+    "proneCels": 10,
+    "registeredFirstFirePoints": 12,
+    "gifCoverage": 182,
+    "gifFrames": 44,
+    "sourceSheets": 13,
+    "demoChrome200": 52,
+    "demoActorIndex200": true
+  },
+  "cell": [
+    256,
+    200
+  ],
+  "anchor": [
+    128,
+    168
+  ],
+  "minClearLtrb": [
+    36,
+    4,
+    36,
+    10
+  ],
+  "idleHeights": {
+    "assault": 143,
+    "sniper": 146,
+    "gunner": 150,
+    "medic": 141,
+    "engineer": 145,
+    "commander": 147,
+    "zombie_common": 137,
+    "zombie_runner": 127,
+    "zombie_brute": 160
+  },
+  "medicCleanup": {
+    "removedIsolatedPixels": 2,
+    "changed": [
+      {
+        "file": "medic-walk.png",
+        "before": "6dedaec2e2f09f7b9b343d754395e2d388acfdd7afc9af5a1a8fcbc6e8303315",
+        "after": "8edd8dffcb8abcb39ae1abb44e2710ff6c6ef6704669caeef41b619a2c1fdb07",
+        "diffPixels": 1,
+        "frame": [
+          3,
+          1
+        ],
+        "xy": [
+          142,
+          47
+        ],
+        "atlasXY": [
+          910,
+          247
+        ],
+        "fromRGBA": [
+          61,
+          45,
+          51,
+          255
+        ],
+        "toRGBA": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "file": "medic-fire.png",
+        "before": "a89c1d16d8a869d4bcb9cabb073f0f22e91224091670745f2689513a3c61de3f",
+        "after": "43b0448ad0ac82c211483b28e2c85cc1266c5f78296dd3bfda29e785108b773b",
+        "diffPixels": 1,
+        "frame": [
+          1,
+          0
+        ],
+        "xy": [
+          147,
+          40
+        ],
+        "atlasXY": [
+          403,
+          40
+        ],
+        "fromRGBA": [
+          42,
+          35,
+          36,
+          255
+        ],
+        "toRGBA": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "unchangedRuntimePNG": 50,
+    "unchangedMasterSheets": 13,
+    "indexUnchanged": true
+  },
+  "isolatedPixelsActionRowColumnXYCount": [],
+  "separateDevice": [
+    [
+      [
+        "engineer",
+        "support",
+        1,
+        2
+      ],
+      63,
+      133,
+      102,
+      168,
+      1095
+    ]
+  ],
+  "styleGuides": {
+    "runtimeScale": 0.5,
+    "shadowReference": "#101729",
+    "darkRimDesignPx": "approximately 1",
+    "light": "retain warm highlights at the head and shoulders and a dark boot sole",
+    "measurement": "Both idle rows. RGB medians for Y p10 to p25, one-pixel contact row at bottom. Y = 0.2126R + 0.7152G + 0.0722B. Rim width is median of outer dark runs from four directions, Y <= 58, 1–6 source px, scaled by 0.5. Warm pixels in top 40% of visible height have Y >= 140, R > B+22 and R > G+5. No color conversion."
+  },
+  "idleDiagnostics": {
+    "assault": {
+      "shadowP10_25": "#251e2a",
+      "bodyP50Y": 78,
+      "darkRimWidthPxAtHalf": 0.5,
+      "darkRimCoveragePct": 63.0,
+      "warmHeadShoulderPixels": 492,
+      "soleMedian": "#121120",
+      "soleMedianY": 18.5
+    },
+    "sniper": {
+      "shadowP10_25": "#1b1730",
+      "bodyP50Y": 70.0,
+      "darkRimWidthPxAtHalf": 0.5,
+      "darkRimCoveragePct": 63.3,
+      "warmHeadShoulderPixels": 953,
+      "soleMedian": "#120f21",
+      "soleMedianY": 17
+    },
+    "gunner": {
+      "shadowP10_25": "#1f192d",
+      "bodyP50Y": 71,
+      "darkRimWidthPxAtHalf": 1.0,
+      "darkRimCoveragePct": 74.2,
+      "warmHeadShoulderPixels": 382,
+      "soleMedian": "#040211",
+      "soleMedianY": 3
+    },
+    "medic": {
+      "shadowP10_25": "#171427",
+      "bodyP50Y": 74,
+      "darkRimWidthPxAtHalf": 0.5,
+      "darkRimCoveragePct": 70.3,
+      "warmHeadShoulderPixels": 1628,
+      "soleMedian": "#090812",
+      "soleMedianY": 9
+    },
+    "engineer": {
+      "shadowP10_25": "#1c1327",
+      "bodyP50Y": 69.0,
+      "darkRimWidthPxAtHalf": 0.5,
+      "darkRimCoveragePct": 73.0,
+      "warmHeadShoulderPixels": 1709,
+      "soleMedian": "#120c18",
+      "soleMedianY": 15.0
+    },
+    "commander": {
+      "shadowP10_25": "#111126",
+      "bodyP50Y": 58,
+      "darkRimWidthPxAtHalf": 0.5,
+      "darkRimCoveragePct": 73.2,
+      "warmHeadShoulderPixels": 382,
+      "soleMedian": "#0c0b16",
+      "soleMedianY": 12.0
+    },
+    "zombie_common": {
+      "shadowP10_25": "#1f172d",
+      "bodyP50Y": 70.0,
+      "darkRimWidthPxAtHalf": 0.5,
+      "darkRimCoveragePct": 70.5,
+      "warmHeadShoulderPixels": 782,
+      "soleMedian": "#010211",
+      "soleMedianY": 3.0
+    },
+    "zombie_runner": {
+      "shadowP10_25": "#1b152c",
+      "bodyP50Y": 63,
+      "darkRimWidthPxAtHalf": 0.5,
+      "darkRimCoveragePct": 68.0,
+      "warmHeadShoulderPixels": 586,
+      "soleMedian": "#080a1e",
+      "soleMedianY": 11.0
+    },
+    "zombie_brute": {
+      "shadowP10_25": "#291b2e",
+      "bodyP50Y": 95,
+      "darkRimWidthPxAtHalf": 0.5,
+      "darkRimCoveragePct": 75.9,
+      "warmHeadShoulderPixels": 2106,
+      "soleMedian": "#030313",
+      "soleMedianY": 5
+    }
+  },
+  "runtimeFiles": {
+    "sprites/anim/assault-downed.png": {
+      "size": [
+        256,
+        200
+      ],
+      "sha256": "ab687bd5a08fd54c16b0b8d34300833f8dfce7a28c138d5c5d3585320428112f"
+    },
+    "sprites/anim/assault-fire.png": {
+      "size": [
+        512,
+        400
+      ],
+      "sha256": "5930b1f58d94a8d2b1139b46b6b9a2f946dff9d05add92b7ffb9c4489f9a5678"
+    },
+    "sprites/anim/assault-idle.png": {
+      "size": [
+        256,
+        400
+      ],
+      "sha256": "c2cf809ba90fa763e420abcbead548ba8a05022b41b14f33799dadb67d95eedc"
+    },
+    "sprites/anim/assault-walk.png": {
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "9b43544778c9aeb281ff0b4a1c6036b99546f74988eea8e4d8182be74003346f"
+    },
+    "sprites/anim/commander-downed.png": {
+      "size": [
+        256,
+        200
+      ],
+      "sha256": "1dbd09c0ca1aa1765806943fc7445583e57d7d91a6150749a0a87b95d8ab4328"
+    },
+    "sprites/anim/commander-fire.png": {
+      "size": [
+        512,
+        400
+      ],
+      "sha256": "9950b11cb409aea2a1e8f9034eef38c4f75a3639f807c77cc47f65b07bfab4ad"
+    },
+    "sprites/anim/commander-idle.png": {
+      "size": [
+        256,
+        400
+      ],
+      "sha256": "47732f05d0a08bb7d3cf70cf61a7f741eb71e0d511f0fc99174719552dd39fe8"
+    },
+    "sprites/anim/commander-support.png": {
+      "size": [
+        768,
+        400
+      ],
+      "sha256": "a2a84885717c0d4ad638bcd8b15b5fe576b47c854217cf79a83268b9f7911c09"
+    },
+    "sprites/anim/commander-walk.png": {
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "127ab49f347795d2c1a2cadb8e64ec04f1c0310c0842195ea4d9b1d93221a43e"
+    },
+    "sprites/anim/engineer-downed.png": {
+      "size": [
+        256,
+        200
+      ],
+      "sha256": "9ab392d26ca548c29e34ee1667483639da9108f6c40081ecff2a8bbdbb2e9379"
+    },
+    "sprites/anim/engineer-fire.png": {
+      "size": [
+        512,
+        400
+      ],
+      "sha256": "eb5d21452b5e454329d208f6ac260445c36c47c539eecabd5faca9953fcaded1"
+    },
+    "sprites/anim/engineer-idle.png": {
+      "size": [
+        256,
+        400
+      ],
+      "sha256": "46d1ecf39ed1abab75e2e6d9715b25878df3d09b320d4849e7825bc29250c647"
+    },
+    "sprites/anim/engineer-support.png": {
+      "size": [
+        768,
+        400
+      ],
+      "sha256": "d43b53b835e460205dbcce89ecbc42f556b74f2e485da1d2708455dfe62b4c8b"
+    },
+    "sprites/anim/engineer-walk.png": {
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "ce01ff6242711e06159134919b76b9d376e1e50c72f667271e39152fbd87ca0c"
+    },
+    "sprites/anim/gunner-downed.png": {
+      "size": [
+        256,
+        200
+      ],
+      "sha256": "be013018215d62dec7173ae2ad02064ec5e89e07f658c63b2150d341464aa3dc"
+    },
+    "sprites/anim/gunner-fire.png": {
+      "size": [
+        512,
+        400
+      ],
+      "sha256": "29dc883caf847f73d41aad97ad6c5b1e870646e8d53590eb6d8b8476b13903c4"
+    },
+    "sprites/anim/gunner-idle.png": {
+      "size": [
+        256,
+        400
+      ],
+      "sha256": "465274ef5b1ecfecb5409308c4dcf48b711e356061975f98668a8fe5c95ccdae"
+    },
+    "sprites/anim/gunner-walk.png": {
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "d01e0d95888b5bbae98167ec5afd7a7b1f595a5b5067414f9982984bede3f310"
+    },
+    "sprites/anim/medic-downed.png": {
+      "size": [
+        256,
+        200
+      ],
+      "sha256": "3482bf4640f26d5a3203eda65198897dea502a13411cb8074b8df8f4ee041569"
+    },
+    "sprites/anim/medic-fire.png": {
+      "size": [
+        512,
+        400
+      ],
+      "sha256": "43b0448ad0ac82c211483b28e2c85cc1266c5f78296dd3bfda29e785108b773b"
+    },
+    "sprites/anim/medic-idle.png": {
+      "size": [
+        256,
+        400
+      ],
+      "sha256": "3e75dc164eb4bbaf37cfec05de94bcc86084c588cec38a185ff8bab31f3404c1"
+    },
+    "sprites/anim/medic-support.png": {
+      "size": [
+        768,
+        400
+      ],
+      "sha256": "c69de2dc5f73be37784094a90180e2f9fd6bf179f65908272a781d987e89708e"
+    },
+    "sprites/anim/medic-walk.png": {
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "8edd8dffcb8abcb39ae1abb44e2710ff6c6ef6704669caeef41b619a2c1fdb07"
+    },
+    "sprites/anim/sniper-downed.png": {
+      "size": [
+        256,
+        200
+      ],
+      "sha256": "1b128df580fbd5293f80b2e30ac1fd3bcf68785d36151e38f7bc6fc420e355e6"
+    },
+    "sprites/anim/sniper-fire.png": {
+      "size": [
+        512,
+        400
+      ],
+      "sha256": "50b474a2a01088e4524b0286670951d28046ec0dde44048671f5a9acdb459fde"
+    },
+    "sprites/anim/sniper-idle.png": {
+      "size": [
+        256,
+        400
+      ],
+      "sha256": "10e045e839ed98b5da4c347706f1353317c676282dd4d9d6569e81bbcdafc011"
+    },
+    "sprites/anim/sniper-walk.png": {
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "3b861c1fa48a7b32fd9b08f42190faadded3826dc5875c4e9d0a2bd9d7a86a92"
+    },
+    "sprites/anim/zombie_brute-downed.png": {
+      "size": [
+        256,
+        400
+      ],
+      "sha256": "35cc07edfdd0d56f019008ddc8c170c846c25626fb63fcda677ddd6290390313"
+    },
+    "sprites/anim/zombie_brute-hit.png": {
+      "size": [
+        512,
+        400
+      ],
+      "sha256": "888e096808e6a14cab07fff88a71214e0690d33b5f90be1b5d3f1ed81728b4fc"
+    },
+    "sprites/anim/zombie_brute-idle.png": {
+      "size": [
+        256,
+        400
+      ],
+      "sha256": "4023f4635d831fb56d516786240c45f20b640009a673e1c07ee4dbaf81327448"
+    },
+    "sprites/anim/zombie_brute-slam.png": {
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "efe59e7b802faa717ba2c228537a35791d1923e57264a4c8099b30b7364cbaed"
+    },
+    "sprites/anim/zombie_brute-walk.png": {
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "3b285ddbf5c79bfc81dd8c79adf9ea9de10cfdbedb75ddf9f50c052a1ca83f8e"
+    },
+    "sprites/anim/zombie_brute-windup.png": {
+      "size": [
+        512,
+        400
+      ],
+      "sha256": "2508b0263bcc0ff0e88f3b51deb61cfcf420c056d1dcf22663c9bc1d92a887d0"
+    },
+    "sprites/anim/zombie_common-idle.png": {
+      "size": [
+        256,
+        400
+      ],
+      "sha256": "db40c66e81c8c446153fd75514a1b131dd1c3a5a2ce2a9f8db5d74c37e978179"
+    },
+    "sprites/anim/zombie_common-swipe.png": {
+      "size": [
+        512,
+        400
+      ],
+      "sha256": "9ae2c715d7b5371cccc242cda79b435774f54050e419b41bf96a51dab52979a9"
+    },
+    "sprites/anim/zombie_common-walk.png": {
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "75ceaa259486c4300d79ed1598c947c6c552136c8783318cb17dc328df69f87b"
+    },
+    "sprites/anim/zombie_common-windup.png": {
+      "size": [
+        512,
+        400
+      ],
+      "sha256": "a741cdfb00e972a67bc207d18d90220a82443da0f1ea0dce77e07443461064ff"
+    },
+    "sprites/anim/zombie_runner-charge.png": {
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "483d62ddfbb8d93e94c48ca78cb4d0c4c440738ae73bedcd9500cf4cac207129"
+    },
+    "sprites/anim/zombie_runner-downed.png": {
+      "size": [
+        256,
+        400
+      ],
+      "sha256": "0255609e7fa70daaf2e89c367fd5f3408b452e3c5f77349d03973945cf0e4be1"
+    },
+    "sprites/anim/zombie_runner-hit.png": {
+      "size": [
+        512,
+        400
+      ],
+      "sha256": "bc826af5361714f4ad0066d3a823833078b75e67d07a39fdd2cbcde8fd6acd7d"
+    },
+    "sprites/anim/zombie_runner-idle.png": {
+      "size": [
+        256,
+        400
+      ],
+      "sha256": "7b02bf001637d51ee4abd7408158075fec952c31761eaea6cf5f0571d479fc3a"
+    },
+    "sprites/anim/zombie_runner-walk.png": {
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "512400a0abd45d4f6c785e3e40f0dbe4791a190112224edc161864012a558759"
+    },
+    "sprites/anim/zombie_runner-windup.png": {
+      "size": [
+        512,
+        400
+      ],
+      "sha256": "578298b0b2d1b96f6f11d87d3712433dd50273a1172d14b2ae543ac8713eded1"
+    },
+    "sprites/assault.png": {
+      "size": [
+        256,
+        200
+      ],
+      "sha256": "a87f979285bb61c04737d3c2c098ce3f4193e6133feb18aa22fb88e61f613779"
+    },
+    "sprites/commander.png": {
+      "size": [
+        256,
+        200
+      ],
+      "sha256": "bc395b5970fad5dd04f35caa40f51f0c36969ab6a90649792527f43336df2c28"
+    },
+    "sprites/engineer.png": {
+      "size": [
+        256,
+        200
+      ],
+      "sha256": "15c222a0b1a1a4d077bfc59394a370265b2f6acb93b41af4ef285526a8c0c221"
+    },
+    "sprites/gunner.png": {
+      "size": [
+        256,
+        200
+      ],
+      "sha256": "254954f216e639445dac4d3868189b38f02c98e16c2341cdf1dcf2a17421e941"
+    },
+    "sprites/medic.png": {
+      "size": [
+        256,
+        200
+      ],
+      "sha256": "33ef05800c93dddef38d5194f87f16facd63c12f853c75d3f352b3760844f02a"
+    },
+    "sprites/sniper.png": {
+      "size": [
+        256,
+        200
+      ],
+      "sha256": "de5fe8a8aa4322aed1141a1260ec20bf4df810aea4c0395069540da2ac7b15e4"
+    },
+    "sprites/zombie_brute.png": {
+      "size": [
+        256,
+        200
+      ],
+      "sha256": "a639e79b7d86f0ad113325841b30d96e4f8645738cb0c0c64be3d151d7148026"
+    },
+    "sprites/zombie_common.png": {
+      "size": [
+        256,
+        200
+      ],
+      "sha256": "c35fa3cd99586531aa4929d2bc8dfc516ae6dbdc90249e90029dd4b826ff03c4"
+    },
+    "sprites/zombie_runner.png": {
+      "size": [
+        256,
+        200
+      ],
+      "sha256": "5b13769d368838b2e6c76398166fd0cf43a189efea4738e1a6ea58e72f914981"
+    }
+  }
+}

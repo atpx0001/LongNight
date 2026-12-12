@@ -1,7 +1,7 @@
 import { classColor, roomLevel, type CatalogLevel, type DistrictMap, type MatchEnemy, type MatchEvent,
   type MatchPlayer, type MatchState, type RoomState, type TeamMember, type SearchCancelReason, type UpgradeAttribute } from "./protocol.js";
 import { CityScene, type Operator, type SceneEffect, type SceneFrame } from "./scene.js";
-import { element, text } from "./view.js";
+import { element, setPortrait, text } from "./view.js";
 import { BattleHud } from "./battle-hud.js";
 import {
   SupportHud, supportBlockLabels, supportIcon, supportNames, supportObjectStatus, supportRange, type SupportAction,
@@ -52,6 +52,7 @@ function clock(milliseconds: number): string {
 export class MatchView {
   private readonly battle = new BattleHud();
   private readonly scene = new CityScene(element<HTMLCanvasElement>("scene"));
+  get actors() { return this.scene.actors; }
   private readonly support: SupportHud;
   private supportPreview?: string;
   private supportRanges = new Map<string, { radius: number; color: string }>();
@@ -62,6 +63,8 @@ export class MatchView {
   private readonly rescueProgress = element<HTMLProgressElement>("rescue-progress");
   private readonly rescuePanel = element("rescue-panel");
   private readonly feedback = element<HTMLOutputElement>("match-feedback");
+  private readonly interactButton = element("interact-button");
+  private readonly defaultInteractLabel = this.interactButton.getAttribute("aria-label")!;
   private readonly interact = element("interact-label");
   private readonly interactIcon = element("interact-icon");
   private readonly searchIcon = element("search-icon");
@@ -81,14 +84,14 @@ export class MatchView {
         element("viewport").classList.add("hud-atlas-ready");
       }
     });
-    atlas.src = "./art/v2/ui/demo-hud-icons.png";
+    atlas.src = "./art/v3/ui/demo-hud-icons.png";
     const battleAtlas = new Image();
     battleAtlas.addEventListener("load", () => {
       if (battleAtlas.naturalWidth === 192 && battleAtlas.naturalHeight === 32) {
         element("viewport").classList.add("battle-atlas-ready");
       }
     });
-    battleAtlas.src = "./art/v2/ui/wave-survival-icons.png";
+    battleAtlas.src = "./art/v3/ui/wave-survival-icons.png";
   }
 
   onUpgrade(callback: (attribute: UpgradeAttribute) => void): void {
@@ -175,27 +178,46 @@ export class MatchView {
     this.rows.clear();
     this.members.textContent = "";
     this.result.hidden = this.stats.hidden = this.warning.hidden = this.rescuePanel.hidden = true;
+    element("game-clock").hidden = element("health-bar").hidden = true;
+    element("game").classList.remove("settled");
+    setPortrait(element("local-portrait"));
     text(this.interact, "交互");
+    this.interactButton.setAttribute("aria-label", this.defaultInteractLabel);
     this.interactIcon.dataset.icon = "hand";
     this.interactIcon.hidden = false;
     this.searchIcon.hidden = this.supportInteractIcon.hidden = true;
     this.clearFeedback();
   }
 
-  showDemo(frame: SceneFrame): void {
-    text(element("game-title-text"), "本地试玩");
-    this.draw(frame);
+  showDemo(frame: SceneFrame, role: string, effects: readonly SceneEffect[] = []): void {
+    const player = frame.players[0];
+    if (element("local-portrait").dataset.actor !== player.classId) {
+      text(element("game-title-text"), "本地试玩 · 动作预览");
+      text(this.interact, "换职业");
+      this.interactButton.setAttribute("aria-label", "切换预览职业，也可按 E 键");
+      setPortrait(element("local-portrait"), player.classId);
+      this.showRows([{ id: player.id, name: role, classId: player.classId, detail: "视距 " + frame.vision?.range }], player.id);
+    }
+    this.scene.show(frame, effects);
   }
 
   show(snapshot: MatchState, room: RoomState, map: DistrictMap | undefined, showEvents: boolean): void {
     const self = snapshot.players.find((player) => player.playerId === room.selfPlayerId);
     const ended = snapshot.type === "match.ended";
     const level = roomLevel(room);
-    const title = "房间 " + room.roomCode + " · " + (ended ? "对局结束" : "距天亮 " + clock(snapshot.remainingMs));
-    text(element("game-title-text"), title);
+    text(element("game-title-text"), "房间 " + room.roomCode + " · " + (ended ? "对局结束" : "距天亮"));
+    element("game-clock").hidden = ended;
+    text(element("game-clock"), clock(snapshot.remainingMs));
+    element("game").classList.toggle("settled", ended);
+    setPortrait(element("local-portrait"), self?.classId);
 
     this.stats.hidden = self?.hp === undefined || self?.maxHp === undefined || self?.ammo === undefined;
+    const health = element("health-bar");
+    health.hidden = this.stats.hidden;
     if (!this.stats.hidden && self) {
+      const ratio = (self.hp ?? 0) / Math.max(1, self.maxHp ?? 1);
+      health.style.setProperty("--life", Math.min(1, Math.max(0, ratio)) * 100 + "%");
+      health.classList.toggle("critical", ratio <= .3);
       const roleName = room.config?.classes.find(({ id }) => id === self.classId)?.name;
       const role = element("local-role");
       role.hidden = !roleName;
@@ -358,6 +380,7 @@ export class MatchView {
     this.showRows(frame.players.map((player) => ({
       id: player.id,
       name: player.label,
+      classId: player.classId,
       detail: player.x.toFixed(1) + ", " + player.y.toFixed(1),
       downed: player.downed,
       connected: player.connected,
@@ -370,13 +393,15 @@ export class MatchView {
       id: player.playerId,
       name: room.players.find(({ playerId }) => playerId === player.playerId)?.name ?? player.playerId,
       detail: player.hp + "/" + player.maxHp,
+      classId: player.classId,
+      ratio: player.hp / Math.max(1, player.maxHp),
       downed: player.downed,
       connected: player.connected,
     })), room.selfPlayerId, room.hostPlayerId);
   }
 
   private showRows(
-    members: { id: string; name: string; detail: string; downed?: boolean; connected?: boolean; level?: number }[],
+    members: { id: string; name: string; detail: string; classId?: string; ratio?: number; downed?: boolean; connected?: boolean; level?: number }[],
     selfId: string, hostId?: string,
   ): void {
     for (const [id, field] of this.rows) {
@@ -406,7 +431,10 @@ export class MatchView {
         member.id === selfId ? "你" : "",
         member.level !== undefined ? "Lv." + member.level : "",
       ].filter(Boolean);
+      field.row.dataset.self = String(member.id === selfId);
       field.row.dataset.downed = String(Boolean(member.downed));
+      field.row.style.setProperty("--role", classColor(member.classId ?? null));
+      if (member.ratio !== undefined) field.row.style.setProperty("--hp", (member.ratio * 100) + "%");
       text(field.name, [member.name, ...status].join(" · "));
       text(field.detail, member.detail);
     }

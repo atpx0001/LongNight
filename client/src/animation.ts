@@ -1,6 +1,7 @@
 import { FLOOR_X, FLOOR_Y, type Vector } from "./model.js";
 import type { SceneEffect, SceneFrame } from "./scene.js";
-import { loadArtImage, type SupportArt } from "./support-art.js";
+import { loadArtImage } from "./support-art.js";
+import { actorLayout, readActors, type ActorIndex, type ActorVersion } from "./actor-art.js";
 
 export interface AnimationCue {
   kind: "fire" | "swipe" | "interrupt" | "support";
@@ -48,8 +49,6 @@ const timings: Readonly<Record<string, readonly [number, number]>> = {
   engineer: [40, 52],
   commander: [53, 58],
 };
-const classes = ["assault", "sniper", "gunner"];
-const zombie = "zombie_common";
 const runner = "zombie_runner";
 const brute = "zombie_brute";
 
@@ -71,43 +70,42 @@ export class ActorAnimations {
   private readonly tracks = new Map<string, ActorTrack>();
   private readonly sheets = new Map<string, HTMLImageElement>();
 
-  constructor(onLoad: () => void) {
-    for (const classId of classes) {
-      this.load(classId + "-walk", "sprites/anim", 512, 160, onLoad);
-      this.load(classId + "-fire", "sprites/anim", 256, 160, onLoad);
-      this.load(classId + "-downed", "sprites/anim", 128, 80, onLoad);
-    }
-    this.load(zombie + "-walk", "sprites/anim", 512, 160, onLoad);
-    this.load(zombie + "-windup", "sprites/anim", 256, 160, onLoad);
-    this.load(zombie + "-swipe", "sprites/anim", 256, 160, onLoad);
-    for (const skin of [runner, brute]) {
-      this.load(skin + "-walk", "sprites/anim", 512, 160, onLoad);
-      this.load(skin + "-windup", "sprites/anim", 256, 160, onLoad);
-      this.load(skin + "-hit", "sprites/anim", 256, 160, onLoad);
-      this.load(skin + "-downed", "sprites/anim", 128, 160, onLoad);
-    }
-    this.load(runner + "-charge", "sprites/anim", 512, 160, onLoad);
-    this.load(brute + "-slam", "sprites/anim", 512, 160, onLoad);
-    this.load("muzzle-flash", "fx", 64, 24, onLoad);
-    this.load("claw-swipe", "fx", 128, 48, onLoad);
-  }
+  readonly stills = new Map<string, HTMLImageElement>();
+  readonly layout;
+  private index?: ActorIndex;
 
-  private load(name: string, directory: string, width: number, height: number, onLoad: () => void): void {
-    loadArtImage({ path: directory + "/" + name + ".png", size: [width, height] }, (image) => {
-      this.sheets.set(name, image);
-      onLoad();
-    });
-  }
-
-  loadSupportArt(art: SupportArt, onLoad: () => void): void {
-    for (const [skin, source] of Object.entries(art.classes)) {
-      for (const pose of ["walk", "fire", "downed", "support"] as const) {
-        loadArtImage(source[pose], (image) => {
-          this.sheets.set(skin + "-" + pose, image);
-          onLoad();
-        });
+  constructor(onLoad: () => void, readonly version: ActorVersion) {
+    this.layout = actorLayout[version];
+    const [w, h] = this.layout.cell;
+    const load = (key: string, path: string, size: [number, number], pack = version, target = this.sheets) => {
+      loadArtImage({ path, size }, image => {
+        target.set(key, image);
+        onLoad();
+      }, pack);
+    };
+    load("muzzle-flash", "fx/muzzle-flash.png", [64, 24], "v3");
+    load("claw-swipe", "fx/claw-swipe.png", [128, 48], "v3");
+    void readActors(version).then(index => {
+      if (!index) return;
+      this.index = index;
+      for (const [id, actor] of Object.entries(index.actors)) {
+        load(id, actor.static, version === "v4" ? [w, h] : [512, 768], version, this.stills);
+        for (const [name, action] of Object.entries(actor.actions)) {
+          load(id + "-" + name, action.path, [action.cols * w, action.rows * h]);
+        }
       }
-    }
+    }).catch(() => { /* The scene can still draw its fallback silhouettes. */ });
+  }
+
+  sheet(skin: string, action: string): HTMLImageElement | undefined {
+    return this.sheets.get(skin + "-" + action);
+  }
+
+  muzzle(skin: string, back: boolean): Vector | undefined {
+    const at = this.index?.muzzle?.[skin]?.[back ? "BL" : "FL"];
+    if (!at) return;
+    const { anchor, scale } = this.layout;
+    return { x: (at[0] - anchor[0]) * scale, y: (at[1] - anchor[1]) * scale };
   }
 
   fx(name: "muzzle-flash" | "claw-swipe"): HTMLImageElement | undefined {
@@ -252,6 +250,10 @@ export class ActorAnimations {
         column = age < timing[0] ? 0 : 1;
         facing = track.fire.facing;
       }
+    }
+    if (!track.moving && sheet === skin + "-walk" && this.version === "v4") {
+      const idle = this.sheets.get(skin + "-idle") ?? (!facing.back ? this.stills.get(skin) : undefined);
+      if (idle) return { image: idle, column: 0, row: facing.back ? 1 : 0, mirror: facing.mirror };
     }
     const image = this.sheets.get(sheet);
     return image ? { image, column, row: pose === "downed" || !facing.back ? 0 : 1, mirror: facing.mirror } : null;

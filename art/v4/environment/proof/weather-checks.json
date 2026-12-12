@@ -1,0 +1,114 @@
+{
+  "pavement.png": {
+    "size": [
+      96,
+      96
+    ],
+    "format": "RGB8",
+    "bytes": 6529,
+    "sha256": "51d5b703b5cfdcced2124df3d7d09d33d01b74eaa0beea785ff484cc7a3d7b91",
+    "lumaP10_P50_P90": [
+      40,
+      45,
+      51
+    ],
+    "meanChannelStepXY": [
+      0.91,
+      0.18
+    ]
+  },
+  "asphalt.png": {
+    "size": [
+      96,
+      96
+    ],
+    "format": "RGB8",
+    "bytes": 8450,
+    "sha256": "b50869399e26f8db1297c99e37544d66264d8186a8141e3869229bea4e60a78e",
+    "lumaP10_P50_P90": [
+      30,
+      32,
+      38
+    ],
+    "meanChannelStepXY": [
+      0.17,
+      0.27
+    ]
+  },
+  "garage-floor.png": {
+    "size": [
+      96,
+      96
+    ],
+    "format": "RGB8",
+    "bytes": 6612,
+    "sha256": "3f21ee53014ac7b1b690a5ec85eabf1d814d07aeedfacbe19f7e93a2ea1b8a1b",
+    "lumaP10_P50_P90": [
+      43,
+      49,
+      54
+    ],
+    "meanChannelStepXY": [
+      0.86,
+      0.9
+    ]
+  },
+  "metal-roof.png": {
+    "size": [
+      96,
+      64
+    ],
+    "format": "RGB8",
+    "bytes": 5195,
+    "sha256": "fa00301934186ae216e78bb43353a653f1ff9d195b586a3099376ead5516d65d",
+    "lumaP10_P50_P90": [
+      43,
+      49,
+      58
+    ],
+    "meanChannelStepXY": [
+      0.38,
+      0.34
+    ]
+  },
+  "wet-amber.png": {
+    "size": [
+      192,
+      96
+    ],
+    "format": "RGBA8",
+    "bytes": 11974,
+    "sha256": "8d48a82685e32ccfd5220b42e05af2a739cc28b5f4ecf3ab8a8490990f5ab9a0",
+    "lumaP10_P50_P90": [
+      26,
+      74,
+      152
+    ],
+    "bounds": [
+      12,
+      10,
+      176,
+      88
+    ]
+  },
+  "wet-mint.png": {
+    "size": [
+      192,
+      96
+    ],
+    "format": "RGBA8",
+    "bytes": 11948,
+    "sha256": "e18e6dd4addc13972a9908d4804cf63b61120bcbfcae1843b9516e04c809a73e",
+    "lumaP10_P50_P90": [
+      26,
+      66,
+      150
+    ],
+    "bounds": [
+      16,
+      10,
+      179,
+      88
+    ]
+  }
+}

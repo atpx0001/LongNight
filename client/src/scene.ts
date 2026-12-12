@@ -2,13 +2,17 @@ import {
   DESIGN_HEIGHT, DESIGN_WIDTH, FLOOR_X, FLOOR_Y,
   type Vector, type WorldSize,
 } from "./model.js";
+import { ActorLighting } from "./actor-light.js";
+import { placeLabels } from "./actor-labels.js";
+import type { ActorVersion } from "./actor-art.js";
 import { ActorAnimations, type AnimationCue, type SpriteFrame } from "./animation.js";
 import type {
   CatalogLevel, DistrictMap, DoorState, Entry, MapRectangle, MatchEnemy, SearchProgress, SlowField, SupplyState, SupportObject,
 } from "./protocol.js";
-import { loadArtImage, readSupportArt, type ArtStrip, type SupportArt } from "./support-art.js";
+import { loadArtImage, readSupportArt, skillArt, type ArtStrip, type SkillArt, type SupportArt } from "./support-art.js";
 import { supportNames, supportObjectStatus } from "./support-hud.js";
 import { sceneryInOrder, SpriteDepth, surface, type Scenery, type WorldSprite } from "./scene-depth.js";
+import { buildingBase, drizzle, garageLighting, roadPaint, rooftop, streetDetail } from "./district-art.js";
 import { DistrictVision } from "./scene-vision.js";
 
 export interface Operator extends Vector {
@@ -75,22 +79,16 @@ export interface SceneFrame {
 }
 
 const center = { x: DESIGN_WIDTH / 2, y: DESIGN_HEIGHT / 2 };
-const spriteIds = ["assault", "sniper", "gunner", "zombie_common"];
-const spriteScale = .20;
 const enemyColors: Readonly<Record<string, string>> = {
   zombie_common: "#7b8870",
   zombie_runner: "#66d8c6",
   zombie_brute: "#d1a2e7",
 };
-const muzzlePoints: Readonly<Record<string, readonly [Vector, Vector]>> = {
-  assault: [{ x: 38, y: 39 }, { x: 38, y: 35 }],
-  sniper: [{ x: 20, y: 39 }, { x: 20, y: 34 }],
-  gunner: [{ x: 28, y: 42 }, { x: 28, y: 36 }],
-};
 const textureNames = [
   "asphalt", "pavement", "garage-floor", "west-shutter-closed", "west-shutter-open", "east-passage",
   "warm-threshold", "cyan-threshold", "ammo-crate", "medical-crate", "concrete", "metal-roof", "metal-wall",
   "store-front", "pharmacy-front", "warehouse-front", "north-front",
+  "wet-amber", "wet-mint", "weeds", "oil-spill",
 ];
 const storefronts: Readonly<Record<string, string>> = {
   "store-block": "store-front",
@@ -98,6 +96,10 @@ const storefronts: Readonly<Record<string, string>> = {
   warehouse: "warehouse-front",
   "north-block": "north-front",
 };
+const environment = new Set([
+  ...Object.values(storefronts), "concrete", "metal-wall", "metal-roof", "asphalt", "pavement", "garage-floor",
+  "wet-amber", "wet-mint",
+]);
 const tile = 96;
 const previewWorld = { width: 3200, height: 1800 };
 const asphalt = ["#20303a", "#22323c", "#24343f"];
@@ -131,12 +133,15 @@ interface Roof {
 export class CityScene {
   private readonly ctx: CanvasRenderingContext2D;
   private readonly vignette: CanvasGradient;
-  private readonly sprites = new Map<string, HTMLImageElement>();
+  private readonly reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   private readonly textures = new Map<string, HTMLImageElement>();
-  private readonly actors: ActorAnimations;
+  readonly actors: ActorAnimations;
+  private readonly lighting = new ActorLighting();
   private readonly spriteDepth = new SpriteDepth();
   private readonly fog = document.createElement("canvas").getContext("2d");
   private supportArt?: SupportArt;
+  private skills?: { art: SkillArt; image: HTMLImageElement };
+  private actorScale = 1;
   private readonly supportImages = new Map<string, HTMLImageElement>();
   private supportRange?: { radius: number; color: string };
   private readonly searchAtlas = new Image();
@@ -148,36 +153,33 @@ export class CityScene {
   private pendingFrame = 0;
   private lastFrameTime = -Infinity;
 
-  constructor(private readonly canvas: HTMLCanvasElement) {
+  constructor(private readonly canvas: HTMLCanvasElement, actors: ActorVersion = "v4") {
     const context = canvas.getContext("2d", { alpha: false });
     if (!context) throw new Error("浏览器未提供 Canvas 2D");
     this.ctx = context;
-    this.actors = new ActorAnimations(() => this.requestRender());
+    this.actors = new ActorAnimations(() => this.requestRender(), actors);
     this.vignette = context.createRadialGradient(center.x, center.y, 150, center.x, center.y, 850);
     this.vignette.addColorStop(0, "#10161e00");
     this.vignette.addColorStop(1, "#0b131e91");
     this.searchAtlas.addEventListener("load", () => this.requestRender());
-    this.searchAtlas.src = "./art/v2/ui/wave-survival-icons.png";
+    this.searchAtlas.src = "./art/v3/ui/wave-survival-icons.png";
     for (const name of textureNames) {
       const image = new Image();
       image.addEventListener("load", () => this.requestRender());
-      image.src = "./art/v2/scene/" + name + ".png";
+      const path = actors === "v4" && environment.has(name) ? "v4/environment" : "v3/scene";
+      image.src = "./art/" + path + "/" + name + ".png";
       this.textures.set(name, image);
     }
-    for (const id of spriteIds) {
-      const image = new Image();
-      image.addEventListener("load", () => this.requestRender());
-      image.src = "./art/v2/sprites/" + id + ".png";
-      this.sprites.set(id, image);
-    }
+    void skillArt.then(art => {
+      if (art) loadArtImage(art, image => {
+        this.skills = { art, image };
+        this.requestRender();
+      });
+    });
     void readSupportArt().then((art) => {
       if (!art) return;
       const redraw = () => this.requestRender();
       this.supportArt = art;
-      this.actors.loadSupportArt(art, redraw);
-      for (const [id, actor] of Object.entries(art.classes)) {
-        loadArtImage(actor.static, (image) => { this.sprites.set(id, image); redraw(); });
-      }
       for (const [id, image] of [...Object.entries(art.objects), ...Object.entries(art.fx)]) {
         loadArtImage(image, (ready) => { this.supportImages.set(id, ready); redraw(); });
       }
@@ -251,6 +253,9 @@ export class CityScene {
     const cssHeight = this.canvas.clientHeight;
     if (!cssWidth || !cssHeight) return;
 
+    // Enlarge the silhouettes on small screens without changing the camera,
+    // visibility, foot position, hit area or masks in world coordinates.
+    this.actorScale = cssWidth <= 1080 ? (this.actors.version === "v4" ? 1.12 : 1.25) : 1;
     const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
     const width = Math.round(cssWidth * pixelRatio);
     const height = Math.round(cssHeight * pixelRatio);
@@ -274,6 +279,7 @@ export class CityScene {
     const fields = this.frame?.slowFields ?? [];
     const supports = this.frame?.supportObjects ?? [];
     const elapsed = this.frame?.elapsedMs ?? 0;
+    this.lighting.lamps.length = 0;
     const preview = this.drawGround(camera, this.frame?.world ?? previewWorld, map);
     if (map) {
       this.drawThreshold(map.door, -1, camera);
@@ -321,14 +327,20 @@ export class CityScene {
         ctx.restore();
       } });
     }
-    for (const player of players) {
-      const position = this.project(player.x, player.y, camera);
-      if (!this.visible(position)) continue;
+    const projected = players.map(player => ({ player, position: this.project(player.x, player.y, camera) }))
+      .filter(({ position }) => this.visible(position));
+    const labels = this.actors.version === "v4" && projected.length > 1
+      ? placeLabels(projected.map(({ player, position }) => ({
+          ...position, id: player.id,
+          nameY: player.downed ? 33 : this.actors.layout.nameY * this.actorScale,
+          width: Math.min(162, (player.label.length + (player.downed ? 4 : 0)) * 16 * this.actorScale),
+        })), this.frame?.selfId ?? "") : undefined;
+    for (const { player, position } of projected) {
       let nameY = 0;
       layer.push({
         position, local: player === self,
         draw: (target) => { nameY = this.drawOperator(player, position, player === self, target); },
-        label: (target) => this.drawOperatorLabel(player, position, nameY, target),
+        label: (target) => this.drawOperatorLabel(player, position, nameY, target, labels?.get(player.id)),
       });
     }
     for (const enemy of this.frame?.enemies ?? []) {
@@ -347,7 +359,7 @@ export class CityScene {
     })));
     if (map) {
       for (const wall of map.walls) {
-        const height = Math.min(wall.width, wall.height) <= 25 ? 64 : 118;
+        const height = Math.min(wall.width, wall.height) <= 25 ? this.actors.layout.wall : 118;
         const object = this.prism(wall, camera, height, ["#172c37", "#2e4551", "#4a6170"], true);
         if (!object) continue;
         scenery.push(object);
@@ -361,9 +373,9 @@ export class CityScene {
         const closed = doorInSight ? door?.closed !== false : true;
         const name = closed ? "west-shutter-closed" : "west-shutter-open";
         const gate = this.gate(name, map.door, camera) ??
-          (closed ? this.prism(map.door, camera, 60, ["#473a30", "#5d4b37", "#987744"]) : undefined);
+          (closed ? this.prism(map.door, camera, this.actors.layout.gate, ["#473a30", "#5d4b37", "#987744"]) : undefined);
         if (gate) scenery.push(gate);
-        if (vision && closed && doorInSight) litWalls.push(...this.litWall(map.door, camera, 60, vision));
+        if (vision && closed && doorInSight) litWalls.push(...this.litWall(map.door, camera, this.actors.layout.gate, vision));
       }
     } else {
       for (const { x, y, height, tone } of preview) {
@@ -374,6 +386,7 @@ export class CityScene {
     }
     const surfaces = sceneryInOrder(scenery).flatMap(({ surfaces }) => surfaces);
     for (const face of surfaces) face.draw(ctx);
+    if (map && !this.reduceMotion.matches) drizzle(ctx, DESIGN_WIDTH, DESIGN_HEIGHT, elapsed);
     if (map?.vision) this.drawFog(width, height, camera, litWalls);
     this.spriteDepth.draw(ctx, layer, surfaces);
     if (map) {
@@ -484,9 +497,7 @@ export class CityScene {
         if (streetX || streetY) {
           this.drawRoadTile(x, y, streetX, streetY);
         } else {
-          ctx.strokeStyle = "#1c2b35";
-          ctx.lineWidth = 1.5;
-          ctx.strokeRect(x + 1, y + 1, size - 2, size - 2);
+          if (texture && size === tile) streetDetail(ctx, x, y, hash);
           if (!map && hash % 7 < 3 && x + 77 <= world.width && y + 77 <= world.height) {
             buildings.push({ x, y, height: 16 + hash % 35, tone: hash % 3 });
           }
@@ -499,7 +510,8 @@ export class CityScene {
       ctx.fillStyle = "#34454c";
       ctx.fillRect(garage.x, garage.y, garage.width, garage.height);
       this.texturedFloor("garage-floor", garage, size, size);
-      ctx.strokeStyle = "#bba6778c";
+      garageLighting(ctx, garage, this.lighting.lamps);
+      ctx.strokeStyle = "#ffd38c8c";
       ctx.lineWidth = 3;
       ctx.strokeRect(garage.x + 27, garage.y + 30, garage.width - 54, garage.height - 60);
       ctx.fillStyle = "#a39a7680";
@@ -508,12 +520,54 @@ export class CityScene {
         ctx.fillRect(x, garage.y + garage.height - 45, 17, 4);
       }
     }
+    for (const wall of map?.walls ?? []) {
+      if (this.intersectsGround(wall, left - size, right + size, top - size, bottom + size)) {
+        buildingBase(ctx, wall, this.lighting.lamps);
+      }
+    }
     ctx.strokeStyle = "#687d82";
     ctx.lineWidth = 4;
     ctx.strokeRect(0, 0, world.width, world.height);
     ctx.restore();
 
+    if (map) this.drawGroundDetails(camera, map, size, left, right, top, bottom);
     return buildings;
+  }
+
+  private drawGroundDetails(camera: Vector, map: DistrictMap, size: number, left: number,
+                            right: number, top: number, bottom: number): void {
+    const ctx = this.ctx;
+    const stamp = (id: string, x: number, y: number, scale: number, alpha: number) => {
+      const texture = this.texture(id);
+      if (!texture) return;
+      const at = this.project(x, y, camera);
+      if (at.x < -100 || at.x > DESIGN_WIDTH + 100 || at.y < -50 || at.y > DESIGN_HEIGHT + 50) return;
+      ctx.globalAlpha = this.actors.version === "v4" && id === "oil-spill" ? alpha * .38 : alpha;
+      ctx.drawImage(texture, Math.round(at.x - scale * 96), Math.round(at.y - scale * 48), 192 * scale, 96 * scale);
+    };
+    ctx.save();
+    // Deterministic positions keep detail in place when the camera scrolls.
+    for (let j = Math.floor(top / size); j * size < bottom; j++) {
+      for (let i = Math.floor(left / size); i * size < right; i++) {
+        const h = pattern(i, j);
+        if (h % 15 !== 2) continue;
+        const x = i * size + size / 2;
+        const y = j * size + size / 2;
+        const onRoad = map.roads?.some(r => x >= r.x && x < r.x + r.width && y >= r.y && y < r.y + r.height);
+        stamp(onRoad || h % 4 === 1 ? "oil-spill" : "weeds", x, y, h % 3 ? .5 : .75, .85);
+      }
+    }
+    for (const wall of map.walls) {
+      if (Math.min(wall.width, wall.height) <= 80) continue;
+      const light = wall.id === "warehouse" || wall.id === "store-block" ? "wet-amber" : "wet-mint";
+      stamp(light, wall.x + wall.width * .59, wall.y + wall.height + 40, 1, .87);
+      stamp("weeds", wall.x + wall.width + 18, wall.y + wall.height * .85, .65, .72);
+    }
+    const g = map.garage;
+    stamp("wet-mint", g.x + g.width + 45, g.y + g.height / 2, .75, .76);
+    stamp("wet-amber", g.x + 61, g.y + g.height / 2, .75, .83);
+    stamp("oil-spill", g.x + g.width / 2, g.y + g.height * .6, .75, .88);
+    ctx.restore();
   }
 
   private intersectsGround(rect: MapRectangle, left: number, right: number, top: number, bottom: number): boolean {
@@ -536,7 +590,7 @@ export class CityScene {
       ctx.beginPath();
       ctx.rect(x, y, width, height);
       ctx.clip();
-      ctx.fillStyle = "#40525a";
+      ctx.fillStyle = "#4b6283";
       if (horizontal) {
         const laneWidth = Math.min(9, road.height * .12);
         ctx.fillRect(x, road.y, width, laneWidth);
@@ -546,7 +600,7 @@ export class CityScene {
         ctx.fillRect(road.x, y, laneWidth, height);
         ctx.fillRect(road.x + road.width - laneWidth, y, laneWidth, height);
       }
-      ctx.strokeStyle = "#9e895d";
+      ctx.strokeStyle = "#dcb673";
       ctx.lineWidth = 2;
       ctx.setLineDash([size * .35, size * .65]);
       ctx.lineDashOffset = -(horizontal ? x - road.x : y - road.y);
@@ -561,6 +615,7 @@ export class CityScene {
         ctx.lineTo(middle, y + height);
       }
       ctx.stroke();
+      roadPaint(ctx, road);
       ctx.restore();
     }
   }
@@ -600,6 +655,10 @@ export class CityScene {
     const image = this.texture(name);
     if (!image || worldLength <= 0) return false;
     ctx.save();
+    if (image.naturalWidth >= 128 && environment.has(name)) {
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "medium";
+    }
     ctx.transform((end.x - start.x) / worldLength, (end.y - start.y) / worldLength, 0, 1,
       start.x, start.y - height);
     if (repeat) {
@@ -640,9 +699,39 @@ export class CityScene {
     }
   }
 
+  private anchorActor(ctx: CanvasRenderingContext2D, x: number, y: number): void {
+    if (this.actors.version === "v3") return ctx.translate(x, y);
+    // Keep the same texel alignment in the direct and wall-masked passes.
+    const { a, d } = ctx.getTransform();
+    ctx.translate(Math.round(x * a) / a, Math.round(y * d) / d);
+  }
+
+  private groundActor(ctx: CanvasRenderingContext2D, width: number, color: string, emphasized: boolean): void {
+    ctx.save();
+    ctx.scale(this.actorScale, this.actorScale);
+    // Ground the boots at the same point used for depth. Leave the pavement
+    // visible through the selection cue and reserve bright arcs for status.
+    ctx.fillStyle = "#070c2173";
+    ctx.beginPath();
+    ctx.ellipse(0, 1, width, 5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#060d2054";
+    ctx.beginPath();
+    ctx.ellipse(0, 0, width + 3, 2.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha *= emphasized ? .95 : .25;
+    ctx.lineWidth = emphasized ? 2 : 1;
+    ctx.strokeStyle = color;
+    ctx.beginPath();
+    const gap = emphasized ? .16 : .32;
+    ctx.ellipse(0, 0, width + 4, 9, 0, gap * Math.PI, (1 - gap) * Math.PI);
+    ctx.stroke();
+    ctx.restore();
+  }
+
   private drawOperator(player: Operator, position: Vector, isSelf: boolean, ctx: CanvasRenderingContext2D): number {
     ctx.save();
-    ctx.translate(position.x, position.y);
+    this.anchorActor(ctx, position.x, position.y);
 
     if (player.connected === false) ctx.globalAlpha = .57;
     if (player.downed) {
@@ -663,18 +752,22 @@ export class CityScene {
         ctx.restore();
       }
       ctx.restore();
-      return -27;
+      return this.actors.version === "v4" ? -33 : -27;
     }
 
-    ctx.fillStyle = "#0b121bce";
-    ctx.beginPath();
-    ctx.ellipse(0, 3, 18, 8, 0, 0, 2 * Math.PI);
-    ctx.fill();
-    ctx.strokeStyle = player.color;
-    ctx.lineWidth = isSelf ? 2.5 : 1.5;
-    ctx.stroke();
+    if (this.actors.version === "v4") {
+      this.groundActor(ctx, 19, player.color, isSelf);
+    } else {
+      ctx.fillStyle = "#0b121bce";
+      ctx.beginPath();
+      ctx.ellipse(0, 3, 18, 8, 0, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.strokeStyle = player.color;
+      ctx.lineWidth = isSelf ? 2.5 : 1.5;
+      ctx.stroke();
+    }
 
-    const drawn = this.drawActor(player.id, player.classId, "active", ctx);
+    const drawn = this.drawActor(player, player.classId, "active", ctx);
     if (!drawn) {
       ctx.fillStyle = player.color;
       ctx.fillRect(-9, -12, 18, 19);
@@ -687,67 +780,94 @@ export class CityScene {
     if (isSelf) {
       quad(ctx, [{ x: -6, y: 25 }, { x: 6, y: 25 }, { x: 0, y: 19 }], player.color);
     }
-    const labelY = drawn ? -53 : -42;
-    if (player.hpRatio !== undefined) this.drawHealthBar(-20, labelY + 8, 40, player.hpRatio, player.color, ctx);
+    const labelY = drawn ? -this.actors.layout.nameY * this.actorScale : -46;
+
     ctx.restore();
     return labelY;
   }
 
-  private drawOperatorLabel(player: Operator, position: Vector, y: number, ctx: CanvasRenderingContext2D): void {
+  private drawOperatorLabel(player: Operator, position: Vector, y: number, ctx: CanvasRenderingContext2D, offset?: Vector): void {
     ctx.save();
     if (player.connected === false) ctx.globalAlpha = .57;
-    this.drawLabel(player.downed ? player.label + " · 倒地" : player.label,
-      position.x + (player.downed ? 18 : 0), position.y + y, player.downed ? "#ffd5c7" : "#eef0e9", ctx);
+    const self = player.id === this.frame?.selfId;
+    const label = player.downed ? player.label + " · 倒地" : player.label;
+    const left = Math.round(position.x + (player.downed ? 18 : 0) + (offset?.x ?? 0));
+    const baseline = Math.round(position.y + y + (offset?.y ?? 0));
+    if (offset && (offset.x || offset.y)) {
+      ctx.strokeStyle = player.color + "a0";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(left, baseline + 8);
+      ctx.lineTo(position.x, position.y + y + 13);
+      ctx.stroke();
+    }
+    if (!player.downed && player.hpRatio !== undefined) {
+      this.drawHealthBar(left - 20, baseline + 8, 40, player.hpRatio, player.color, ctx);
+    }
+    ctx.font = (self ? "800 " : "700 ") + Math.round((self ? 16 : 15) * this.actorScale) + "px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#060f25";
+    ctx.strokeText(label, left, baseline, 168);
+    ctx.fillStyle = player.downed ? "#ff9884" : self ? "#ffdf87" : "#dbeef6";
+    ctx.fillText(label, left, baseline, 168);
     ctx.restore();
   }
 
   private drawActor(
-    id: string, skin: string | undefined, pose: "active" | "enemy", ctx: CanvasRenderingContext2D,
+    actor: Vector & { id: string }, skin: string | undefined, pose: "active" | "enemy", ctx: CanvasRenderingContext2D,
     windup?: number, charge?: number,
   ): boolean {
     if (!skin) return false;
+    const { id } = actor;
     const now = performance.now();
     const lastHit = this.effects.find(({ value, created }) => value.hitId === id && now - created < 125);
     const flash = lastHit ? .87 * (1 - (now - lastHit.created) / 125) : 0;
     const frame = this.actors.frame(id, skin, now, pose, windup, charge);
     if (frame) {
+      if (this.actors.version === "v4" && this.lighting.paint(ctx, actor, frame, this.actorScale, flash)) return true;
       this.drawFrame(frame, flash, ctx);
       return true;
     }
     const facing = this.actors.facing(id);
-    return this.drawStatic(skin, pose === "enemy" ? !facing.mirror : facing.mirror, flash, ctx);
+    return this.drawStatic(skin, pose === "enemy" && this.actors.version === "v3" ? !facing.mirror : facing.mirror, flash, ctx);
   }
 
   private drawFrame(frame: SpriteFrame, flash: number, ctx: CanvasRenderingContext2D): void {
-    const { image, row, column } = frame;
-    ctx.save();
-    if (frame.mirror) ctx.scale(-1, 1);
-    ctx.drawImage(image, column * 128, row * 80, 128, 80, -64, -64, 128, 80);
-    if (flash > 0) {
-      const mask = this.silhouette(image);
-      if (mask) {
-        ctx.globalAlpha *= flash;
-        ctx.drawImage(mask, column * 128, row * 80, 128, 80, -64, -64, 128, 80);
-      }
-    }
-    ctx.restore();
+    const { image, row, column, mirror } = frame;
+    const { cell: [w, h], anchor: [x, y], scale } = this.actors.layout;
+    this.drawSprite(ctx, image, column * w, row * h, w, h, x, y, scale, mirror, flash);
   }
 
   private drawStatic(id: string | undefined, mirror: boolean, flash: number, ctx: CanvasRenderingContext2D): boolean {
-    const image = id ? this.sprites.get(id) : undefined;
+    const image = id ? this.actors.stills.get(id) : undefined;
     if (!image?.naturalWidth) return false;
+    if (this.actors.version === "v4") this.drawFrame({ image, column: 0, row: 0, mirror }, flash, ctx);
+    else this.drawSprite(ctx, image, 0, 0, 512, 768, 256, 700, .2, mirror, flash);
+    return true;
+  }
+
+  private drawSprite(ctx: CanvasRenderingContext2D, image: HTMLImageElement, u: number, v: number,
+                     w: number, h: number, x: number, y: number, scale: number, mirror: boolean, flash: number): void {
     ctx.save();
-    if (mirror) ctx.scale(-1, 1);
-    ctx.drawImage(image, -256 * spriteScale, -700 * spriteScale, 512 * spriteScale, 768 * spriteScale);
+    const density = scale * this.actorScale;
+    ctx.scale(mirror ? -density : density, density);
+    // Sample the full-resolution artwork when shrinking it. The feet,
+    // flashes and depth mask all stay registered to the same world point.
+    if (this.actors.version === "v4") {
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "medium";
+    }
+    ctx.drawImage(image, u, v, w, h, -x, -y, w, h);
     if (flash > 0) {
       const mask = this.silhouette(image);
       if (mask) {
         ctx.globalAlpha *= flash;
-        ctx.drawImage(mask, -256 * spriteScale, -700 * spriteScale, 512 * spriteScale, 768 * spriteScale);
+        ctx.drawImage(mask, u, v, w, h, -x, -y, w, h);
       }
     }
     ctx.restore();
-    return true;
   }
 
   private silhouette(image: HTMLImageElement): HTMLCanvasElement | null {
@@ -817,6 +937,7 @@ export class CityScene {
           ctx.save();
           this.projectFloor(camera, height);
           this.texturedFloor("metal-roof", rect, 96, 64);
+          rooftop(ctx, rect);
           ctx.restore();
         }
         ctx.strokeStyle = "#7d8c8a";
@@ -884,7 +1005,7 @@ export class CityScene {
     const x = rect.x + rect.width / 2;
     const start = this.project(x, rect.y, camera);
     const end = this.project(x, rect.y + rect.height, camera);
-    const height = 60;
+    const height = this.actors.layout.gate;
     if (start.x < 0 || end.x > DESIGN_WIDTH || end.y < 0 || start.y - height > DESIGN_HEIGHT) return;
     const points = [
       { ...start, depth: start.y }, { ...end, depth: end.y },
@@ -900,7 +1021,7 @@ export class CityScene {
     const point = this.project(rect.x + rect.width / 2, rect.y + rect.height / 2, camera);
     if (this.visible(point)) {
       this.drawLabel(door.closed ? "卷帘门 · " + door.hitsRemaining : "卷帘门已破开",
-        point.x - 51, point.y - 78, door.closed ? "#f4cd87" : "#b3eade");
+        point.x - 51, point.y - this.actors.layout.gate - 18, door.closed ? "#f4cd87" : "#b3eade");
     }
   }
 
@@ -918,7 +1039,7 @@ export class CityScene {
 
   private drawPassageMarker(rect: MapRectangle, camera: Vector): void {
     const point = this.project(rect.x + rect.width / 2, rect.y + rect.height / 2, camera);
-    if (this.visible(point)) this.drawLabel("东侧通道", point.x + 36, point.y - 68, "#b3eade");
+    if (this.visible(point)) this.drawLabel("东侧通道", point.x + 36, point.y - this.actors.layout.gate - 8, "#b3eade");
   }
 
   private sidePassage(map: DistrictMap): MapRectangle | null {
@@ -1142,18 +1263,23 @@ export class CityScene {
     enemy: DistrictEnemy, { x, y }: Vector, showName: boolean, ctx: CanvasRenderingContext2D,
   ): void {
     ctx.save();
-    ctx.translate(x, y);
-    ctx.fillStyle = "#101619df";
-    ctx.beginPath();
-    ctx.ellipse(0, 7, 22, 10, 0, 0, 2 * Math.PI);
-    ctx.fill();
-    ctx.lineWidth = 2;
+    this.anchorActor(ctx, x, y);
     const speciesColor = enemyColors[enemy.kindId] ?? "#7b8870";
+    const marker = enemy.marked ? "#f0c674" : enemy.slowed ? "#8bd7ca" : speciesColor;
+    if (this.actors.version === "v4") {
+      this.groundActor(ctx, enemy.kindId === "zombie_brute" ? 25 : 19, marker, enemy.marked || enemy.slowed);
+    } else {
+      ctx.fillStyle = "#101619df";
+      ctx.beginPath();
+      ctx.ellipse(0, 7, 22, 10, 0, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = marker;
+      ctx.stroke();
+    }
     if (enemy.state === "dormant") ctx.globalAlpha = .84;
-    ctx.strokeStyle = enemy.marked ? "#f0c674" : enemy.slowed ? "#8bd7ca" : speciesColor;
-    ctx.stroke();
 
-    const drawn = this.drawActor(enemy.id, enemy.kindId, "enemy", ctx, enemy.windupProgress, enemy.chargeProgress);
+    const drawn = this.drawActor(enemy, enemy.kindId, "enemy", ctx, enemy.windupProgress, enemy.chargeProgress);
     if (!drawn) {
       ctx.fillStyle = "#557161";
       ctx.fillRect(-9, -20, 18, 23);
@@ -1171,7 +1297,8 @@ export class CityScene {
       ctx.stroke();
     }
 
-    const labelY = drawn ? -53 : -46;
+    const { enemyY, bruteY } = this.actors.layout;
+    const labelY = drawn ? -(enemy.kindId === "zombie_brute" ? bruteY : enemyY) * this.actorScale : -46;
     this.drawHealthBar(-18, labelY + 8, 36, enemy.hp / enemy.maxHp, enemy.state === "dormant" ? "#a3a68a" : "#db9478", ctx);
     if (enemy.marked) {
       ctx.strokeStyle = "#f0c674";
@@ -1202,25 +1329,42 @@ export class CityScene {
     const warning = action?.kind === "charge" ? (action.phase === "windup" ? "冲锋预警" : "冲锋")
       : action?.kind === "heavy" ? "重击蓄势" : "";
     if (warning || (showName && enemy.windupProgress !== undefined)) {
-      this.drawLabel(warning || enemy.name + " · 蓄势", 0, labelY - 4, "#f4cd87", ctx);
+      const label = warning || enemy.name + " · 蓄势";
+      this.drawLabel(label, 0, labelY - 4, "#f4cd87", ctx);
+      const id = action?.skillId ?? enemy.swing?.skillId;
+      const column = id && this.skills?.art.icons[id];
+      if (this.skills && typeof column === "number") {
+        const { image, art } = this.skills;
+        const [w, h] = art.cell;
+        const left = -Math.min(ctx.measureText(label).width, 248) / 2 - 29;
+        ctx.fillStyle = "#0c172ce8";
+        ctx.fillRect(left, labelY - 20, 22, 22);
+        ctx.drawImage(image, column * w, 0, w, h, left + 2, labelY - 18, 18, 18);
+      }
     }
     ctx.restore();
   }
 
   private drawHealthBar(x: number, y: number, width: number, ratio: number, color: string, ctx: CanvasRenderingContext2D): void {
-    ctx.fillStyle = "#0d1722";
+    const pixels = Math.round(width * Math.max(0, Math.min(ratio, 1)));
+    ctx.fillStyle = "#081027";
+    ctx.fillRect(x - 1, y - 1, width + 2, 6);
+    ctx.fillStyle = "#47263c";
     ctx.fillRect(x, y, width, 4);
     ctx.fillStyle = color;
-    ctx.fillRect(x, y, width * Math.max(0, Math.min(ratio, 1)), 4);
+    ctx.fillRect(x, y, pixels, 4);
+    ctx.fillStyle = "#ffffff47";
+    ctx.fillRect(x, y, pixels, 1);
   }
 
   private drawLabel(text: string, x: number, y: number, color: string, ctx = this.ctx): void {
-    ctx.font = "600 17px system-ui, sans-serif";
+    ctx.font = "700 15px system-ui, sans-serif";
     ctx.textAlign = "center";
     const width = Math.min(ctx.measureText(text).width, 248);
-    ctx.fillStyle = "#111c26e8";
-    ctx.fillRect(x - width / 2 - 6, y - 18, width + 12, 23);
+    ctx.fillStyle = "#0c172ce8";
+    ctx.fillRect(x - width / 2 - 7, y - 16, width + 14, 22);
     ctx.fillStyle = color;
+    ctx.fillRect(x - width / 2 - 7, y - 16, 2, 22);
     ctx.fillText(text, x, y, 248);
   }
 
@@ -1298,7 +1442,7 @@ export class CityScene {
         const progress = age / 540;
         const offset = at.x < center.x ? -26 : 26;
         const x = at.x + offset;
-        const y = at.y - 39 - progress * 25;
+        const y = at.y - (this.actors.version === "v4" ? 73 : 39) - progress * 25;
         ctx.globalAlpha = 1 - progress * .85;
         ctx.font = "700 21px system-ui, sans-serif";
         ctx.textAlign = "center";
@@ -1325,12 +1469,10 @@ export class CityScene {
     const shooter = this.frame?.players.find(({ id }) => id === effect.cue?.actorId);
     const facing = shooter ? this.actors.fireFacing(shooter.id) : undefined;
     const skin = shooter?.classId;
-    const supportMuzzle = skin ? this.supportArt?.classes[skin]?.fire.muzzleFirstFrame : undefined;
-    const pixel = facing && supportMuzzle ? supportMuzzle[facing.back ? "BL" : "FL"] : undefined;
-    const anchors = skin && Object.prototype.hasOwnProperty.call(muzzlePoints, skin) ? muzzlePoints[skin] : undefined;
-    const anchor = pixel ? { x: pixel[0], y: pixel[1] } : facing && anchors ? anchors[facing.back ? 1 : 0] : undefined;
+    const anchor = skin && facing ? this.actors.muzzle(skin, facing.back) : undefined;
     const muzzle = anchor && facing
-      ? { x: origin.x + (anchor.x - 64) * (facing.mirror ? -1 : 1), y: origin.y + anchor.y - 64 }
+      ? { x: origin.x + anchor.x * (facing.mirror ? -1 : 1) * this.actorScale,
+        y: origin.y + anchor.y * this.actorScale }
       : { x: origin.x, y: origin.y - 16 };
     const ray = { x: at.x - origin.x, y: at.y - origin.y };
     const rayLength = Math.hypot(ray.x, ray.y);
@@ -1370,6 +1512,14 @@ export class CityScene {
     ctx.globalAlpha = strength * .8;
     ctx.fillStyle = glow;
     ctx.fillRect(x - 17, y - 31, 34, 34);
+    const spread = 6 + (1 - strength) * 16;
+    ctx.globalAlpha = strength;
+    ctx.fillStyle = "#ffdc74";
+    for (let i = 0; i < 6; i++) {
+      const angle = i * Math.PI / 3 + .3;
+      ctx.fillRect(Math.round(x + Math.cos(angle) * spread), Math.round(y - 14 + Math.sin(angle) * spread),
+        i % 2 ? 2 : 4, i % 2 ? 4 : 2);
+    }
   }
 
 }

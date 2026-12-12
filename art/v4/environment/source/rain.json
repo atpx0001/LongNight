@@ -1,0 +1,121 @@
+{
+  "source": "source/rain-stock.png",
+  "materials": {
+    "pavement": {
+      "rect": [
+        1,
+        1,
+        625,
+        625
+      ],
+      "size": [
+        96,
+        96
+      ],
+      "world": [
+        96,
+        96
+      ],
+      "sourceY": 40,
+      "key": [
+        34,
+        46,
+        74
+      ],
+      "contrast": 0.82
+    },
+    "asphalt": {
+      "rect": [
+        629,
+        2,
+        623,
+        623
+      ],
+      "size": [
+        96,
+        96
+      ],
+      "world": [
+        96,
+        96
+      ],
+      "sourceY": 22,
+      "key": [
+        22,
+        33,
+        57
+      ],
+      "contrast": 1.08
+    },
+    "garage-floor": {
+      "rect": [
+        2,
+        629,
+        623,
+        623
+      ],
+      "size": [
+        96,
+        96
+      ],
+      "world": [
+        96,
+        96
+      ],
+      "sourceY": 52,
+      "key": [
+        40,
+        49,
+        69
+      ],
+      "contrast": 0.88
+    },
+    "metal-roof": {
+      "rect": [
+        628,
+        628,
+        618,
+        625
+      ],
+      "size": [
+        96,
+        64
+      ],
+      "world": [
+        96,
+        64
+      ],
+      "sourceY": 42,
+      "key": [
+        38,
+        49,
+        78
+      ],
+      "contrast": 1.11
+    }
+  },
+  "decals": {
+    "wet-amber": {
+      "size": [
+        192,
+        96
+      ],
+      "anchor": [
+        96,
+        48
+      ],
+      "space": "screen"
+    },
+    "wet-mint": {
+      "size": [
+        192,
+        96
+      ],
+      "anchor": [
+        96,
+        48
+      ],
+      "space": "screen"
+    }
+  }
+}

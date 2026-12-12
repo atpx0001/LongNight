@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 92 16" shape-rendering="crispEdges">
+  <title>LongNight</title>
+  <defs>
+    <linearGradient id="ivory" x2="0" y2="1"><stop stop-color="#fff9e8"/><stop offset=".57" stop-color="#fff3d2"/><stop offset=".57" stop-color="#ffe3ae"/><stop offset="1" stop-color="#ffd597"/></linearGradient>
+    <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffde78"/><stop offset=".57" stop-color="#ffb43e"/><stop offset=".57" stop-color="#ff9831"/><stop offset="1" stop-color="#ff712d"/></linearGradient>
+    <path id="N" d="M0 0h3v2h1v2h1v2h1V0h3v12H6v-2H5V8H4V6H3v6H0z"/>
+    <path id="G" d="M1 0h7v1h1v3H6V3H3v6h3V7H5V5h4v7H1v-1H0V1h1z"/>
+    <g id="long">
+      <path d="M0 0h3v9h5v3H0z"/>
+      <path transform="translate(9)" fill-rule="evenodd" d="M1 0h7v1h1v10H8v1H1v-1H0V1h1zm2 3v6h3V3z"/>
+      <use xlink:href="#N" x="19"/><use xlink:href="#G" x="29"/>
+    </g>
+    <g id="night">
+      <use xlink:href="#N" x="41"/>
+      <path d="M51 0h7v3h-2v6h2v3h-7V9h2V3h-2z"/>
+      <use xlink:href="#G" x="59"/>
+      <path d="M69 0h3v5h3V0h3v12h-3V8h-3v4h-3zM79 0h10v3h-3v9h-4V3h-3z"/>
+    </g>
+  </defs>
+  <g transform="translate(1 1)">
+    <g fill="#070c20" stroke="#070c20" stroke-width="1.6" transform="translate(0 1.6)"><use xlink:href="#long"/><use xlink:href="#night"/></g>
+    <use xlink:href="#long" fill="#96755c" y="1"/>
+    <use xlink:href="#night" fill="#a13a23" y="1"/>
+    <use xlink:href="#long" fill="url(#ivory)"/>
+    <use xlink:href="#night" fill="url(#sun)"/>
+  </g>
+</svg>

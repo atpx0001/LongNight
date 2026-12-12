@@ -17,7 +17,7 @@ function delta(a: Vector, b: Vector): Vector {
   return { x: a.x - b.x, y: a.y - b.y };
 }
 
-function rayDistance(origin: Vector, direction: Vector, wall: MapRectangle): number {
+export function rayDistance(origin: Vector, direction: Vector, wall: MapRectangle): number {
   let enter = 0;
   let exit = Infinity;
   for (const axis of ["x", "y"] as const) {

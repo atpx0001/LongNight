@@ -98,7 +98,7 @@ function clipInFront(face: Surface, depth: number): readonly Vector[] {
 
 // A standing or lying sprite, including its attached health bar and name.
 const spriteHalfWidth = 152;
-const spriteTop = 89;
+const spriteTop = 146; // Includes the tall infected, attack warning and mobile nameplate.
 const spriteBottom = 44;
 
 export class SpriteDepth {

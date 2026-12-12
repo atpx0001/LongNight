@@ -1,0 +1,104 @@
+{
+  "store-front.png": {
+    "size": [
+      264,
+      120
+    ],
+    "format": "RGB8",
+    "bytes": 65733,
+    "sha256": "ca5a7754218465c0e892b8fa2620e5dce42b4445c51dea413fdbcfde4288fcac",
+    "lightnessP10_P50_P90": [
+      34,
+      66,
+      148
+    ],
+    "peakEdge": 189,
+    "whitePixels": 0
+  },
+  "pharmacy-front.png": {
+    "size": [
+      264,
+      120
+    ],
+    "format": "RGB8",
+    "bytes": 63641,
+    "sha256": "ca784d7a2a33abb77d3a515314e395c6936aaa30b13188cb9eb4ab49cbbbe68b",
+    "lightnessP10_P50_P90": [
+      39,
+      76,
+      132
+    ],
+    "peakEdge": 96,
+    "whitePixels": 0
+  },
+  "warehouse-front.png": {
+    "size": [
+      264,
+      120
+    ],
+    "format": "RGB8",
+    "bytes": 63664,
+    "sha256": "623bec5bd3ec2b927b81df68c834409f97a13fcaa347e605b3a1f68e6895ed53",
+    "lightnessP10_P50_P90": [
+      28,
+      56,
+      83
+    ],
+    "peakEdge": 87,
+    "whitePixels": 0
+  },
+  "north-front.png": {
+    "size": [
+      264,
+      120
+    ],
+    "format": "RGB8",
+    "bytes": 66561,
+    "sha256": "06fc961d11a3107e572eeeffac34bc6a0f46fe1553424aa19bb59093042c942e",
+    "lightnessP10_P50_P90": [
+      32,
+      73,
+      115
+    ],
+    "peakEdge": 155,
+    "whitePixels": 0
+  },
+  "metal-wall.png": {
+    "size": [
+      128,
+      128
+    ],
+    "format": "RGB8",
+    "bytes": 15612,
+    "sha256": "a562a33399f2cc499ec70cfc746d52c8d1c4101c04fd2814aa077f73aca87ebf",
+    "lightnessP10_P50_P90": [
+      28,
+      36,
+      47
+    ],
+    "peakEdge": 59,
+    "whitePixels": 0,
+    "seamMean": 2.6,
+    "seamPeak": 27,
+    "interiorMean": 4.37
+  },
+  "concrete.png": {
+    "size": [
+      144,
+      126
+    ],
+    "format": "RGB8",
+    "bytes": 24482,
+    "sha256": "15117ffeb28996550514aaf0df2ba9d3e69d731a7ddb3dae7c23943254acdf22",
+    "lightnessP10_P50_P90": [
+      31,
+      45,
+      51
+    ],
+    "peakEdge": 69,
+    "whitePixels": 0,
+    "seamMean": 20.43,
+    "seamPeak": 48,
+    "interiorMean": 3.15
+  }
+}

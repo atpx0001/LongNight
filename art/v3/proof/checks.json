@@ -1,0 +1,382 @@
+{
+  "status": "PASS",
+  "fixture": "Synthetic snapshots with the real CityScene in Chrome. No connected match.",
+  "artFiles": 75,
+  "loadedByBrowser": 75,
+  "compatibleFiles": 68,
+  "additional": [
+    "scene/oil-spill.png",
+    "scene/weeds.png",
+    "scene/wet-amber.png",
+    "scene/wet-mint.png",
+    "sprites/zombie_brute.png",
+    "sprites/zombie_runner.png",
+    "ui/skill-icons.png"
+  ],
+  "minimumPaddingPx": 2,
+  "counts": {
+    "actorFrames": 164,
+    "statics": 9,
+    "props": 11,
+    "fx": 8,
+    "icons": 37,
+    "decals": 4
+  },
+  "standHeights": {
+    "assault": 46,
+    "sniper": 47,
+    "gunner": 46,
+    "medic": 46,
+    "engineer": 47,
+    "commander": 46,
+    "zombie_common": 45,
+    "zombie_runner": 45,
+    "zombie_brute": 46
+  },
+  "muzzlePointsChecked": 12,
+  "fog50": [
+    {
+      "x": 942,
+      "y": 555,
+      "lit": [
+        58,
+        68,
+        99
+      ],
+      "fog": [
+        29,
+        34,
+        49
+      ]
+    },
+    {
+      "x": 1193,
+      "y": 510,
+      "lit": [
+        161,
+        74,
+        66
+      ],
+      "fog": [
+        80,
+        37,
+        33
+      ]
+    },
+    {
+      "x": 555,
+      "y": 134,
+      "lit": [
+        182,
+        90,
+        55
+      ],
+      "fog": [
+        91,
+        45,
+        27
+      ]
+    },
+    {
+      "x": 651,
+      "y": 242,
+      "lit": [
+        59,
+        69,
+        103
+      ],
+      "fog": [
+        29,
+        34,
+        51
+      ]
+    },
+    {
+      "x": 548,
+      "y": 195,
+      "lit": [
+        198,
+        160,
+        92
+      ],
+      "fog": [
+        99,
+        80,
+        46
+      ]
+    },
+    {
+      "x": 628,
+      "y": 276,
+      "lit": [
+        26,
+        37,
+        70
+      ],
+      "fog": [
+        13,
+        18,
+        35
+      ]
+    },
+    {
+      "x": 1097,
+      "y": 586,
+      "lit": [
+        139,
+        72,
+        60
+      ],
+      "fog": [
+        69,
+        36,
+        30
+      ]
+    }
+  ],
+  "hiddenControlDifferentPixels": 0,
+  "visible": {
+    "main": {
+      "players": [
+        "self",
+        "a",
+        "m"
+      ],
+      "enemies": [
+        "b",
+        "c1",
+        "c2",
+        "r",
+        "c3"
+      ],
+      "supplies": [],
+      "support": [
+        "a1"
+      ],
+      "fields": 0
+    },
+    "market": {
+      "players": [
+        "self",
+        "e",
+        "m"
+      ],
+      "enemies": [
+        "z",
+        "k",
+        "r"
+      ],
+      "supplies": [],
+      "support": [],
+      "fields": 1
+    },
+    "east": {
+      "players": [
+        "self",
+        "m"
+      ],
+      "enemies": [
+        "z",
+        "b"
+      ],
+      "supplies": [],
+      "support": [
+        "a1",
+        "s1"
+      ],
+      "fields": 0
+    },
+    "west": {
+      "players": [
+        "self"
+      ],
+      "enemies": [],
+      "supplies": [],
+      "support": [],
+      "fields": 0
+    },
+    "clean": {
+      "players": [
+        "self"
+      ],
+      "enemies": [],
+      "supplies": [],
+      "support": [],
+      "fields": 0
+    },
+    "open": {
+      "players": [
+        "self"
+      ],
+      "enemies": [
+        "z",
+        "b"
+      ],
+      "supplies": [],
+      "support": [
+        "s"
+      ],
+      "fields": 0
+    },
+    "closed": {
+      "players": [
+        "self"
+      ],
+      "enemies": [],
+      "supplies": [],
+      "support": [],
+      "fields": 0
+    },
+    "depth": {
+      "players": [
+        "self",
+        "e"
+      ],
+      "enemies": [
+        "b"
+      ],
+      "supplies": [],
+      "support": [],
+      "fields": 0
+    },
+    "front": {
+      "players": [
+        "self",
+        "e"
+      ],
+      "enemies": [
+        "b"
+      ],
+      "supplies": [],
+      "support": [],
+      "fields": 0
+    },
+    "mobile": {
+      "players": [
+        "self",
+        "a",
+        "m"
+      ],
+      "enemies": [
+        "b",
+        "c1",
+        "c2",
+        "r",
+        "c3"
+      ],
+      "supplies": [],
+      "support": [
+        "a1"
+      ],
+      "fields": 0
+    },
+    "engineer": {
+      "players": [
+        "self",
+        "a"
+      ],
+      "enemies": [
+        "near"
+      ],
+      "supplies": [],
+      "support": [
+        "a1"
+      ],
+      "fields": 0
+    },
+    "sniper": {
+      "players": [
+        "self",
+        "a"
+      ],
+      "enemies": [
+        "near",
+        "far"
+      ],
+      "supplies": [
+        "loading-ammo"
+      ],
+      "support": [
+        "a1"
+      ],
+      "fields": 0
+    }
+  },
+  "sha256": {
+    "sprites/anim/assault-walk.png": "7032a2ddc4df2fc0659467ead01bfd21dfb99d0cffc313cc95ba5e2cc6caf0f3",
+    "sprites/anim/assault-fire.png": "8d09110a9499f5012b3cf666695e370f1b4385feb127b2192b4dd6f5709d1878",
+    "sprites/anim/assault-downed.png": "91d7559b6af441bef8daec19be4f888657efff0d4c37c8bf12702e6160930e83",
+    "sprites/assault.png": "cfa1d7f3a2bc452227a31b0b2624c052eb081609a7c0c9c39098406bc1ef8214",
+    "sprites/anim/sniper-walk.png": "3f629747bd7133c61b3f8a94260a6fc213850df8156bed82a8aefff8b57d4c5e",
+    "sprites/anim/sniper-fire.png": "3b53243c29c465ed4a0cc99790743afa186c5403f8490efff35cbf0a4cc84761",
+    "sprites/anim/sniper-downed.png": "e35083b42dd079b812218129d59db2a4140a49b8385e4cc4a82d04773bd95878",
+    "sprites/sniper.png": "d0daaf6a3eb5d4893dfcf6143db545c372f850b764519530993777aa24660c43",
+    "sprites/anim/gunner-walk.png": "15743057be7b1fc14ad5e665be7a5f6009b74418a09f244c31ee567d39b7a41f",
+    "sprites/anim/gunner-fire.png": "e392e474a9f42829245b52e4682d53f5f24e405611cc98ea8abe0494460cacaa",
+    "sprites/anim/gunner-downed.png": "399cf7ca4b86a76cb230a9b3c942aa860728c0f7e85b5f3cba820f1bba3b3903",
+    "sprites/gunner.png": "4060a3c76d54c11d8651da73e4f0939075d032de5b1e081f91be5ffd8cba392c",
+    "sprites/anim/medic-walk.png": "bedff907ba2f28e87887f0a8595cd9c64af11b4621bdb647e6db6440ab96ae66",
+    "sprites/anim/medic-fire.png": "4e54e0574bec0375e6bb1150289252d3efa61b5e5d66ce23f97ba4ecff371a68",
+    "sprites/anim/medic-downed.png": "b2651462d8c0244bd3ddcd5a5411adc60a643e11e91cf0eab9774bcdc7529946",
+    "sprites/anim/medic-support.png": "1595c05d9f3c3f087152be2b916360f643651a1402fab837a1f2ce8b48aab4b8",
+    "sprites/medic.png": "d3ab51f981512ca8df7963f52ddccfd8c492553c320e29b332ec192a40896a36",
+    "sprites/anim/engineer-walk.png": "728cac10298d272d03f2553a8c3f67ce2ffc5d475b26e0ae1210c85dc747bb7b",
+    "sprites/anim/engineer-fire.png": "8ea7c2b28189088128144a373dd1744f08048c5219b6d0ce8cab56b8fda93de8",
+    "sprites/anim/engineer-downed.png": "9a5897cf3f4f1dadf08be5e3f12576fcae87a6b58af8c89bad9e492cc1147517",
+    "sprites/anim/engineer-support.png": "21efe5ad986b41230c2d9ff3a8fff176bd89e0e9272d9978d57748847741f4ac",
+    "sprites/engineer.png": "1d1f304cdcc06ce8e9401e2f06356b69826b048402b96276397041dd2bc1d8be",
+    "sprites/anim/commander-walk.png": "9071b48c4624c5e1ab0bfdc2c498cdd7a5280ff6b82aa2237d0427e053a49182",
+    "sprites/anim/commander-fire.png": "7872d80e6db41f21e13d8e6367f018f7a2b081621e0815b6954251b1e2edda3a",
+    "sprites/anim/commander-downed.png": "49a459e6f9d64855764d0ad96a6e24899e925daa74c43dc95bc160505e377231",
+    "sprites/anim/commander-support.png": "fd1cb6824ed8951a752d1f4502da8e212a4da4aa719213adc36e803b187ab822",
+    "sprites/commander.png": "a0a912f3637b4df3d501bd964d02fea506927e4656f88e910f9099c88884b8e4",
+    "sprites/anim/zombie_common-walk.png": "817d368c2bc087bb2dde16935504c578dbf6c566c657465733e7c998f2d4861b",
+    "sprites/anim/zombie_common-windup.png": "d40c4395edc4630edc33ecb4739bb5266a95accc1686d170cc76243f76d35ab2",
+    "sprites/anim/zombie_common-swipe.png": "743678cc764489be2b474b4b8bf24c6059a71fede04bbae9f5d8c268a84cef4c",
+    "sprites/zombie_common.png": "99ad7235966e924303cbe0beee7b61b4c11385f7fa2037bfd923cbee7f87541c",
+    "sprites/anim/zombie_runner-walk.png": "60a961191c14a088429a50f0b0036c94c49f08ea53757b77eb477ea481a27282",
+    "sprites/anim/zombie_runner-windup.png": "ceb1beb0953f0d313b7215e5b4cc885632e0a433d24f4e5f07b52c0566c80850",
+    "sprites/anim/zombie_runner-charge.png": "94405aeabc3ab080b9967a6d68e3a8d44db164d534c9c956d1ed93c78842988f",
+    "sprites/anim/zombie_runner-hit.png": "72c5f45b27977d25b615f1ebe90671363fa1316cdfcd58459217f37afbce851d",
+    "sprites/anim/zombie_runner-downed.png": "aa3e395d95c0e9aa661916cc8ff4b2ae4a422bcfde7b326b7dcd1b97da2ef237",
+    "sprites/zombie_runner.png": "d4a514c7431397184707cac33bef32350be9ce26019431199272863b316bb3db",
+    "sprites/anim/zombie_brute-walk.png": "03fd503a63befbcc5553c57c61cc03e49ec69ea8ddc11aaf27ab3ac8a48bb4ed",
+    "sprites/anim/zombie_brute-windup.png": "72398dcb846f770718bdd4bbc64e2922defcc57512b3e1587f61e58214d4e55a",
+    "sprites/anim/zombie_brute-slam.png": "1c471cb573b129d67470cf99ae18f2a67e74e4e52ebc818b4c5b0314256cd77a",
+    "sprites/anim/zombie_brute-hit.png": "09b89e0e8d3e804a61bde7c7e3f5e957e5e9af49eccf1633ab599d53ca27c5d0",
+    "sprites/anim/zombie_brute-downed.png": "8eb0dac1c9f24a1a4b2d94f1bc8bd7e1c498a2a1104f82613c730e5bc739ee2d",
+    "sprites/zombie_brute.png": "c3860f630093d8832d8a5dee2e39ef799d3077f9fb1158df21f3d7f16fe2fcca",
+    "scene/commander-ammo.png": "3103a0a2e5b388815900940f1fcf3aed0cdda3b9d105e6cb434e6d62ddd413eb",
+    "scene/commander-supplies.png": "f6bbc9e39b2f202b68340029eb5990cfede7a9d932280965158eb55ecd97dbb6",
+    "scene/engineer-device.png": "6539983b981aeb40aaa651167e9f1673c5b6bede5c3a3eaad7a8537f6d2f6334",
+    "fx/medic-heal.png": "83ed7038c38cd9d9521650c2d944e63292b60d3a558cbbbe4932801cb7039280",
+    "fx/engineer-range.png": "9f218a653bcde4fa199365fc7ce2657b83c5bce7d3512b987bbaa956e4f2c8e4",
+    "fx/muzzle-flash.png": "3790b7be681a9ce4659e287b927869108091e8a03cc30b15aac4bf77c3d41983",
+    "fx/claw-swipe.png": "106460eaa0e52f7fd2a5c9a584cc94dd1cb4cdb77a7b4ec8b07aedb8347b61fb",
+    "ui/demo-hud-icons.png": "988320bec857e0bd1e4c29406a49cb71d386711dd795fddd8af2ba00a6df1813",
+    "ui/wave-survival-icons.png": "8f87bf6087e0b2aaa9a111b95fae23da0131ce07ac6f7301b1c7d0768d783bee",
+    "ui/support-class-icons.png": "ffbbb2f6206d4f1f3cdcc575780ed2699acdfa14c2481be2a017c8594cdb1519",
+    "ui/skill-icons.png": "fa667bec779e924e6db63ae0dc96ac40edc188d557e697e83828badf77519388",
+    "scene/ammo-crate.png": "d777169f6a622196c1bd576ff980581b7b6263b00a4d2a9be0be126bcd58a746",
+    "scene/asphalt.png": "c724fecd934ef91ca334d06a1998177cdf46c592e81ba009c998c901d86d3bdc",
+    "scene/concrete.png": "42d256306f8031eda95edbe039f7bcbf08bb065c3256a58fe18b92dfd4004c19",
+    "scene/cyan-threshold.png": "5a3859cbf437c065373d32af657e8a186a2a49d11a13fe50b077315f9ecd5ee1",
+    "scene/east-passage.png": "452bd7b3b959324bb305c450f42192b3e22bf0f491830738a2d214fecb22cd03",
+    "scene/garage-floor.png": "ab8cb038d44968b481cf6e47ab39aa991af5e753fb1310cdd98e591a51fe4cea",
+    "scene/medical-crate.png": "5ab160a167951777c31a4bf8fb26038861eb00105444789dc1df6356c203039f",
+    "scene/metal-roof.png": "1a26506da6a31af189c5a08ed3abe37ac80285b84889f2300a7a4bb37a146641",
+    "scene/metal-wall.png": "051906d82b3803e7a3f1d867566909712ffd5597663298c3603511fc096baf47",
+    "scene/north-front.png": "a60246c8f273926205a732b37f0b24226bc3b4b11775b2215cbdc4c0b60344b2",
+    "scene/oil-spill.png": "c9600510853502d1db673a2f4c2206b6b88a355573057133e1e43e6ba785f530",
+    "scene/pavement.png": "3ce6c62d0dca142e60da3268d38c457c67bb554e9dab4906e0b206d653acd71b",
+    "scene/pharmacy-front.png": "9cd92c647fac1c16ba20726e1fa8fbbe16a207b1df16d027851d4e2631b2c7cf",
+    "scene/store-front.png": "fa153146b1eb82819c018290cec91535641405c78bd5e1bca5133454ed06a725",
+    "scene/warehouse-front.png": "bf2a80dbab119997efc9313f4c5bb01cec4a9414e26ba32ec30fa699643d5eac",
+    "scene/warm-threshold.png": "fbb7490e883ee086e0b4c7becd9fb67cdd3f426ebcb94eaef9de04d9fb0406a8",
+    "scene/weeds.png": "3561f40ddf0e62f29baaa1c5c2ab447918561b8607459a8bf7b02037a09b7474",
+    "scene/west-shutter-closed.png": "02255254a6b57db37a7e21e15262df5eff2a242e6c2554c770b646b827eaec0f",
+    "scene/west-shutter-open.png": "c6ea6e44823e1a6ef143b9ca4254c0f721f0af36b9b06a6aff8b867461cfb2fe",
+    "scene/wet-amber.png": "1ea7c9486ded421ebad8e084df92b92fddef76ab75a068ce15bc94564d84e4c6",
+    "scene/wet-mint.png": "8dd9d73d0a4cdd468be6b10c1f50b2166ce71407db2ce7d60908b01f782cdba5"
+  }
+}

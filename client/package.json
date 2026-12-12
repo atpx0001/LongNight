@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "package:android": "npm run build && node package-android.mjs",
     "start": "npm run build && node serve.mjs"
   },
   "devDependencies": {

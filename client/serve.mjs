@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { promisify } from "node:util";
 import { gzip } from "node:zlib";
+import { spineRuntimeSource, streetPreview } from "./web-assets.mjs";
 
 const host = process.env.HOST || "127.0.0.1";
 const port = Number(process.env.PORT || 8080);
@@ -13,7 +14,6 @@ const zip = promisify(gzip);
 const spineAsset = /^\/art\/v4\/spine\/(?:assault|sniper|gunner|medic|engineer|commander|zombie_(?:common|runner|brute))\.(json|atlas|png)$/;
 const spineTypes = { json: "application/json; charset=utf-8", atlas: "text/plain; charset=utf-8", png: "image/png" };
 const spineRuntime = "/vendor/spine-core.mjs";
-const spinePackage = "node_modules/@esotericsoftware/spine-core/";
 
 function acceptsGzip(header = "") {
   let wildcard = 0;
@@ -29,7 +29,7 @@ function acceptsGzip(header = "") {
 
 const files = new Map([
   ["/", ["index.html", "text/html; charset=utf-8"]],
-  [spineRuntime, [spinePackage + "dist/esm/spine-core.min.mjs", "text/javascript; charset=utf-8"]],
+  [spineRuntime, ["spine-core.mjs", "text/javascript; charset=utf-8"]],
   ["/index.html", ["index.html", "text/html; charset=utf-8"]],
   ["/street-preview.json", ["street-preview.json", "application/json; charset=utf-8"]],
   ["/styles.css", ["styles.css", "text/css; charset=utf-8"]],
@@ -41,25 +41,6 @@ const files = new Map([
   ["/art/v3/support-classes-art.json", ["../art/v3/support-classes-art.json", "application/json; charset=utf-8"]],
   ["/art/v2/support-classes-art.json", ["../art/v2/support-classes-art.json", "application/json; charset=utf-8"]],
 ]);
-
-// Serve only the scenery and visual parameters used by local practice.
-// Keep spawn points, drops and the rest of the server config private.
-async function streetPreview() {
-  const config = async path => JSON.parse(await readFile(new URL("../shared/config/" + path + ".json", import.meta.url), "utf8"));
-  const { id, grid, garage, door, passages, roads, walls, playerRadius, enemyRadius } = await config("maps/garage-district");
-  const map = { id, grid, garage, door, passages, roads, walls, playerRadius, enemyRadius,
-    entries: [], supplies: [], vision: { halfAngleDeg: 60 } };
-  const classes = await Promise.all(["commander", "assault", "sniper", "gunner", "medic", "engineer"].map(async key => {
-    const { id, name, description, maxHp, moveSpeed, visionRange, skillIds } = await config("classes/" + key);
-    const { params: { cooldownMs, range } } = await config("skills/" + skillIds[0]);
-    return { id, name, description, maxHp, moveSpeed, visionRange, cooldownMs, range };
-  }));
-  const enemies = await Promise.all(["zombie_common", "zombie_runner", "zombie_brute"].map(async key => {
-    const { id, name, description, maxHp, moveSpeed, hitRadius } = await config("enemies/" + key);
-    return { id, name, description, maxHp, moveSpeed, hitRadius };
-  }));
-  return Buffer.from(JSON.stringify({ map, classes, enemies }));
-}
 
 createServer(async (request, response) => {
   if (request.method !== "GET" && request.method !== "HEAD") {
@@ -87,11 +68,8 @@ createServer(async (request, response) => {
   }
   try {
     const [file, contentType] = asset;
-    let source = file === "street-preview.json" ? await streetPreview() : await readFile(new URL(file, import.meta.url));
-    if (pathname === spineRuntime) {
-      const notice = await readFile(new URL(spinePackage + "LICENSE", import.meta.url), "utf8");
-      source = Buffer.concat([Buffer.from("/*!\n" + notice.trimEnd() + "\n*/\n"), source]);
-    }
+    const source = file === "street-preview.json" ? await streetPreview()
+      : pathname === spineRuntime ? await spineRuntimeSource() : await readFile(new URL(file, import.meta.url));
     const content = file === "index.html" && wsPort
       ? Buffer.from(source.toString("utf8").replace(
         '<meta name="longnight-ws-port" content="">', `<meta name="longnight-ws-port" content="${wsPort}">`,

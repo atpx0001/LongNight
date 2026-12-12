@@ -1,6 +1,7 @@
 import type { createBot } from "../../shared/bots/index.mjs";
 import { attributeNames } from "./battle-hud.js";
 import { CombatInput } from "./combat-input.js";
+import { setupCover } from "./cover.js";
 import { GameConnection, serverUrl, type ConnectionState } from "./connection.js";
 import { MovementInput } from "./input.js";
 import { MatchView } from "./match-view.js";
@@ -18,6 +19,7 @@ import { element, fitStage, setPortrait, text } from "./view.js";
 fitStage();
 const play = new MatchView(useSkill);
 setupGallery(play.actors);
+setupCover();
 const network = element<HTMLDetailsElement>("network");
 const serverAddress = element<HTMLInputElement>("server-address");
 const nameField = element<HTMLInputElement>("player-name");

@@ -8,6 +8,7 @@
   <meta name="longnight-ws-port" content="">
   <title>LongNight</title>
   <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">{"imports":{"@esotericsoftware/spine-core":"./vendor/spine-core.mjs"}}</script>
   <script type="module" src="./dist/main.js"></script>
 </head>
 <body>
@@ -16,7 +17,16 @@
       <canvas id="scene" width="1624" height="750" aria-label="45 度俯瞰街区"></canvas>
 
       <div id="menu" class="menu">
-        <div class="lobby-sky" aria-hidden="true"></div>
+        <div class="lobby-sky" aria-hidden="true">
+          <img id="cover-art" src="./art/v3/menu/garage-night.png" alt="">
+          <canvas id="cover-fx" width="1846" height="852"></canvas>
+        </div>
+        <button id="cover-toggle" type="button" hidden>
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path class="pause" d="M2 2h4v12H2zM10 2h4v12h-4z"/>
+            <path class="play" d="M3 1h2v1h2v1h2v1h2v2h2v4h-2v2H9v1H7v1H5v1H3z"/>
+          </svg>
+        </button>
         <details id="network" class="network">
           <summary>
             <svg viewBox="0 0 16 14" aria-hidden="true"><path d="M0 10h3v4H0zm5-3h3v7H5zm5-3h3v10h-3z"/></svg>

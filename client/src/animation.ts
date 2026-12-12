@@ -1,7 +1,8 @@
 import { FLOOR_X, FLOOR_Y, type Vector } from "./model.js";
 import type { SceneEffect, SceneFrame } from "./scene.js";
 import { loadArtImage } from "./support-art.js";
-import { actorLayout, readActors, type ActorIndex, type ActorVersion } from "./actor-art.js";
+import { actorLayout, readActors, spineActorIds, type ActorIndex, type ActorVersion } from "./actor-art.js";
+import type { ActorAction, SpineActor, SpineFrame } from "./spine-actor.js";
 
 export interface AnimationCue {
   kind: "fire" | "swipe" | "interrupt" | "support";
@@ -24,6 +25,12 @@ interface ActorTrack {
   elapsed: number;
   moving: boolean;
   stride: number;
+  sampledAt: number;
+  speed: number;
+  transitionAt: number;
+  moveFrom: number;
+  seed: number;
+  actionMs?: number;
   facing: Facing;
   windupEnd?: number;
   windupFacing?: Facing;
@@ -31,6 +38,8 @@ interface ActorTrack {
   support?: ActionFrame;
   swipe?: ActionFrame;
   hitAt?: number;
+  downedAt?: number;
+  spine?: SpineFrame;
 }
 
 export interface SpriteFrame {
@@ -38,7 +47,18 @@ export interface SpriteFrame {
   column: number;
   row: number;
   mirror: boolean;
+  motion?: {
+    skin: string;
+    action: string;
+    phase: number;  // Normalized action time, including between network snapshots.
+    stride: number; // One cycle covers both feet.
+    move: number;
+    time: number;
+    seed: number;
+  };
 }
+
+export type ActorFrame = SpriteFrame | SpineFrame;
 
 const settled: Facing = { back: false, mirror: false, angle: Math.PI };
 const timings: Readonly<Record<string, readonly [number, number]>> = {
@@ -51,6 +71,61 @@ const timings: Readonly<Record<string, readonly [number, number]>> = {
 };
 const runner = "zombie_runner";
 const brute = "zombie_brute";
+const strideTransition = 115;
+
+export function strideDuration(skin: string): number {
+  return skin === brute ? 980 : skin === "zombie_common" ? 600 : 400;
+}
+
+// The preview can slow down a clip but should change the artwork on the same beats.
+export function poseColumn(action: string, phase: number, columns: number): number {
+  if (action === "windup") return phase < .35 ? 0 : 1;
+  if (action === "swipe") return phase < .375 ? 0 : 1;
+  return Math.min(columns - 1, Math.floor(phase * columns));
+}
+
+function variation(id: string): number {
+  let hash = 0;
+  for (let i = 0; i < id.length; i++) hash = Math.imul(hash ^ id.charCodeAt(i), 0x9e3779b1);
+  return (hash >>> 0) / 4294967296;
+}
+
+function movement(track: ActorTrack, now: number): number {
+  const t = Math.min(1, Math.max(0, (now - track.transitionAt) / strideTransition));
+  return track.moveFrom + (Number(track.moving) - track.moveFrom) * t * t * (3 - 2 * t);
+}
+
+// Integral of the same speed curve, in milliseconds of a full-speed stride.
+function rampDistance(age: number): number {
+  const t = Math.min(1, Math.max(0, age / strideTransition));
+  return strideTransition * t * t * t * (1 - .5 * t) + Math.max(0, age - strideTransition);
+}
+
+// Between two updates advance only the pose. Never predict collision or visibility.
+function strideClock(track: ActorTrack, now: number): number {
+  const dt = Math.min(200, Math.max(0, now - track.sampledAt));
+  const age = track.sampledAt - track.transitionAt;
+  const ramp = rampDistance(age + dt) - rampDistance(age);
+  return track.stride + track.speed * (track.moveFrom * dt + (Number(track.moving) - track.moveFrom) * ramp);
+}
+
+function fireTiming(skin: string): readonly [number, number] {
+  return Object.prototype.hasOwnProperty.call(timings, skin) ? timings[skin] : timings.assault;
+}
+
+function steppedPhase(action: ActorAction, column: number, skin: string): number {
+  if (action === "idle") return 0;
+  if (action === "downed") return 1;
+  if (action === "windup") return column * .35;
+  if (action === "swipe") return column * .375;
+  if (action === "hit") return column / 2;
+  if (action === "support") return column / 3;
+  if (action === "fire") {
+    const [first, second] = fireTiming(skin);
+    return column * first / (first + second);
+  }
+  return column / 4;
+}
 
 function look(from: Vector, to: Vector, previous: Facing): Facing {
   const dx = to.x - from.x;
@@ -69,9 +144,11 @@ function look(from: Vector, to: Vector, previous: Facing): Facing {
 export class ActorAnimations {
   private readonly tracks = new Map<string, ActorTrack>();
   private readonly sheets = new Map<string, HTMLImageElement>();
+  private readonly spines = new Map<string, SpineActor>();
 
   readonly stills = new Map<string, HTMLImageElement>();
   readonly layout;
+  readonly ready: Promise<void>;
   private index?: ActorIndex;
 
   constructor(onLoad: () => void, readonly version: ActorVersion) {
@@ -85,20 +162,44 @@ export class ActorAnimations {
     };
     load("muzzle-flash", "fx/muzzle-flash.png", [64, 24], "v3");
     load("claw-swipe", "fx/claw-swipe.png", [128, 48], "v3");
-    void readActors(version).then(index => {
+    const indexReady = readActors(version).then(index => {
       if (!index) return;
       this.index = index;
+      if (version !== "v3") return;
       for (const [id, actor] of Object.entries(index.actors)) {
-        load(id, actor.static, version === "v4" ? [w, h] : [512, 768], version, this.stills);
+        load(id, actor.static, [512, 768], version, this.stills);
         for (const [name, action] of Object.entries(actor.actions)) {
           load(id + "-" + name, action.path, [action.cols * w, action.rows * h]);
         }
       }
     }).catch(() => { /* The scene can still draw its fallback silhouettes. */ });
+    this.ready = version === "v4" ? Promise.all([indexReady, this.loadSpines(onLoad)]).then(() => undefined) : indexReady;
+  }
+
+  private async loadSpines(onLoad: () => void): Promise<void> {
+    const runtime = await import("./spine-actor.js").catch(() => undefined);
+    await Promise.all(spineActorIds.map(async id => {
+      const actor = await runtime?.loadSpineActor(id).catch(() => undefined);
+      if (actor) {
+        this.spines.set(id, actor);
+        onLoad();
+      } else {
+        loadArtImage({ path: "sprites/" + id + ".png", size: this.layout.cell }, image => {
+          this.stills.set(id, image);
+          onLoad();
+        }, "v4");
+      }
+    }));
   }
 
   sheet(skin: string, action: string): HTMLImageElement | undefined {
     return this.sheets.get(skin + "-" + action);
+  }
+
+  spineFrame(skin: string, action: ActorAction, back: boolean, mirror = false): SpineFrame | null {
+    const actor = this.spines.get(skin);
+    const clip = actor?.clip(action, back);
+    return actor && clip ? { actor, clip, phase: 0, mirror } : null;
   }
 
   muzzle(skin: string, back: boolean): Vector | undefined {
@@ -121,18 +222,22 @@ export class ActorAnimations {
     const elapsed = frame.elapsedMs ?? now;
     const current = new Set<string>();
     for (const player of frame.players) {
-      const track = this.advance(player.id, player, elapsed, 1);
+      const track = this.advance(player.id, player, elapsed, now, 1);
       current.add(player.id);
       if (player.facing) {
         track.facing = look(player, { x: player.x + player.facing.x, y: player.y + player.facing.y }, track.facing);
       }
       if (player.downed) {
+        track.downedAt ??= now;
         track.moving = false;
+        track.moveFrom = 0;
         track.fire = track.support = undefined;
-      }
+      } else track.downedAt = undefined;
     }
     for (const enemy of frame.enemies ?? []) {
-      const track = this.advance(enemy.id, enemy, elapsed, enemy.slowMultiplier);
+      const track = this.advance(enemy.id, enemy, elapsed, now, enemy.slowMultiplier);
+      track.actionMs = enemy.action ? enemy.action.endsAtMs - enemy.action.startedAtMs
+        : enemy.swing?.startedAtMs !== undefined ? enemy.swing.resolvesAtMs - enemy.swing.startedAtMs : undefined;
       current.add(enemy.id);
       const charge = enemy.action?.kind === "charge" ? enemy.action : null;
       if (charge?.from && charge.to) {
@@ -185,10 +290,13 @@ export class ActorAnimations {
     }
   }
 
-  private advance(id: string, position: Vector, elapsed: number, speedRatio: number): ActorTrack {
+  private advance(id: string, position: Vector, elapsed: number, now: number, speedRatio: number): ActorTrack {
     let track = this.tracks.get(id);
     if (!track) {
-      track = { position: { ...position }, elapsed, moving: false, stride: 0, facing: settled };
+      track = {
+        position: { ...position }, elapsed, moving: false, stride: 0, facing: settled,
+        sampledAt: now, speed: speedRatio, transitionAt: now, moveFrom: 0, seed: variation(id),
+      };
       this.tracks.set(id, track);
       return track;
     }
@@ -196,10 +304,18 @@ export class ActorAnimations {
     if (elapsed > track.elapsed) {
       const distance = Math.hypot(position.x - track.position.x, position.y - track.position.y);
       const moving = distance > .1;
-      if (moving) {
-        track.facing = look(track.position, position, track.facing);
+      if (moving) track.facing = look(track.position, position, track.facing);
+      if (this.version === "v4") {
+        track.stride = strideClock(track, now);
+        if (track.moving !== moving) {
+          track.moveFrom = movement(track, now);
+          track.transitionAt = now;
+        }
+      } else if (moving) {
         track.stride = track.moving ? track.stride + (elapsed - track.elapsed) * speedRatio : 0;
       }
+      track.sampledAt = now;
+      track.speed = speedRatio;
       track.moving = moving;
       track.position = { x: position.x, y: position.y };
       track.elapsed = elapsed;
@@ -209,59 +325,87 @@ export class ActorAnimations {
 
   frame(
     id: string, skin: string, now: number, pose: "active" | "downed" | "enemy",
-    windupProgress?: number, chargeProgress?: number,
-  ): SpriteFrame | null {
+    windupProgress?: number, chargeProgress?: number, reducedMotion = false,
+  ): ActorFrame | null {
     const track = this.tracks.get(id);
     if (!track) return null;
-    let sheet = skin + "-walk";
+    let action: ActorAction = "walk";
     let facing = track.facing;
-    const strideMs = pose === "enemy" ? (skin === runner ? 100 : skin === brute ? 245 : 150) : 100;
-    let column = track.moving ? Math.floor(track.stride / strideMs) % 4 : 0;
+    const spine = this.version === "v4";
+    const cycle = strideDuration(skin);
+    const stride = ((spine ? strideClock(track, now) : track.stride) % cycle) / cycle;
+    const move = spine ? movement(track, now) : Number(track.moving);
+    let column = track.moving || move > 0 ? Math.floor(stride * 4) : 0;
+    let phase = stride;
     if (pose === "downed") {
-      sheet = skin + "-downed";
+      action = "downed";
       column = 0;
     } else if (pose === "enemy") {
       const swipeAge = track.swipe ? now - track.swipe.at : Number.POSITIVE_INFINITY;
       const hitAge = track.hitAt === undefined ? Number.POSITIVE_INFINITY : now - track.hitAt;
+      const lead = spine && track.actionMs && track.actionMs > 0
+        ? Math.min(200, Math.max(0, now - track.sampledAt)) / track.actionMs : 0;
       if (chargeProgress !== undefined) {
-        sheet = skin + "-charge";
-        column = Math.min(3, Math.floor(chargeProgress * 4));
+        action = "charge";
+        phase = Math.min(1, chargeProgress + lead);
+        column = poseColumn(action, phase, 4);
       } else if (windupProgress !== undefined) {
-        sheet = skin + "-windup";
-        column = windupProgress < .35 ? 0 : 1;
+        action = "windup";
+        phase = Math.min(1, windupProgress + lead);
+        column = poseColumn(action, phase, 2);
       } else if (track.swipe && swipeAge < (skin === brute ? 320 : 160) && skin !== runner) {
-        sheet = skin + (skin === brute ? "-slam" : "-swipe");
-        column = skin === brute ? Math.floor(swipeAge / 80) : swipeAge < 60 ? 0 : 1;
+        action = skin === brute ? "slam" : "swipe";
+        phase = swipeAge / (skin === brute ? 320 : 160);
+        column = poseColumn(action, phase, skin === brute ? 4 : 2);
         facing = track.swipe.facing;
       } else if (hitAge < 140 && (skin === runner || skin === brute)) {
-        sheet = skin + "-hit";
+        action = "hit";
+        phase = hitAge / 140;
         column = hitAge < 70 ? 0 : 1;
       }
-    } else if (track.support && now - track.support.at < 315 && this.sheets.has(skin + "-support") &&
+    } else if (track.support && now - track.support.at < 315 &&
+        (spine ? this.spines.get(skin)?.clip("support", track.support.facing.back) : this.sheet(skin, "support")) &&
         track.support.at >= (track.fire?.at ?? -1)) {
-      sheet = skin + "-support";
+      action = "support";
+      phase = (now - track.support.at) / 315;
       column = Math.floor((now - track.support.at) / 105);
       facing = track.support.facing;
     } else if (track.fire) {
-      const timing = Object.prototype.hasOwnProperty.call(timings, skin) ? timings[skin] : timings.assault;
+      const timing = fireTiming(skin);
       const age = now - track.fire.at;
       if (age < timing[0] + timing[1]) {
-        sheet = skin + "-fire";
+        action = "fire";
+        phase = age / (timing[0] + timing[1]);
         column = age < timing[0] ? 0 : 1;
         facing = track.fire.facing;
       }
     }
-    if (!track.moving && sheet === skin + "-walk" && this.version === "v4") {
-      const idle = this.sheets.get(skin + "-idle") ?? (!facing.back ? this.stills.get(skin) : undefined);
-      if (idle) return { image: idle, column: 0, row: facing.back ? 1 : 0, mirror: facing.mirror };
+    if (spine) {
+      if (!track.moving && move === 0 && action === "walk") action = "idle";
+      const actor = this.spines.get(skin);
+      const clip = actor?.clip(action, facing.back);
+      if (!actor || !clip) return null;
+      const frame = track.spine ??= { actor, clip, phase: 0, mirror: facing.mirror };
+      frame.actor = actor;
+      frame.clip = clip;
+      frame.mirror = facing.mirror;
+      const duration = clip.duration * 1000;
+      if (reducedMotion) frame.phase = steppedPhase(action, column, skin);
+      else if (action === "idle") frame.phase = (now / duration + track.seed) % 1;
+      else if (action === "downed") frame.phase = Math.min(1, (now - (track.downedAt ?? now)) / duration);
+      else frame.phase = phase;
+      return frame;
     }
-    const image = this.sheets.get(sheet);
-    return image ? { image, column, row: pose === "downed" || !facing.back ? 0 : 1, mirror: facing.mirror } : null;
+    const image = this.sheet(skin, action);
+    if (!image) return null;
+    const row = pose === "downed" || !facing.back ? 0 : 1;
+    return { image, column, row, mirror: facing.mirror };
   }
 
-  defeatedFrame(id: string, skin: string): SpriteFrame | null {
-    const image = this.sheets.get(skin + "-downed");
+  defeatedFrame(id: string, skin: string): ActorFrame | null {
     const facing = this.facing(id);
+    if (this.version === "v4") return this.spineFrame(skin, "downed", facing.back, facing.mirror);
+    const image = this.sheets.get(skin + "-downed");
     return image ? { image, column: 0, row: facing.back ? 1 : 0, mirror: facing.mirror } : null;
   }
 

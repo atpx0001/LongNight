@@ -67,10 +67,35 @@ body, h1, h2, p { margin: 0; }
   position: fixed;
   z-index: -2;
   inset: 0;
-  background: url("./art/v3/menu/garage-night.png") 56% center / cover no-repeat;
+  --framing: 56% center;
   image-rendering: pixelated;
   pointer-events: none;
 }
+#cover-art, #cover-fx {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--framing);
+}
+#cover-toggle {
+  position: absolute;
+  z-index: 1;
+  right: max(1.5vw, env(safe-area-inset-right));
+  bottom: max(3.6vh, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 38px;
+  min-height: 34px;
+  padding: 0;
+  border: 1px solid #6e8aa680;
+  color: #acc6db;
+  background: #0b1930d9;
+  box-shadow: 0 3px 0 #060c1b99;
+}
+.in-room #cover-toggle, #cover-toggle.paused .pause, #cover-toggle:not(.paused) .play { display: none; }
 .menu::before {
   content: "";
   position: fixed;
@@ -541,7 +566,10 @@ summary { cursor: pointer; }
 }
 @media (orientation: portrait) {
   .menu { padding-inline: 7vw; }
-  .lobby-sky { background-position: 84% top; background-size: auto 55%; }
+  .lobby-sky { --framing: 84% top; height: 55%; }
+  #cover-toggle {
+    inset: max(3.6vh, env(safe-area-inset-top)) auto auto max(3vw, env(safe-area-inset-left));
+  }
   .menu::before { background: linear-gradient(0deg, #0b1329 0%, #0b1329 44%, transparent 75%); }
   .panel { margin: auto auto 0; width: min(100%, 410px); padding-top: 36vh; }
   .menu.in-room .panel { padding-top: 48px; }

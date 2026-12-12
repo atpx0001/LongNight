@@ -21,6 +21,12 @@ export const actorLayout = {
   v4: { cell: [256, 200], anchor: [128, 168], scale: .5, gate: 84, wall: 84, nameY: 92, enemyY: 88, bruteY: 98 },
 } as const;
 
+// A raised brute arm reaches just above the original sprite cell.
+export const spineHeadroom = 8;
+export const spineActorIds = [
+  "assault", "sniper", "gunner", "medic", "engineer", "commander", "zombie_common", "zombie_runner", "zombie_brute",
+] as const;
+
 export async function readActors(version: ActorVersion): Promise<ActorIndex | undefined> {
   if (version === "v3") {
     const old = await artIndex;

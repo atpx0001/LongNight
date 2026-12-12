@@ -1,4 +1,5 @@
-import type { ActorAnimations } from "./animation.js";
+import { spineHeadroom } from "./actor-art.js";
+import { poseColumn, strideDuration, type ActorAnimations } from "./animation.js";
 import { classColor } from "./protocol.js";
 import { element, portraitOrder, setPortrait, text } from "./view.js";
 import { loadPreview } from "./street-preview.js";
@@ -8,10 +9,16 @@ const reviewSequence = [
   ["walk", 0, 2, 1], ["walk", 1, 2, 1], ["idle", 0, 1, 3],
   ["fire", 0, 2, 1], ["support", 0, 1, 2], ["windup", 0, 1, 2],
   ["swipe", 0, 1, 2], ["charge", 0, 1, 1], ["slam", 0, 1, 1],
-  ["hit", 0, 1, 1], ["idle", 0, 1, 3],
+  ["hit", 0, 1, 1], ["downed", 0, 1, 2], ["idle", 0, 1, 3],
 ] as const;
 
-export function setupGallery(art: Pick<ActorAnimations, "sheet" | "layout">): void {
+interface PreviewClip {
+  period: number;
+  repeats: number;
+  draw(phase: number): void;
+}
+
+export function setupGallery(art: ActorAnimations): void {
   const dialog = element<HTMLDialogElement>("field-guide");
   const grid = element("guide-roster");
   const trigger = element<HTMLButtonElement>("guide-button");
@@ -20,49 +27,87 @@ export function setupGallery(art: Pick<ActorAnimations, "sheet" | "layout">): vo
   const portrait = element("guide-figure");
   const motion = element<HTMLCanvasElement>("guide-motion");
   const [width, height] = art.layout.cell;
+  const [anchorX, anchorY] = art.layout.anchor;
+  const padding = art.version === "v4" ? spineHeadroom : 0;
   motion.width = width;
-  motion.height = height;
+  motion.height = height + padding;
   const context = motion.getContext("2d")!;
+  context.imageSmoothingEnabled = false;
   let timer = 0;
-  let tick = 0;
+  let start = 0;
   let skin = "";
+  let playing = false;
+  let selection = 0;
+  let playlist: PreviewClip[] = [];
+  let duration = 0;
 
-  // Reuse the battle sheets, holding the brief attack poses long enough to inspect.
-  function drawMotion(): void {
-    let frame = tick++;
+  function previewClips(): PreviewClip[] {
+    const clips: PreviewClip[] = [];
     for (const [action, row, repeats, hold] of reviewSequence) {
+      if (art.version === "v4") {
+        const frame = art.spineFrame(skin, action, row === 1);
+        if (!frame) continue;
+        clips.push({
+          period: Math.max(frame.clip.duration * 1000, hold * 240), repeats,
+          draw(phase) {
+            frame.phase = phase;
+            frame.actor.paint(context, frame, anchorX, anchorY + padding);
+          },
+        });
+        continue;
+      }
       const image = art.sheet(skin, action);
       if (!image || image.naturalHeight < (row + 1) * height) continue;
       const columns = image.naturalWidth / width;
-      const duration = repeats * columns * hold;
-      if (frame >= duration) {
-        frame -= duration;
-        continue;
-      }
-      const col = Math.floor(frame / hold) % columns;
-      context.clearRect(0, 0, width, height);
-      context.drawImage(image, col * width, row * height, width, height, 0, 0, width, height);
-      motion.hidden = false;
-      portrait.hidden = true;
-      return;
+      clips.push({
+        period: action === "walk" ? strideDuration(skin) : columns * hold * 120, repeats,
+        draw(phase) {
+          const column = poseColumn(action, phase, columns);
+          context.drawImage(image, column * width, row * height, width, height, 0, 0, width, height);
+        },
+      });
     }
-    tick = 0;
+    return clips;
   }
 
-  function setPlaying(playing: boolean): void {
-    window.clearInterval(timer);
+  function drawMotion(now: number): void {
+    timer = requestAnimationFrame(drawMotion);
+    let elapsed = Math.max(0, now - start) % duration;
+    for (const { period, repeats, draw } of playlist) {
+      if (elapsed < period * repeats) {
+        context.clearRect(0, 0, width, motion.height);
+        draw(elapsed % period / period);
+        return;
+      }
+      elapsed -= period * repeats;
+    }
+  }
+
+  function setPlaying(next: boolean): void {
+    playing = next;
+    const request = ++selection;
+    cancelAnimationFrame(timer);
     timer = 0;
-    tick = 0;
     motion.hidden = true;
     portrait.hidden = false;
     toggle.setAttribute("aria-pressed", String(playing));
     text(toggle, playing ? "看立绘" : "看动作");
-    if (playing) {
-      drawMotion();
-      timer = window.setInterval(drawMotion, 120);
-    }
+    if (playing) void art.ready.then(() => {
+      if (request !== selection) return;
+      playlist = previewClips();
+      duration = playlist.reduce((sum, clip) => sum + clip.period * clip.repeats, 0);
+      if (!duration) {
+        setPlaying(false);
+        text(toggle, "动作暂不可用");
+        return;
+      }
+      start = performance.now();
+      drawMotion(start);
+      motion.hidden = false;
+      portrait.hidden = true;
+    });
   }
-  toggle.addEventListener("click", () => setPlaying(!timer));
+  toggle.addEventListener("click", () => setPlaying(!playing));
   dialog.addEventListener("close", () => setPlaying(false));
   let selected = 0;
   let photos: HTMLButtonElement[] = [];
@@ -81,7 +126,8 @@ export function setupGallery(art: Pick<ActorAnimations, "sheet" | "layout">): vo
           const isEnemy = !("visionRange" in actor);
           skin = actor.id;
           setPortrait(portrait, skin, true);
-          if (timer) setPlaying(true);
+          if (playing) setPlaying(true);
+          else text(toggle, "看动作");
           dialog.style.setProperty("--tint", isEnemy ? "#ff9575" : classColor(actor.id));
           text(element("guide-kind"), isEnemy ? "感染者" : "小队成员");
           text(element("guide-number"), String(index + 1).padStart(2, "0"));

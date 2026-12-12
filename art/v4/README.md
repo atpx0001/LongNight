@@ -6,7 +6,11 @@
 
 ## 接入
 
-运行时只需 [actors.json](actors.json) 和 [sprites](sprites/) 内的 52 张透明 RGBA PNG。索引的 `actors[id].static` 指向前左静态，`actors[id].actions[action]` 给出相对于 `art/v4/` 的路径、列数 `cols` 与行数 `rows`。`idle` 数组列出全部九个有双向站姿的 ID。客户端同时可以通过 `actors[id].actions.idle` 载入。单个动作的帧从左到右读取。
+默认战斗和图鉴共用 [Spine 4.2 运行资源](spine/)。每个职业或怪物对应同名的骨架动画 JSON、区域索引 ATLAS 和透明 PNG 图集。9 套资源共 80 段动画，脚点是骨骼坐标原点。角色头部、上臂、前臂、装备和腿部的运动由时间轴驱动。客户端继续处理角色朝向、光照、受击闪白和场景深度。
+
+修改动作请打开 [Spine 原生工程](../spine42/README.md)，保存后使用 [发布工具](../../tools/spine42/README.md) 更新游戏资源。原始 [actors.json](actors.json) 保留职业 ID、锚点、枪口、动作行列和原始素材索引。
+
+## 原画及历史帧图
 
 - 静态图为 `sprites/{id}.png`，与同角色待机第 0 行逐像素相同。图集为 `sprites/anim/{id}-{action}.png`。原有 34 个动作保留 v3 文件名和行列，另加 9 张双向待机，共 43 张图集、182 格。
 - 每格 **256 × 200**，左上为原点，脚点 **(128,168)**。第 0 行 FL 朝前左，第 1 行 BL 朝背左。绕脚点水平镜像得到 FR 和 BR。右向特效原点用 `256 - x`。职业倒地共用一格，头朝左，身体横跨倒地点。

@@ -5,7 +5,7 @@ import {
 import { ActorLighting } from "./actor-light.js";
 import { placeLabels } from "./actor-labels.js";
 import type { ActorVersion } from "./actor-art.js";
-import { ActorAnimations, type AnimationCue, type SpriteFrame } from "./animation.js";
+import { ActorAnimations, type ActorFrame, type AnimationCue } from "./animation.js";
 import type {
   CatalogLevel, DistrictMap, DoorState, Entry, MapRectangle, MatchEnemy, SearchProgress, SlowField, SupplyState, SupportObject,
 } from "./protocol.js";
@@ -149,7 +149,7 @@ export class CityScene {
   private frame: SceneFrame | null = null;
   private vision?: DistrictVision;
   private aim: Vector | null = null;
-  private effects: { value: SceneEffect; created: number; body?: SpriteFrame | null }[] = [];
+  private effects: { value: SceneEffect; created: number; body?: ActorFrame | null }[] = [];
   private pendingFrame = 0;
   private lastFrameTime = -Infinity;
 
@@ -244,7 +244,10 @@ export class CityScene {
       } else {
         this.requestRender();
       }
-      if (this.effects.length) this.requestRender();
+      // Continue sampling joints between network snapshots, even without effects.
+      if (this.effects.length || (this.frame && this.actors.version === "v4" && !this.reduceMotion.matches)) {
+        this.requestRender();
+      }
     });
   }
 
@@ -315,15 +318,18 @@ export class CityScene {
     for (const enemy of this.frame?.enemies ?? []) this.drawEnemyWarning(enemy, camera);
     ctx.restore();
 
+    const now = performance.now();
     for (const { value, body, created } of this.effects) {
       if (!body) continue;
       const position = this.project(value.at.x, value.at.y, camera);
-      if (!this.visible(position)) continue;
+      const age = now - created;
+      if (age >= 680 || !this.visible(position)) continue;
+      if ("actor" in body) body.phase = this.reduceMotion.matches ? 1 : Math.min(1, age / (body.clip.duration * 1000));
       layer.push({ position, draw: (ctx) => {
         ctx.save();
-        ctx.translate(position.x, position.y);
-        ctx.globalAlpha = Math.max(0, 1 - (performance.now() - created) / 680);
-        this.drawFrame(body, 0, ctx);
+        this.anchorActor(ctx, position.x, position.y);
+        ctx.globalAlpha *= 1 - age / 680;
+        this.drawFrame(body, 0, ctx, value.at);
         ctx.restore();
       } });
     }
@@ -741,8 +747,10 @@ export class CityScene {
       ctx.beginPath();
       ctx.ellipse(14, 0, 28, 9, 0, 0, 2 * Math.PI);
       ctx.stroke();
-      const downed = player.classId && this.actors.frame(player.id, player.classId, performance.now(), "downed");
-      if (downed) this.drawFrame(downed, 0, ctx);
+      const downed = player.classId && this.actors.frame(
+        player.id, player.classId, performance.now(), "downed", undefined, undefined, this.reduceMotion.matches,
+      );
+      if (downed) this.drawFrame(downed, 0, ctx, player);
       else {
         ctx.save();
         ctx.rotate(Math.PI / 2);
@@ -825,26 +833,34 @@ export class CityScene {
     const now = performance.now();
     const lastHit = this.effects.find(({ value, created }) => value.hitId === id && now - created < 125);
     const flash = lastHit ? .87 * (1 - (now - lastHit.created) / 125) : 0;
-    const frame = this.actors.frame(id, skin, now, pose, windup, charge);
+    const frame = this.actors.frame(id, skin, now, pose, windup, charge, this.reduceMotion.matches);
     if (frame) {
-      if (this.actors.version === "v4" && this.lighting.paint(ctx, actor, frame, this.actorScale, flash)) return true;
-      this.drawFrame(frame, flash, ctx);
+      this.drawFrame(frame, flash, ctx, actor);
       return true;
     }
     const facing = this.actors.facing(id);
-    return this.drawStatic(skin, pose === "enemy" && this.actors.version === "v3" ? !facing.mirror : facing.mirror, flash, ctx);
+    return this.drawStatic(skin, pose === "enemy" && this.actors.version === "v3" ? !facing.mirror : facing.mirror, flash, ctx, actor);
   }
 
-  private drawFrame(frame: SpriteFrame, flash: number, ctx: CanvasRenderingContext2D): void {
+  private drawFrame(frame: ActorFrame, flash: number, ctx: CanvasRenderingContext2D, at?: Vector): void {
+    if (at && this.actors.version === "v4" && this.lighting.paint(ctx, at, frame, this.actorScale, flash)) return;
+    if ("actor" in frame) {
+      ctx.save();
+      const scale = this.actors.layout.scale * this.actorScale;
+      ctx.scale(frame.mirror ? -scale : scale, scale);
+      frame.actor.paint(ctx, frame, 0, 0);
+      ctx.restore();
+      return;
+    }
     const { image, row, column, mirror } = frame;
     const { cell: [w, h], anchor: [x, y], scale } = this.actors.layout;
     this.drawSprite(ctx, image, column * w, row * h, w, h, x, y, scale, mirror, flash);
   }
 
-  private drawStatic(id: string | undefined, mirror: boolean, flash: number, ctx: CanvasRenderingContext2D): boolean {
+  private drawStatic(id: string | undefined, mirror: boolean, flash: number, ctx: CanvasRenderingContext2D, at?: Vector): boolean {
     const image = id ? this.actors.stills.get(id) : undefined;
     if (!image?.naturalWidth) return false;
-    if (this.actors.version === "v4") this.drawFrame({ image, column: 0, row: 0, mirror }, flash, ctx);
+    if (this.actors.version === "v4") this.drawFrame({ image, column: 0, row: 0, mirror }, flash, ctx, at);
     else this.drawSprite(ctx, image, 0, 0, 512, 768, 256, 700, .2, mirror, flash);
     return true;
   }

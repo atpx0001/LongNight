@@ -1,0 +1,161 @@
+{
+ "page": "http://127.0.0.1:18106/",
+ "partial": false,
+ "results": [
+  {
+   "w": 1624,
+   "rows": [
+    {
+     "name": "host CPU load (before/after)",
+     "value": "30/38 %",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "total transfer",
+     "value": "12983.8 KiB",
+     "verdict": "FAIL",
+     "note": "html 13.3K  css 81.6K  js 460.9K  img 12193.8K  other 234.1K"
+    },
+    {
+     "name": "requests",
+     "value": 221,
+     "verdict": "FAIL",
+     "note": "222 by load"
+    },
+    {
+     "name": "images bytes",
+     "value": "12193.8 KiB",
+     "verdict": "FAIL",
+     "note": "158 files"
+    },
+    {
+     "name": "largest image",
+     "value": "2303.5 KiB",
+     "verdict": "FAIL",
+     "note": "menu/garage-night.png"
+    },
+    {
+     "name": "JS parsed",
+     "value": "567.3 KiB",
+     "verdict": "WARN",
+     "note": "35 files, 460.9K gz"
+    },
+    {
+     "name": "CSS",
+     "value": "81.6 KiB",
+     "verdict": "PASS",
+     "note": "4 files"
+    },
+    {
+     "name": "font families",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "font files",
+     "value": 0,
+     "verdict": "PASS",
+     "note": "0K"
+    },
+    {
+     "name": "images without width+height",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "below-fold images not lazy",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "oversized images (natural > 2.2x shown)",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "upscaled images (natural < 0.75x shown)",
+     "value": 1,
+     "verdict": "WARN",
+     "note": "longnight.svg 300px for 477"
+    },
+    {
+     "name": "WebGL live at load",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "WebGL live at bottom",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "WebGL peak live",
+     "value": 0,
+     "verdict": "PASS",
+     "note": "1 contexts made in all"
+    },
+    {
+     "name": "long tasks (WebGL off)",
+     "value": 1,
+     "verdict": "PASS",
+     "note": "runs 3, 1..1, max 67ms"
+    },
+    {
+     "name": "blocking time (WebGL off)",
+     "value": "14 ms",
+     "verdict": "PASS",
+     "note": "runs 3, 13..17 ms; at load 14ms"
+    },
+    {
+     "name": "FCP (CPU, relative)",
+     "value": "116 ms",
+     "verdict": "PASS",
+     "note": "runs 3, 88..240"
+    },
+    {
+     "name": "LCP (CPU, relative)",
+     "value": "120 ms",
+     "verdict": "PASS",
+     "note": "runs 3, 116..240, img"
+    },
+    {
+     "name": "layout shift",
+     "value": "0.000",
+     "verdict": "PASS",
+     "note": "runs 3, 0.000..0.000; at load 0.000"
+    },
+    {
+     "name": "  info: one load with WebGL on the CPU",
+     "value": "1466 ms",
+     "verdict": "INFO",
+     "note": "19 long tasks; SwiftShader runs shaders on the CPU, not a verdict, and shader compile on a real GPU is not measured"
+    },
+    {
+     "name": "modules loaded, never mounted",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "broken requests",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "page height",
+     "value": "1 screens",
+     "verdict": "PASS",
+     "note": "DOM 217 nodes"
+    }
+   ]
+  }
+ ]
+}

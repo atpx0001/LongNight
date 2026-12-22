@@ -1,0 +1,1009 @@
+{
+  "chrome": "159.0.8154.59",
+  "url": "http://127.0.0.1:18104/",
+  "old": {
+    "normal": "7d1851fa84ff258b6b4cf20b725e22966651ebc5e54e9239ea1da0f95948eff1",
+    "material": "57bd056c627fe2cd4bb9177061f6109599c89c5573ca332ed45008da94dc4679"
+  },
+  "candidate": {
+    "normal": {
+      "file": "assault-normal.png",
+      "bytes": 59089,
+      "sha256": "7d1851fa84ff258b6b4cf20b725e22966651ebc5e54e9239ea1da0f95948eff1"
+    },
+    "material": {
+      "file": "assault-material.png",
+      "bytes": 23778,
+      "sha256": "57bd056c627fe2cd4bb9177061f6109599c89c5573ca332ed45008da94dc4679"
+    }
+  },
+  "served": {
+    "/dist/cover.js": "5cafab838d2946d3680c464169a826904f18f661002b6d16b2ac28fba1c702eb",
+    "/dist/gallery.js": "7d5b3d64db5ad7b0c100556c3dd1fd6c0fdefbf8503d2b809acd383173827295",
+    "/dist/cover-rig.js": "0998d8d835833524d2c2acb3b012542b0ae1ffaefd8a5ef88e6d612b254965d7",
+    "/dist/lighting.js": "9d37b8e080f2f96a81f96c52ceec2394f3ffebe406583aecc1fa61710180f279",
+    "/dist/actor-light.js": "74881a165e22256475c5dc94e768db4cfeb0b7f4d8dde78ac2e36838c0bea4f1",
+    "/dist/spine-actor.js": "d9bf2696c195780317b5777fdff1fc0bb74914885e4b91903efba9c5a358c33d",
+    "/dist/surface-light.js": "864b4870b3d3234e25ffb51d9035a4075239526ad5b0b907e9b1c2e29fce9eb8",
+    "/dist/surface-model.js": "c69146396405ae80c08aa7082b7a5b976773714291523951ac6b96103ce27d57",
+    "/dist/surface-shaders.js": "73ec2ac384222ba7d7af98f7be3337b771a7e9735a42ba7bc963bbb65d1fa6fb",
+    "/art/v4/lighting-lab/actors/assault-normal.png": "7d1851fa84ff258b6b4cf20b725e22966651ebc5e54e9239ea1da0f95948eff1",
+    "/art/v4/lighting-lab/actors/assault-material.png": "57bd056c627fe2cd4bb9177061f6109599c89c5573ca332ed45008da94dc4679",
+    "/art/v4/lighting-lab/actors/sniper-normal.png": "181ac7fce7d495ecbe4bc951754c92b5013429902e7ebf289867b837b346e329",
+    "/art/v4/lighting-lab/actors/sniper-material.png": "740207b21b2e63b6cd1c410667fa487988789f30551a6a8bfa98ede14668ef02",
+    "/art/v4/lighting-lab/actors/gunner-normal.png": "556c10e3d448673ed139095a4142848d6696f9c28a1b7d0789067e35043669f1",
+    "/art/v4/lighting-lab/actors/gunner-material.png": "c05e2d3d22e9385621d4444ff7319283fd4f6ae1d4a88e7742704d9b743e40e1",
+    "/art/v4/lighting-lab/actors/medic-normal.png": "45c424a422a3bda3315904b050fda7b66f9d78c777abbe9f33a337555a6564e6",
+    "/art/v4/lighting-lab/actors/medic-material.png": "f0c2bf5a3f3196382bf51f1bf6f71665132bb9badc354eabb201f74d1279a5b3",
+    "/art/v4/lighting-lab/actors/engineer-normal.png": "639f9ec5fed09e7ae2bec9ab1a5ea3f52b98545a734def5d57d574ccc8db81f0",
+    "/art/v4/lighting-lab/actors/engineer-material.png": "6047528ecdec36ac033dc4207793e59fb1d85fa1fd13b84b89e9cb1e0d2d4288",
+    "/art/v4/lighting-lab/actors/commander-normal.png": "ea138fe2086fe83f31d8ab7b23fb374c991913e49778d928b7b5ebbb1628728a",
+    "/art/v4/lighting-lab/actors/commander-material.png": "d2e532d43a55dc97a224120066725e1e5b3d7b8affd1fb6c61dd3021e3530e4b",
+    "/art/v4/lighting-lab/actors/zombie_common-normal.png": "1408a235935ae15e0ab10a43dcabdaf0d1068501d8437d9d9de079f79948bfc7",
+    "/art/v4/lighting-lab/actors/zombie_common-material.png": "8bbb8e4b1e8dd5d215560ea345ab8c56d35abcedf08145b50e9e8305b661b69c",
+    "/art/v4/lighting-lab/actors/zombie_runner-normal.png": "1ed951cbbddb053163c4a9201b05c2e913f343aea50c97dc6a3af82ef0ec30e3",
+    "/art/v4/lighting-lab/actors/zombie_runner-material.png": "cd3c3aee2a16083d7bcc56c9870a67b70344f572b0516f8efad451f69c5874cc",
+    "/art/v4/lighting-lab/actors/zombie_brute-material.png": "e7f1bf861ab48851fc9dfd468b817c3602c1864cd805eaf225bc0f0133d72fbd",
+    "/art/v4/lighting-lab/actors/garage-night-normal.png": "3231563115cca450b940130afed228272f12806b0d9c9d91376d55ca28037ecd",
+    "/art/v4/lighting-lab/actors/zombie_brute-normal.png": "3d851c893942fca03071df83320404acc94592c7e314d2d9958d592cfe03d0db",
+    "/art/v4/lighting-lab/actors/garage-night-material.png": "8cde516dc5bb99c082d21040dcd3731b281e1d38bb76471de0930072ebda6a2a"
+  },
+  "errors": [],
+  "stats": {
+    "gate": {
+      "x": 14605.915143891221,
+      "y": 14445.388900163085,
+      "clip": "idle_BL",
+      "mirror": false,
+      "phase": 0.12,
+      "before": {
+        "all": {
+          "n": 1246,
+          "Y": 124.679,
+          "rgb": [
+            145.48,
+            121.218,
+            100.377
+          ],
+          "noLampY": 63.178,
+          "gain": 61.501,
+          "left": 56.098,
+          "right": 67.063,
+          "white": 1,
+          "clip": 0
+        },
+        "head": {
+          "n": 134,
+          "Y": 107.696,
+          "rgb": [
+            149.396,
+            94.567,
+            89.94
+          ],
+          "noLampY": 63.105,
+          "gain": 44.59,
+          "left": 36.431,
+          "right": 52.75,
+          "white": 0,
+          "clip": 0
+        },
+        "upper": {
+          "n": 326,
+          "Y": 136.593,
+          "rgb": [
+            154.429,
+            134.871,
+            109.528
+          ],
+          "noLampY": 74.344,
+          "gain": 62.249,
+          "left": 54.746,
+          "right": 70.227,
+          "white": 1,
+          "clip": 0
+        },
+        "belt": {
+          "n": 213,
+          "Y": 123.718,
+          "rgb": [
+            138.934,
+            122.146,
+            101.146
+          ],
+          "noLampY": 63.961,
+          "gain": 59.756,
+          "left": 50.196,
+          "right": 69.228,
+          "white": 0,
+          "clip": 0
+        },
+        "legs": {
+          "n": 445,
+          "Y": 126.84,
+          "rgb": [
+            142.198,
+            125.573,
+            102.463
+          ],
+          "noLampY": 59.712,
+          "gain": 67.129,
+          "left": 65.097,
+          "right": 68.994,
+          "white": 0,
+          "clip": 0
+        },
+        "boots": {
+          "n": 128,
+          "Y": 106.196,
+          "rgb": [
+            140.891,
+            97.664,
+            79.469
+          ],
+          "noLampY": 45.563,
+          "gain": 60.634,
+          "left": 59.345,
+          "right": 62.645,
+          "white": 0,
+          "clip": 0
+        }
+      },
+      "after": {
+        "all": {
+          "n": 1246,
+          "Y": 124.679,
+          "rgb": [
+            145.48,
+            121.218,
+            100.377
+          ],
+          "noLampY": 63.178,
+          "gain": 61.501,
+          "left": 56.098,
+          "right": 67.063,
+          "white": 1,
+          "clip": 0
+        },
+        "head": {
+          "n": 134,
+          "Y": 107.696,
+          "rgb": [
+            149.396,
+            94.567,
+            89.94
+          ],
+          "noLampY": 63.105,
+          "gain": 44.59,
+          "left": 36.431,
+          "right": 52.75,
+          "white": 0,
+          "clip": 0
+        },
+        "upper": {
+          "n": 326,
+          "Y": 136.593,
+          "rgb": [
+            154.429,
+            134.871,
+            109.528
+          ],
+          "noLampY": 74.344,
+          "gain": 62.249,
+          "left": 54.746,
+          "right": 70.227,
+          "white": 1,
+          "clip": 0
+        },
+        "belt": {
+          "n": 213,
+          "Y": 123.718,
+          "rgb": [
+            138.934,
+            122.146,
+            101.146
+          ],
+          "noLampY": 63.961,
+          "gain": 59.756,
+          "left": 50.196,
+          "right": 69.228,
+          "white": 0,
+          "clip": 0
+        },
+        "legs": {
+          "n": 445,
+          "Y": 126.84,
+          "rgb": [
+            142.198,
+            125.573,
+            102.463
+          ],
+          "noLampY": 59.712,
+          "gain": 67.129,
+          "left": 65.097,
+          "right": 68.994,
+          "white": 0,
+          "clip": 0
+        },
+        "boots": {
+          "n": 128,
+          "Y": 106.196,
+          "rgb": [
+            140.891,
+            97.664,
+            79.469
+          ],
+          "noLampY": 45.563,
+          "gain": 60.634,
+          "left": 59.345,
+          "right": 62.645,
+          "white": 0,
+          "clip": 0
+        }
+      }
+    },
+    "stride": {
+      "x": 14582.260778459537,
+      "y": 14441.330452673667,
+      "clip": "walk_BL",
+      "mirror": false,
+      "phase": 0.24,
+      "before": {
+        "all": {
+          "n": 1212,
+          "Y": 112.12,
+          "rgb": [
+            130.84,
+            108.315,
+            93.708
+          ],
+          "noLampY": 62.469,
+          "gain": 49.651,
+          "left": 46.123,
+          "right": 55.755,
+          "white": 2,
+          "clip": 0
+        },
+        "head": {
+          "n": 142,
+          "Y": 97.763,
+          "rgb": [
+            138.683,
+            84.486,
+            82.31
+          ],
+          "noLampY": 59.961,
+          "gain": 37.802,
+          "left": 30.611,
+          "right": 47.629,
+          "white": 0,
+          "clip": 0
+        },
+        "upper": {
+          "n": 301,
+          "Y": 127.197,
+          "rgb": [
+            145.402,
+            124.415,
+            104.698
+          ],
+          "noLampY": 74.777,
+          "gain": 52.42,
+          "left": 49.887,
+          "right": 56.516,
+          "white": 0,
+          "clip": 0
+        },
+        "belt": {
+          "n": 219,
+          "Y": 119.647,
+          "rgb": [
+            136.534,
+            117.279,
+            97.717
+          ],
+          "noLampY": 68.558,
+          "gain": 51.089,
+          "left": 45.75,
+          "right": 57.804,
+          "white": 2,
+          "clip": 0
+        },
+        "legs": {
+          "n": 462,
+          "Y": 106.375,
+          "rgb": [
+            118.245,
+            104.634,
+            91.342
+          ],
+          "noLampY": 55.007,
+          "gain": 51.368,
+          "left": 47.914,
+          "right": 57.301,
+          "white": 0,
+          "clip": 0
+        },
+        "boots": {
+          "n": 88,
+          "Y": 95.149,
+          "rgb": [
+            120.33,
+            88.716,
+            76.955
+          ],
+          "noLampY": 48.442,
+          "gain": 46.707,
+          "left": 47.217,
+          "right": 24.813,
+          "white": 0,
+          "clip": 0
+        }
+      },
+      "after": {
+        "all": {
+          "n": 1212,
+          "Y": 112.12,
+          "rgb": [
+            130.84,
+            108.315,
+            93.708
+          ],
+          "noLampY": 62.469,
+          "gain": 49.651,
+          "left": 46.123,
+          "right": 55.755,
+          "white": 2,
+          "clip": 0
+        },
+        "head": {
+          "n": 142,
+          "Y": 97.763,
+          "rgb": [
+            138.683,
+            84.486,
+            82.31
+          ],
+          "noLampY": 59.961,
+          "gain": 37.802,
+          "left": 30.611,
+          "right": 47.629,
+          "white": 0,
+          "clip": 0
+        },
+        "upper": {
+          "n": 301,
+          "Y": 127.197,
+          "rgb": [
+            145.402,
+            124.415,
+            104.698
+          ],
+          "noLampY": 74.777,
+          "gain": 52.42,
+          "left": 49.887,
+          "right": 56.516,
+          "white": 0,
+          "clip": 0
+        },
+        "belt": {
+          "n": 219,
+          "Y": 119.647,
+          "rgb": [
+            136.534,
+            117.279,
+            97.717
+          ],
+          "noLampY": 68.558,
+          "gain": 51.089,
+          "left": 45.75,
+          "right": 57.804,
+          "white": 2,
+          "clip": 0
+        },
+        "legs": {
+          "n": 462,
+          "Y": 106.375,
+          "rgb": [
+            118.245,
+            104.634,
+            91.342
+          ],
+          "noLampY": 55.007,
+          "gain": 51.368,
+          "left": 47.914,
+          "right": 57.301,
+          "white": 0,
+          "clip": 0
+        },
+        "boots": {
+          "n": 88,
+          "Y": 95.149,
+          "rgb": [
+            120.33,
+            88.716,
+            76.955
+          ],
+          "noLampY": 48.442,
+          "gain": 46.707,
+          "left": 47.217,
+          "right": 24.813,
+          "white": 0,
+          "clip": 0
+        }
+      }
+    },
+    "mirror": {
+      "x": 14605.915143891221,
+      "y": 14445.388900163085,
+      "clip": "idle_BL",
+      "mirror": true,
+      "phase": 0.12,
+      "before": {
+        "all": {
+          "n": 1246,
+          "Y": 124.86,
+          "rgb": [
+            145.811,
+            121.402,
+            100.249
+          ],
+          "noLampY": 62.839,
+          "gain": 62.021,
+          "left": 54.772,
+          "right": 69.064,
+          "white": 1,
+          "clip": 0
+        },
+        "head": {
+          "n": 134,
+          "Y": 112.244,
+          "rgb": [
+            155.187,
+            99.343,
+            90.866
+          ],
+          "noLampY": 59.638,
+          "gain": 52.606,
+          "left": 39.485,
+          "right": 65.728,
+          "white": 0,
+          "clip": 0
+        },
+        "upper": {
+          "n": 326,
+          "Y": 134.358,
+          "rgb": [
+            151.414,
+            132.653,
+            108.77
+          ],
+          "noLampY": 75.19,
+          "gain": 59.168,
+          "left": 52.5,
+          "right": 65.439,
+          "white": 1,
+          "clip": 0
+        },
+        "belt": {
+          "n": 213,
+          "Y": 125.104,
+          "rgb": [
+            141.671,
+            123.235,
+            101.319
+          ],
+          "noLampY": 63.634,
+          "gain": 61.47,
+          "left": 53.357,
+          "right": 69.659,
+          "white": 0,
+          "clip": 0
+        },
+        "legs": {
+          "n": 445,
+          "Y": 126.763,
+          "rgb": [
+            142.151,
+            125.517,
+            102.216
+          ],
+          "noLampY": 59.351,
+          "gain": 67.412,
+          "left": 60.602,
+          "right": 74.829,
+          "white": 0,
+          "clip": 0
+        },
+        "boots": {
+          "n": 128,
+          "Y": 106.855,
+          "rgb": [
+            141.336,
+            98.484,
+            79.75
+          ],
+          "noLampY": 45.536,
+          "gain": 61.319,
+          "left": 58.41,
+          "right": 63.184,
+          "white": 0,
+          "clip": 0
+        }
+      },
+      "after": {
+        "all": {
+          "n": 1246,
+          "Y": 124.86,
+          "rgb": [
+            145.811,
+            121.402,
+            100.249
+          ],
+          "noLampY": 62.839,
+          "gain": 62.021,
+          "left": 54.772,
+          "right": 69.064,
+          "white": 1,
+          "clip": 0
+        },
+        "head": {
+          "n": 134,
+          "Y": 112.244,
+          "rgb": [
+            155.187,
+            99.343,
+            90.866
+          ],
+          "noLampY": 59.638,
+          "gain": 52.606,
+          "left": 39.485,
+          "right": 65.728,
+          "white": 0,
+          "clip": 0
+        },
+        "upper": {
+          "n": 326,
+          "Y": 134.358,
+          "rgb": [
+            151.414,
+            132.653,
+            108.77
+          ],
+          "noLampY": 75.19,
+          "gain": 59.168,
+          "left": 52.5,
+          "right": 65.439,
+          "white": 1,
+          "clip": 0
+        },
+        "belt": {
+          "n": 213,
+          "Y": 125.104,
+          "rgb": [
+            141.671,
+            123.235,
+            101.319
+          ],
+          "noLampY": 63.634,
+          "gain": 61.47,
+          "left": 53.357,
+          "right": 69.659,
+          "white": 0,
+          "clip": 0
+        },
+        "legs": {
+          "n": 445,
+          "Y": 126.763,
+          "rgb": [
+            142.151,
+            125.517,
+            102.216
+          ],
+          "noLampY": 59.351,
+          "gain": 67.412,
+          "left": 60.602,
+          "right": 74.829,
+          "white": 0,
+          "clip": 0
+        },
+        "boots": {
+          "n": 128,
+          "Y": 106.855,
+          "rgb": [
+            141.336,
+            98.484,
+            79.75
+          ],
+          "noLampY": 45.536,
+          "gain": 61.319,
+          "left": 58.41,
+          "right": 63.184,
+          "white": 0,
+          "clip": 0
+        }
+      }
+    },
+    "under": {
+      "x": 14632,
+      "y": 14448,
+      "clip": "idle_BL",
+      "mirror": false,
+      "phase": 0.12,
+      "before": {
+        "all": {
+          "n": 1246,
+          "Y": 130.655,
+          "rgb": [
+            152.537,
+            127.254,
+            103.897
+          ],
+          "noLampY": 63.178,
+          "gain": 67.477,
+          "left": 63.034,
+          "right": 72.051,
+          "white": 5,
+          "clip": 0
+        },
+        "head": {
+          "n": 134,
+          "Y": 117.172,
+          "rgb": [
+            161.881,
+            103.739,
+            94.918
+          ],
+          "noLampY": 63.105,
+          "gain": 54.066,
+          "left": 43.733,
+          "right": 64.399,
+          "white": 0,
+          "clip": 0
+        },
+        "upper": {
+          "n": 326,
+          "Y": 145.837,
+          "rgb": [
+            164.752,
+            144.371,
+            115.337
+          ],
+          "noLampY": 74.344,
+          "gain": 71.493,
+          "left": 63.781,
+          "right": 79.694,
+          "white": 5,
+          "clip": 0
+        },
+        "belt": {
+          "n": 213,
+          "Y": 127.15,
+          "rgb": [
+            142.746,
+            125.648,
+            103.469
+          ],
+          "noLampY": 63.961,
+          "gain": 63.189,
+          "left": 55.89,
+          "right": 70.419,
+          "white": 0,
+          "clip": 0
+        },
+        "legs": {
+          "n": 445,
+          "Y": 131.896,
+          "rgb": [
+            148.344,
+            130.649,
+            105.236
+          ],
+          "noLampY": 59.712,
+          "gain": 72.185,
+          "left": 72.639,
+          "right": 71.768,
+          "white": 0,
+          "clip": 0
+        },
+        "boots": {
+          "n": 128,
+          "Y": 107.619,
+          "rgb": [
+            142.516,
+            99.141,
+            80.219
+          ],
+          "noLampY": 45.563,
+          "gain": 62.057,
+          "left": 61.481,
+          "right": 62.955,
+          "white": 0,
+          "clip": 0
+        }
+      },
+      "after": {
+        "all": {
+          "n": 1246,
+          "Y": 130.655,
+          "rgb": [
+            152.537,
+            127.254,
+            103.897
+          ],
+          "noLampY": 63.178,
+          "gain": 67.477,
+          "left": 63.034,
+          "right": 72.051,
+          "white": 5,
+          "clip": 0
+        },
+        "head": {
+          "n": 134,
+          "Y": 117.172,
+          "rgb": [
+            161.881,
+            103.739,
+            94.918
+          ],
+          "noLampY": 63.105,
+          "gain": 54.066,
+          "left": 43.733,
+          "right": 64.399,
+          "white": 0,
+          "clip": 0
+        },
+        "upper": {
+          "n": 326,
+          "Y": 145.837,
+          "rgb": [
+            164.752,
+            144.371,
+            115.337
+          ],
+          "noLampY": 74.344,
+          "gain": 71.493,
+          "left": 63.781,
+          "right": 79.694,
+          "white": 5,
+          "clip": 0
+        },
+        "belt": {
+          "n": 213,
+          "Y": 127.15,
+          "rgb": [
+            142.746,
+            125.648,
+            103.469
+          ],
+          "noLampY": 63.961,
+          "gain": 63.189,
+          "left": 55.89,
+          "right": 70.419,
+          "white": 0,
+          "clip": 0
+        },
+        "legs": {
+          "n": 445,
+          "Y": 131.896,
+          "rgb": [
+            148.344,
+            130.649,
+            105.236
+          ],
+          "noLampY": 59.712,
+          "gain": 72.185,
+          "left": 72.639,
+          "right": 71.768,
+          "white": 0,
+          "clip": 0
+        },
+        "boots": {
+          "n": 128,
+          "Y": 107.619,
+          "rgb": [
+            142.516,
+            99.141,
+            80.219
+          ],
+          "noLampY": 45.563,
+          "gain": 62.057,
+          "left": 61.481,
+          "right": 62.955,
+          "white": 0,
+          "clip": 0
+        }
+      }
+    },
+    "outside": {
+      "x": 14693,
+      "y": 14525,
+      "clip": "idle_BL",
+      "mirror": false,
+      "phase": 0.12,
+      "before": {
+        "all": {
+          "n": 1246,
+          "Y": 83.407,
+          "rgb": [
+            88.647,
+            81.552,
+            82.2
+          ],
+          "noLampY": 63.178,
+          "gain": 20.229,
+          "left": 22.348,
+          "right": 18.047,
+          "white": 0,
+          "clip": 0
+        },
+        "head": {
+          "n": 134,
+          "Y": 80.826,
+          "rgb": [
+            104.53,
+            71.612,
+            79.485
+          ],
+          "noLampY": 63.105,
+          "gain": 17.72,
+          "left": 19.832,
+          "right": 15.608,
+          "white": 0,
+          "clip": 0
+        },
+        "upper": {
+          "n": 326,
+          "Y": 92.7,
+          "rgb": [
+            97.288,
+            91.436,
+            89.847
+          ],
+          "noLampY": 74.344,
+          "gain": 18.357,
+          "left": 22.388,
+          "right": 14.07,
+          "white": 0,
+          "clip": 0
+        },
+        "belt": {
+          "n": 213,
+          "Y": 80.177,
+          "rgb": [
+            81.573,
+            79.446,
+            81.042
+          ],
+          "noLampY": 63.961,
+          "gain": 16.216,
+          "left": 17.363,
+          "right": 15.079,
+          "white": 0,
+          "clip": 0
+        },
+        "legs": {
+          "n": 445,
+          "Y": 84.057,
+          "rgb": [
+            83.667,
+            84.276,
+            83.742
+          ],
+          "noLampY": 59.712,
+          "gain": 24.346,
+          "left": 25.961,
+          "right": 22.863,
+          "white": 0,
+          "clip": 0
+        },
+        "boots": {
+          "n": 128,
+          "Y": 65.553,
+          "rgb": [
+            79.094,
+            60.82,
+            62.133
+          ],
+          "noLampY": 45.563,
+          "gain": 19.99,
+          "left": 21.337,
+          "right": 17.89,
+          "white": 0,
+          "clip": 0
+        }
+      },
+      "after": {
+        "all": {
+          "n": 1246,
+          "Y": 83.407,
+          "rgb": [
+            88.647,
+            81.552,
+            82.2
+          ],
+          "noLampY": 63.178,
+          "gain": 20.229,
+          "left": 22.348,
+          "right": 18.047,
+          "white": 0,
+          "clip": 0
+        },
+        "head": {
+          "n": 134,
+          "Y": 80.826,
+          "rgb": [
+            104.53,
+            71.612,
+            79.485
+          ],
+          "noLampY": 63.105,
+          "gain": 17.72,
+          "left": 19.832,
+          "right": 15.608,
+          "white": 0,
+          "clip": 0
+        },
+        "upper": {
+          "n": 326,
+          "Y": 92.7,
+          "rgb": [
+            97.288,
+            91.436,
+            89.847
+          ],
+          "noLampY": 74.344,
+          "gain": 18.357,
+          "left": 22.388,
+          "right": 14.07,
+          "white": 0,
+          "clip": 0
+        },
+        "belt": {
+          "n": 213,
+          "Y": 80.177,
+          "rgb": [
+            81.573,
+            79.446,
+            81.042
+          ],
+          "noLampY": 63.961,
+          "gain": 16.216,
+          "left": 17.363,
+          "right": 15.079,
+          "white": 0,
+          "clip": 0
+        },
+        "legs": {
+          "n": 445,
+          "Y": 84.057,
+          "rgb": [
+            83.667,
+            84.276,
+            83.742
+          ],
+          "noLampY": 59.712,
+          "gain": 24.346,
+          "left": 25.961,
+          "right": 22.863,
+          "white": 0,
+          "clip": 0
+        },
+        "boots": {
+          "n": 128,
+          "Y": 65.553,
+          "rgb": [
+            79.094,
+            60.82,
+            62.133
+          ],
+          "noLampY": 45.563,
+          "gain": 19.99,
+          "left": 21.337,
+          "right": 17.89,
+          "white": 0,
+          "clip": 0
+        }
+      }
+    }
+  }
+}

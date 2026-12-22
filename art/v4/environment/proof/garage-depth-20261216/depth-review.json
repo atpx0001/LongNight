@@ -1,0 +1,481 @@
+{
+  "columns": [
+    "before-exact",
+    "depth"
+  ],
+  "rows": [
+    "threshold",
+    "stride-2632",
+    "under",
+    "by-post",
+    "outside",
+    "toward",
+    "past",
+    "south"
+  ],
+  "probes": {
+    "before-exact": {
+      "threshold": {
+        "leftLeg": {
+          "mean": 77.31,
+          "bright": 21
+        },
+        "rightLeg": {
+          "mean": 60.71,
+          "bright": 19
+        },
+        "rightSole": {
+          "mean": 22.34,
+          "bright": 0
+        },
+        "belowSole": {
+          "mean": 26.82,
+          "bright": 0
+        },
+        "torso": {
+          "mean": 126.31,
+          "bright": 305
+        },
+        "oldArrow": {
+          "mean": 93.37,
+          "bright": 35
+        },
+        "exposedBeam": 160.61,
+        "beamColumns": 31
+      },
+      "stride-2632": {
+        "leftLeg": {
+          "mean": 57.63,
+          "bright": 3
+        },
+        "rightLeg": {
+          "mean": 62.67,
+          "bright": 22
+        },
+        "rightSole": {
+          "mean": 54.64,
+          "bright": 2
+        },
+        "belowSole": {
+          "mean": 53.2,
+          "bright": 3
+        },
+        "torso": {
+          "mean": 117.58,
+          "bright": 301
+        },
+        "oldArrow": {
+          "mean": 80.96,
+          "bright": 30
+        },
+        "exposedBeam": 115.8,
+        "beamColumns": 44
+      },
+      "under": {
+        "leftLeg": {
+          "mean": 110.17,
+          "bright": 48
+        },
+        "rightLeg": {
+          "mean": 58.21,
+          "bright": 15
+        },
+        "rightSole": {
+          "mean": 24.38,
+          "bright": 0
+        },
+        "belowSole": {
+          "mean": 27,
+          "bright": 0
+        },
+        "torso": {
+          "mean": 121.63,
+          "bright": 319
+        },
+        "oldArrow": {
+          "mean": 106.75,
+          "bright": 40
+        },
+        "exposedBeam": 230.8,
+        "beamColumns": 14
+      },
+      "by-post": {
+        "leftLeg": {
+          "mean": 79.36,
+          "bright": 18
+        },
+        "rightLeg": {
+          "mean": 50.27,
+          "bright": 12
+        },
+        "rightSole": {
+          "mean": 15.7,
+          "bright": 0
+        },
+        "belowSole": {
+          "mean": 24.1,
+          "bright": 0
+        },
+        "torso": {
+          "mean": 100.13,
+          "bright": 226
+        },
+        "oldArrow": {
+          "mean": 114.08,
+          "bright": 40
+        },
+        "exposedBeam": 230.87,
+        "beamColumns": 20
+      },
+      "outside": {
+        "leftLeg": {
+          "mean": 74.11,
+          "bright": 17
+        },
+        "rightLeg": {
+          "mean": 42.23,
+          "bright": 2
+        },
+        "rightSole": {
+          "mean": 21.17,
+          "bright": 0
+        },
+        "belowSole": {
+          "mean": 24.82,
+          "bright": 0
+        },
+        "torso": {
+          "mean": 87.19,
+          "bright": 166
+        },
+        "oldArrow": {
+          "mean": 116.02,
+          "bright": 40
+        },
+        "exposedBeam": 181.37,
+        "beamColumns": 25
+      },
+      "toward": {
+        "leftLeg": {
+          "mean": 66.03,
+          "bright": 9
+        },
+        "rightLeg": {
+          "mean": 46.93,
+          "bright": 4
+        },
+        "rightSole": {
+          "mean": 26.95,
+          "bright": 0
+        },
+        "belowSole": {
+          "mean": 27.63,
+          "bright": 0
+        },
+        "torso": {
+          "mean": 90.37,
+          "bright": 179
+        },
+        "oldArrow": {
+          "mean": 167.69,
+          "bright": 64
+        },
+        "exposedBeam": 115.28,
+        "beamColumns": 33
+      },
+      "past": {
+        "leftLeg": {
+          "mean": 64.04,
+          "bright": 10
+        },
+        "rightLeg": {
+          "mean": 42.08,
+          "bright": 0
+        },
+        "rightSole": {
+          "mean": 21.29,
+          "bright": 0
+        },
+        "belowSole": {
+          "mean": 25.82,
+          "bright": 0
+        },
+        "torso": {
+          "mean": 81,
+          "bright": 150
+        },
+        "oldArrow": {
+          "mean": 106.46,
+          "bright": 40
+        },
+        "exposedBeam": 115.51,
+        "beamColumns": 42
+      },
+      "south": {
+        "leftLeg": {
+          "mean": 42.29,
+          "bright": 0
+        },
+        "rightLeg": {
+          "mean": 44.07,
+          "bright": 6
+        },
+        "rightSole": {
+          "mean": 23.14,
+          "bright": 0
+        },
+        "belowSole": {
+          "mean": 20.12,
+          "bright": 0
+        },
+        "torso": {
+          "mean": 60.89,
+          "bright": 44
+        },
+        "oldArrow": {
+          "mean": 80.22,
+          "bright": 30
+        },
+        "exposedBeam": null,
+        "beamColumns": 0
+      }
+    },
+    "depth": {
+      "threshold": {
+        "leftLeg": {
+          "mean": 33.55,
+          "bright": 0
+        },
+        "rightLeg": {
+          "mean": 63.02,
+          "bright": 19
+        },
+        "rightSole": {
+          "mean": 38.3,
+          "bright": 0
+        },
+        "belowSole": {
+          "mean": 38.77,
+          "bright": 0
+        },
+        "torso": {
+          "mean": 127.06,
+          "bright": 312
+        },
+        "oldArrow": {
+          "mean": 31.85,
+          "bright": 0
+        },
+        "exposedBeam": 111.43,
+        "beamColumns": 31
+      },
+      "stride-2632": {
+        "leftLeg": {
+          "mean": 57.63,
+          "bright": 3
+        },
+        "rightLeg": {
+          "mean": 20.95,
+          "bright": 0
+        },
+        "rightSole": {
+          "mean": 16.32,
+          "bright": 0
+        },
+        "belowSole": {
+          "mean": 19.68,
+          "bright": 0
+        },
+        "torso": {
+          "mean": 117.58,
+          "bright": 301
+        },
+        "oldArrow": {
+          "mean": 25.69,
+          "bright": 0
+        },
+        "exposedBeam": 92.02,
+        "beamColumns": 44
+      },
+      "under": {
+        "leftLeg": {
+          "mean": 111.22,
+          "bright": 48
+        },
+        "rightLeg": {
+          "mean": 60.96,
+          "bright": 16
+        },
+        "rightSole": {
+          "mean": 43.36,
+          "bright": 0
+        },
+        "belowSole": {
+          "mean": 39.33,
+          "bright": 0
+        },
+        "torso": {
+          "mean": 137.55,
+          "bright": 349
+        },
+        "oldArrow": {
+          "mean": 31.27,
+          "bright": 0
+        },
+        "exposedBeam": 148.84,
+        "beamColumns": 14
+      },
+      "by-post": {
+        "leftLeg": {
+          "mean": 56.58,
+          "bright": 8
+        },
+        "rightLeg": {
+          "mean": 52.68,
+          "bright": 12
+        },
+        "rightSole": {
+          "mean": 20.98,
+          "bright": 0
+        },
+        "belowSole": {
+          "mean": 33.68,
+          "bright": 0
+        },
+        "torso": {
+          "mean": 93.65,
+          "bright": 210
+        },
+        "oldArrow": {
+          "mean": 52.35,
+          "bright": 0
+        },
+        "exposedBeam": 188.44,
+        "beamColumns": 20
+      },
+      "outside": {
+        "leftLeg": {
+          "mean": 74.11,
+          "bright": 17
+        },
+        "rightLeg": {
+          "mean": 46.1,
+          "bright": 2
+        },
+        "rightSole": {
+          "mean": 26.99,
+          "bright": 0
+        },
+        "belowSole": {
+          "mean": 30.6,
+          "bright": 0
+        },
+        "torso": {
+          "mean": 87.19,
+          "bright": 166
+        },
+        "oldArrow": {
+          "mean": 46.66,
+          "bright": 0
+        },
+        "exposedBeam": 181.37,
+        "beamColumns": 25
+      },
+      "toward": {
+        "leftLeg": {
+          "mean": 66.03,
+          "bright": 9
+        },
+        "rightLeg": {
+          "mean": 52.09,
+          "bright": 5
+        },
+        "rightSole": {
+          "mean": 44.03,
+          "bright": 0
+        },
+        "belowSole": {
+          "mean": 34.77,
+          "bright": 0
+        },
+        "torso": {
+          "mean": 90.37,
+          "bright": 179
+        },
+        "oldArrow": {
+          "mean": 172.05,
+          "bright": 62
+        },
+        "exposedBeam": 115.28,
+        "beamColumns": 33
+      },
+      "past": {
+        "leftLeg": {
+          "mean": 64.04,
+          "bright": 10
+        },
+        "rightLeg": {
+          "mean": 45.01,
+          "bright": 0
+        },
+        "rightSole": {
+          "mean": 35.6,
+          "bright": 0
+        },
+        "belowSole": {
+          "mean": 37.04,
+          "bright": 0
+        },
+        "torso": {
+          "mean": 81,
+          "bright": 150
+        },
+        "oldArrow": {
+          "mean": 30.75,
+          "bright": 0
+        },
+        "exposedBeam": 115.51,
+        "beamColumns": 42
+      },
+      "south": {
+        "leftLeg": {
+          "mean": 60.09,
+          "bright": 10
+        },
+        "rightLeg": {
+          "mean": 46.33,
+          "bright": 6
+        },
+        "rightSole": {
+          "mean": 35.94,
+          "bright": 0
+        },
+        "belowSole": {
+          "mean": 24.65,
+          "bright": 0
+        },
+        "torso": {
+          "mean": 55.62,
+          "bright": 22
+        },
+        "oldArrow": {
+          "mean": 28.12,
+          "bright": 0
+        },
+        "exposedBeam": null,
+        "beamColumns": 0
+      }
+    }
+  },
+  "verified": {
+    "before-exact": {
+      "webgl2-1624": 8,
+      "webgl2-844": 8,
+      "canvas-1624": 8,
+      "canvas-844": 8
+    },
+    "depth": {
+      "webgl2-1624": 8
+    }
+  }
+}

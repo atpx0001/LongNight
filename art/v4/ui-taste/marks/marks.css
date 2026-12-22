@@ -1,0 +1,63 @@
+/* LongNight · optional marks only. Load after the existing UI styles.
+   No layout, pointer targets, state, text, or visibility is owned by this file. */
+html[data-ui="taste"] .hud-icon     { background-image: url("./demo-hud-icons.png"); }
+html[data-ui="taste"] .battle-icon  { background-image: url("./wave-survival-icons.png"); }
+html[data-ui="taste"] .support-icon { background-image: url("./support-class-icons.png"); }
+html[data-ui="taste"] .skill-icon   { background-image: url("./skill-icons.png"); }
+
+/* Keep the portrait and radio label. Replace the six-pixel colour pip only. */
+html[data-ui="taste"] .roles label:has(.portrait[data-actor="assault"]),
+html[data-ui="taste"] .ln-role-mark[data-role="assault"]   { --ln-col: 0%; }
+html[data-ui="taste"] .roles label:has(.portrait[data-actor="sniper"]),
+html[data-ui="taste"] .ln-role-mark[data-role="sniper"]    { --ln-col: 20%; }
+html[data-ui="taste"] .roles label:has(.portrait[data-actor="gunner"]),
+html[data-ui="taste"] .ln-role-mark[data-role="gunner"]    { --ln-col: 40%; }
+html[data-ui="taste"] .roles label:has(.portrait[data-actor="medic"]),
+html[data-ui="taste"] .ln-role-mark[data-role="medic"]     { --ln-col: 60%; }
+html[data-ui="taste"] .roles label:has(.portrait[data-actor="engineer"]),
+html[data-ui="taste"] .ln-role-mark[data-role="engineer"]  { --ln-col: 80%; }
+html[data-ui="taste"] .roles label:has(.portrait[data-actor="commander"]),
+html[data-ui="taste"] .ln-role-mark[data-role="commander"] { --ln-col: 100%; }
+html[data-ui="taste"] .roles label.selected,
+html[data-ui="taste"] .ln-role-mark[data-selected="true"] { --ln-row: 100%; }
+html[data-ui="taste"] .roles label:has(.portrait[data-actor])::before,
+html[data-ui="taste"] .ln-role-mark[data-role]:not([hidden]) {
+  width: var(--ln-role-size, 20px);
+  height: var(--ln-role-size, 20px);
+  background: transparent url("./roles.png") var(--ln-col, 0%) var(--ln-row, 0%) / 600% 200% no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+html[data-ui="taste"] .roles label:has(.portrait[data-actor])::before {
+  content: "";
+  position: absolute;
+  top: var(--ln-role-y, 4px);
+  left: var(--ln-role-x, 4px);
+  z-index: 1;
+}
+html[data-ui="taste"] .ln-role-mark[data-role]:not([hidden]) { display: inline-block; }
+@media (max-width: 1080px) {
+  html[data-ui="taste"] .roles { --ln-role-size: 16px; --ln-role-x: 2px; --ln-role-y: 2px; }
+}
+
+/* A box is distinct from a skill cooldown. Only exact box data can switch a frame. */
+html[data-ui="taste"] .ln-crate-mark[data-kind]:not([hidden]),
+html[data-ui="taste"] .support-action[data-box-state] .support-icon:is([data-support-icon="ammo_crate"],[data-support-icon="supply_crate"]) {
+  background-image: url("./crate-states.png");
+  background-size: 400% 200%;
+  background-repeat: no-repeat;
+  background-position: var(--ln-box-x, 0%) var(--ln-box-y, 0%);
+  image-rendering: pixelated;
+}
+html[data-ui="taste"] .ln-crate-mark[data-kind]:not([hidden]) {
+  display: inline-block;
+  width: var(--ln-crate-size, 20px);
+  height: var(--ln-crate-size, 20px);
+  pointer-events: none;
+}
+html[data-ui="taste"] .ln-crate-mark[data-kind="supply_crate"],
+html[data-ui="taste"] .support-action[data-box-state] [data-support-icon="supply_crate"] { --ln-box-y: 100%; }
+html[data-ui="taste"] :is(.ln-crate-mark,.support-action)[data-box-state="available"] { --ln-box-x: calc(100% / 3); }
+html[data-ui="taste"] :is(.ln-crate-mark,.support-action)[data-box-state="claimed"] { --ln-box-x: calc(200% / 3); }
+html[data-ui="taste"] .ln-crate-mark[data-kind="supply_crate"][data-box-state="waiting"][data-waiting-reason="voucher_capacity"],
+html[data-ui="taste"] .support-action[data-box-state="waiting"][data-waiting-reason="voucher_capacity"] [data-support-icon="supply_crate"] { --ln-box-x: 100%; }

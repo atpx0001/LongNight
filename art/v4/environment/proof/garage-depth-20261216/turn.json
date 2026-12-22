@@ -1,0 +1,115 @@
+{
+  "url": "http://127.0.0.1:18104/?demo=1",
+  "version": "Chrome/159.0.8154.59",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Version 26.6.2 (Build 25G83))",
+  "role": "assault",
+  "viewport": [
+    1624,
+    750
+  ],
+  "view": {
+    "x": 566,
+    "y": 204,
+    "width": 492,
+    "height": 322,
+    "scale": 1
+  },
+  "presses": [
+    [
+      2,
+      "W",
+      true
+    ],
+    [
+      676,
+      "A",
+      true
+    ],
+    [
+      857,
+      "AW",
+      false
+    ]
+  ],
+  "tags": [
+    {
+      "mode": "webgl2",
+      "x": 572,
+      "y": 205,
+      "sha256": "17593830bb4778550e900b8132ab8e1b6d35c94f35ed170f838a26b7bd962a55"
+    },
+    {
+      "mode": "webgl2",
+      "x": 1052,
+      "y": 545,
+      "sha256": "ee21e64204c43c5a46cbe7a87df671fa4fe6209140aad33dbca4b70a7dbd6392"
+    },
+    {
+      "mode": "canvas",
+      "x": 572,
+      "y": 205,
+      "sha256": "7d8d466e068462b7ee8de149ba0d37c23ee1c8022cd3492e8a2469ac912b5e09"
+    },
+    {
+      "mode": "canvas",
+      "x": 1052,
+      "y": 545,
+      "sha256": "8940be536955898642e899757d5ce63226a651e9e4b4ab3c279d18d6dbc05b39"
+    }
+  ],
+  "patches": [
+    {
+      "name": "garage-floor",
+      "box": [
+        -70,
+        -45,
+        18,
+        14
+      ],
+      "inside": 0,
+      "sums": [
+        49647,
+        24626,
+        49557,
+        24593
+      ],
+      "fogOverLit": [
+        0.496,
+        0.4963
+      ]
+    },
+    {
+      "name": "street",
+      "box": [
+        98,
+        68,
+        12,
+        14
+      ],
+      "inside": 1,
+      "sums": [
+        27944,
+        56142,
+        24801,
+        49869
+      ],
+      "fogOverLit": [
+        0.4977,
+        0.4973
+      ]
+    }
+  ],
+  "scripts": {
+    "/dist/scene.js": "9a40810e55f7868207c5e5bbc559dd9435441c5537a7afd5528a86c673b81be0",
+    "/dist/gate-frame.js": "bdb3a7fae573f610c6b0bc51bc866de1b5440aacd8f44081b6a69fbccd2fdf4a",
+    "/dist/actor-light.js": "867757d63b1f1c541665233ff5217cdbaf048f5776384aabab705146cea88a1e",
+    "/dist/scene-depth.js": "5a65b249f1b4e1debbc38246964e331b2ea6ffe1747e9a066564bf6016a2fa2f",
+    "/dist/spine-actor.js": "03128e89e0e4709c41fb2dd59d232fb9d1e0414d93d69d54aaf01f733f6c47cb",
+    "/dist/surface-shaders.js": "4afe629068488c522ceaa4a5c7af7fceabd5ab047f924706a9d9a01310d7551e"
+  },
+  "art": {
+    "/art/v4/lighting-lab/actors/assault-normal.png": "e317eac8f77a47a90cb7e530f1443ba47052323c562f6ad1a430d967defd69be",
+    "/art/v4/lighting-lab/actors/assault-material.png": "d62251d73c0a183e1ada688217211e343d7a48a98a25036811a28a4113cde715"
+  },
+  "errors": []
+}

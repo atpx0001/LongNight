@@ -1,0 +1,443 @@
+{
+  "chrome": "159.0.8154.59",
+  "methods": "Same coordinates and facing, nearest 2x crops. Shadow excludes body pixels and ground-only alpha below 40/255. Positive Y points down.",
+  "west": [
+    {
+      "x": 14230,
+      "y": 14436,
+      "open": 0.46919866188258663,
+      "closed": 0
+    },
+    {
+      "x": 14215,
+      "y": 14436,
+      "open": 0.3381442662702189,
+      "closed": 0
+    },
+    {
+      "x": 14161,
+      "y": 14436,
+      "open": 0,
+      "closed": 0
+    }
+  ],
+  "pharmacy": {
+    "color": "#63e8bf",
+    "strength": 1,
+    "side": -0.647366191198641,
+    "castX": 15.513932272442428,
+    "castY": 7.726618044422083,
+    "at": {
+      "x": 14808.220894993401,
+      "y": 14916.192259154399
+    },
+    "poses": [
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.12,
+        "action": "idle",
+        "visibleShadowPixels": 216,
+        "centroid": [
+          8.268947655398037,
+          3.3143675027262813
+        ]
+      },
+      {
+        "back": false,
+        "mirror": true,
+        "phase": 0.12,
+        "action": "idle",
+        "visibleShadowPixels": 227,
+        "centroid": [
+          2.7313630911364624,
+          3.3612536048796673
+        ]
+      }
+    ]
+  },
+  "brute": {
+    "color": "#ffaf59",
+    "strength": 0.26133004086806155,
+    "side": 0.8668678452048632,
+    "castX": -5.825610986349215,
+    "castY": 10.80105518190178,
+    "at": {
+      "x": 15167.35966,
+      "y": 14532.65656
+    },
+    "poses": [
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0,
+        "action": "walk",
+        "visibleShadowPixels": 389,
+        "centroid": [
+          -7.344838406024475,
+          4.86915594603075
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.041666666666666664,
+        "action": "walk",
+        "visibleShadowPixels": 386,
+        "centroid": [
+          -6.478855426448502,
+          4.841850446605012
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.08333333333333333,
+        "action": "walk",
+        "visibleShadowPixels": 386,
+        "centroid": [
+          -5.714594444554593,
+          4.838788984277415
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.125,
+        "action": "walk",
+        "visibleShadowPixels": 373,
+        "centroid": [
+          -5.506510416666667,
+          5.023954199735449
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.16666666666666666,
+        "action": "walk",
+        "visibleShadowPixels": 363,
+        "centroid": [
+          -5.145602881966519,
+          5.118965882602247
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.20833333333333334,
+        "action": "walk",
+        "visibleShadowPixels": 342,
+        "centroid": [
+          -4.846558349625834,
+          5.408593451538237
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.25,
+        "action": "walk",
+        "visibleShadowPixels": 334,
+        "centroid": [
+          -4.968691051299747,
+          5.521854152288935
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.2916666666666667,
+        "action": "walk",
+        "visibleShadowPixels": 327,
+        "centroid": [
+          -5.244804516986146,
+          5.667939836781173
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.3333333333333333,
+        "action": "walk",
+        "visibleShadowPixels": 326,
+        "centroid": [
+          -5.820761941227147,
+          5.715612137455729
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.375,
+        "action": "walk",
+        "visibleShadowPixels": 342,
+        "centroid": [
+          -6.007194893655412,
+          5.384825315199495
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.4166666666666667,
+        "action": "walk",
+        "visibleShadowPixels": 341,
+        "centroid": [
+          -6.6718212667106975,
+          5.496709102917397
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.4583333333333333,
+        "action": "walk",
+        "visibleShadowPixels": 354,
+        "centroid": [
+          -6.867230332254442,
+          5.259594424995046
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.5,
+        "action": "walk",
+        "visibleShadowPixels": 359,
+        "centroid": [
+          -7.075506564386858,
+          5.134682739207976
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.5416666666666666,
+        "action": "walk",
+        "visibleShadowPixels": 362,
+        "centroid": [
+          -7.427138048581781,
+          5.105010398130481
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.5833333333333334,
+        "action": "walk",
+        "visibleShadowPixels": 366,
+        "centroid": [
+          -7.595614016447438,
+          5.1049321065046005
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.625,
+        "action": "walk",
+        "visibleShadowPixels": 362,
+        "centroid": [
+          -8.061226689662606,
+          5.204311738708634
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.6666666666666666,
+        "action": "walk",
+        "visibleShadowPixels": 360,
+        "centroid": [
+          -8.755940139150221,
+          5.356189559357634
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.7083333333333334,
+        "action": "walk",
+        "visibleShadowPixels": 357,
+        "centroid": [
+          -8.960628716334382,
+          5.389646729625743
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.75,
+        "action": "walk",
+        "visibleShadowPixels": 363,
+        "centroid": [
+          -9.0645175192863,
+          5.390531396802138
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.7916666666666666,
+        "action": "walk",
+        "visibleShadowPixels": 369,
+        "centroid": [
+          -9.309829647656333,
+          5.373738228758861
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.8333333333333334,
+        "action": "walk",
+        "visibleShadowPixels": 374,
+        "centroid": [
+          -9.316108730306606,
+          5.302155145643128
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.875,
+        "action": "walk",
+        "visibleShadowPixels": 385,
+        "centroid": [
+          -9.123786309979453,
+          5.159622899963741
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.9166666666666666,
+        "action": "walk",
+        "visibleShadowPixels": 389,
+        "centroid": [
+          -8.729125925925926,
+          5.01679012345679
+        ]
+      },
+      {
+        "back": true,
+        "mirror": false,
+        "phase": 0.9583333333333334,
+        "action": "walk",
+        "visibleShadowPixels": 391,
+        "centroid": [
+          -8.156852405226461,
+          4.9197476611784925
+        ]
+      }
+    ]
+  },
+  "frames": [
+    {
+      "title": "东门  /  本地指挥官",
+      "sub": "门梁不再透进肩背和围巾",
+      "set": "-1624",
+      "key": "van",
+      "px": 729,
+      "py": 265,
+      "x": 14618.416657417023,
+      "y": 14451.596179230084,
+      "facing": {
+        "x": -0.9855985596534889,
+        "y": -0.16910197872576277
+      },
+      "snaps": [
+        "stage-1624-van.png",
+        "final-1624-van.png"
+      ],
+      "sha256": [
+        "d38a873552d14f4fc940b6d98bef4ff815542a240130021e524bd30d395ccbbd",
+        "cdd9a814302f1dafe1fcbeb47f6faed193d76107039705641d7f634298bbb847"
+      ]
+    },
+    {
+      "title": "仓库  /  重击者",
+      "sub": "右侧接暖光，脚影向左下",
+      "set": "-1624",
+      "key": "east",
+      "px": 1065,
+      "py": 464,
+      "x": 14729,
+      "y": 14568,
+      "facing": {
+        "x": 0.9486832980505138,
+        "y": -0.31622776601683794
+      },
+      "snaps": [
+        "stage-1624-east.png",
+        "final-1624-east.png"
+      ],
+      "sha256": [
+        "19ed34e14393d52d571425dbb4195caf360997c7dbc6c076c7a0c1cde08dae73",
+        "db96af17bf30ba52911b9a7f944e870e2ac9b092cee22136bfe572d151e64b7b"
+      ]
+    },
+    {
+      "title": "药房  /  面向橱窗",
+      "sub": "左肩和发梢接绿光",
+      "set": "-street-1624",
+      "key": "pharmacy",
+      "px": 729,
+      "py": 265,
+      "x": 14808.220894993401,
+      "y": 14916.192259154399,
+      "facing": {
+        "x": -0.9950178942819258,
+        "y": -0.09969648970130401
+      },
+      "snaps": [
+        "stage-street-1624-pharmacy.png",
+        "final-street-1624-pharmacy.png"
+      ],
+      "sha256": [
+        "eb22c197830abfc5a8732fe2456251e163a3d3bb2680ab29be53f5c25f2b537c",
+        "f55f12f55c07f9f37b69af1e48ffa2fd1168d124456ea7f434decde00c14e41e"
+      ]
+    },
+    {
+      "title": "药房  /  同点转身",
+      "sub": "受光侧保持在屏幕左方",
+      "set": "-street-1624",
+      "key": "pharmacy-turn",
+      "px": 729,
+      "py": 265,
+      "x": 14808.220894993401,
+      "y": 14916.192259154399,
+      "facing": {
+        "x": 0.9982758604628744,
+        "y": 0.058696732593114025
+      },
+      "snaps": [
+        "stage-street-1624-pharmacy-turn.png",
+        "final-street-1624-pharmacy-turn.png"
+      ],
+      "sha256": [
+        "ae0ee7bcc0b5f13946c5df57d39fe12abd17de48fb9c2223f573a479e882e2ae",
+        "d86bdd19c450bff55ad0d6dcd591111b3c3a49b18e2e15549f43376f20f4d481"
+      ]
+    }
+  ],
+  "atlases": {
+    "/art/v4/spine/assault.png": "57c5584f4383ad12931ef64790b6830dc946e71b62d9aab2d9ddd29c05876d46",
+    "/art/v4/spine/sniper.png": "dcc07437826f4e21ba7c1be562ecfcf7e788f3a8d915b2c3e5e5ee199e9e1b83",
+    "/art/v4/spine/gunner.png": "92d469e37f751579dab0a330d148ba8a4b5ed3429d6c490aff1ae26ef832823a",
+    "/art/v4/spine/medic.png": "a1d1852322108abe2824340ff89d1dd0b4c20d3499d6e18445a744040988ac72",
+    "/art/v4/spine/engineer.png": "b5e73aab3447041ff569c3ccf40a3ceea4e5ef5ce0795d12712d967c2c18f53a",
+    "/art/v4/spine/commander.png": "b762e5eea54d8c9654b71429985eb17d317962fd331852137d0b8aa175c8ecc9",
+    "/art/v4/spine/zombie_common.png": "b12e839e6d520fbac2a9ff65933ad51314f927b69cc85a9e7d543374b2f10857",
+    "/art/v4/spine/zombie_runner.png": "4d493f159dc81a4e0b9f872e87d3fad0f5eea5e8f3b49e1c57ff4d322909aada",
+    "/art/v4/spine/zombie_brute.png": "d4bd35f3622aec0f5250a923bccc0f47981df38f724b9482ec43c2f037233379"
+  },
+  "client": {
+    "actor-light": "e1ae72f0c45eb751e6fbcd8cadf0893e858b9793e5220c8f3d9f9686ea2307bc",
+    "scene-depth": "329cd89b76691894534ed0d6032d94bc41a73cab1ca893a3e371aad9c91ff0b6",
+    "street-light": "5b28bdb7e7746495e973693a80d6451adcc096e0f51dd88dda276aebe2047b6f",
+    "scene": "3911df032ce4ff628d967e290dfd784192e53d65e1b7111eae37785c340d9e44"
+  }
+}

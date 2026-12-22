@@ -1,0 +1,30 @@
+{
+  "18104": {
+    "status": 200,
+    "theme": false,
+    "css": false
+  },
+  "18106": {
+    "status": 200,
+    "theme": true,
+    "css": true
+  },
+  "time": "2026-12-16T06:27:50.104Z",
+  "files": {
+    "ui.css": {
+      "url": "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+      "bytes": 39291,
+      "status": 200,
+      "match": true,
+      "sha256": "12b646552361741657127f935100fdeb3d78e8b5245e23182295a4406ff62581"
+    },
+    "skyline.svg": {
+      "url": "http://127.0.0.1:18106/art/v4/ui-taste/direction/skyline.svg",
+      "bytes": 2043,
+      "status": 200,
+      "match": true,
+      "sha256": "423bb6394828ea8ccb9474983ff51ad371018f21e5fb47bdb56732db205c425f"
+    }
+  },
+  "withoutRescueOverride": "b84561cd8352cd74a4b78f4482524834a0c2c4ce84561df2e9e1001f58ef164f"
+}

@@ -1,0 +1,1237 @@
+{
+  "repair-van": {
+    "id": "repair-van",
+    "size": [
+      192,
+      208
+    ],
+    "source": {
+      "file": "../ember/repair-van.png",
+      "sha256": "0142b1e359f168b631fca9f4851bb8a151fce4090a91a01ff43bb936d6f7d9cd"
+    },
+    "summary": {
+      "pixels": 13923,
+      "emitting": 0,
+      "alphaEdges": 348,
+      "flat": 0
+    },
+    "groups": {
+      "leather": 253,
+      "painted": 597,
+      "wood": 511,
+      "steel": 600,
+      "rust": 460,
+      "iron": 1088,
+      "enamel": 4437,
+      "canvas": 340,
+      "trim": 1194,
+      "gasket": 647,
+      "glass": 2126,
+      "chrome": 810,
+      "shade": 199,
+      "rubber": 482,
+      "tread": 179
+    },
+    "normal": {
+      "file": "repair-van-normal.png",
+      "bytes": 17223,
+      "sha256": "31be17b32ab2156b5dfbc87cabac0e067b16dacbd22b960e1ed69786f949f4af"
+    },
+    "material": {
+      "file": "repair-van-material.png",
+      "bytes": 11999,
+      "sha256": "389413a41cee19c35b87655c64fb70d89f4a2b5d54335cb4f35c7bdb771000e3"
+    }
+  },
+  "garage-north": {
+    "id": "garage-north",
+    "size": [
+      600,
+      126
+    ],
+    "source": {
+      "file": "../ember/garage-north.png",
+      "sha256": "be3452835c10cc5bb7f443ad130861ef81d5c5ca38bfe9c291bb0dd02d341ec3"
+    },
+    "summary": {
+      "pixels": 75600,
+      "emitting": 1571,
+      "alphaEdges": 0,
+      "flat": 15419
+    },
+    "groups": {
+      "painted": 27942,
+      "gasket": 3391,
+      "leaf": 962,
+      "steel": 7308,
+      "rust": 1432,
+      "iron": 20644,
+      "leather": 185,
+      "neon": 268,
+      "glass": 1341,
+      "shade": 2327,
+      "lamp": 114,
+      "wood": 818,
+      "trim": 952,
+      "chrome": 582,
+      "rubber": 1843,
+      "enamel": 1006,
+      "concrete": 4485
+    },
+    "normal": {
+      "file": "garage-north-normal.png",
+      "bytes": 14077,
+      "sha256": "c7c8e82cff6266f9166fd4d68df818d5fe49ad04169bb36fd913a7f8f9353798"
+    },
+    "material": {
+      "file": "garage-north-material.png",
+      "bytes": 19128,
+      "sha256": "873ab661331f1da3b1ca18378ad2e3c856bb3497523b1bc6222dbcfa84b53ff7"
+    },
+    "albedo": {
+      "file": "garage-north-albedo.png",
+      "bytes": 184667,
+      "sha256": "e41325e882f5c9d1181ae4948e9fb235301b3a38540e1615af9d2cbbf8aefa43"
+    }
+  },
+  "garage-floor": {
+    "id": "garage-floor",
+    "size": [
+      400,
+      300
+    ],
+    "source": {
+      "file": "../ember/garage-floor.png",
+      "sha256": "af62feb929f32df1b2ad9e8260118340516a2f1d685fd32377eac3cd3afd4531"
+    },
+    "summary": {
+      "pixels": 120000,
+      "emitting": 0,
+      "alphaEdges": 0,
+      "flat": 14123
+    },
+    "groups": {
+      "concrete": 105046,
+      "iron": 5079,
+      "oil": 2190,
+      "pool": 4957,
+      "shade": 1478,
+      "drain": 942,
+      "trim": 308
+    },
+    "normal": {
+      "file": "garage-floor-normal.png",
+      "bytes": 39652,
+      "sha256": "5a8fcd36fb87d6b47e24318e5eac47babebcf5569824b1d7446b40393f8ec36d"
+    },
+    "material": {
+      "file": "garage-floor-material.png",
+      "bytes": 28100,
+      "sha256": "c9c65d3b3f76ba009956ae681b9096c54426103b16d7479ebdb7392e62481770"
+    }
+  },
+  "garage-east-north": {
+    "id": "garage-east-north",
+    "size": [
+      120,
+      126
+    ],
+    "source": {
+      "file": "../ember/garage-east-north.png",
+      "sha256": "02ccb8fc7a5b1b0cbaf95037f6304cc405312e0ef41baac4b84635dc091a8028"
+    },
+    "summary": {
+      "pixels": 15120,
+      "emitting": 250,
+      "alphaEdges": 0,
+      "flat": 3285
+    },
+    "groups": {
+      "iron": 4946,
+      "leather": 227,
+      "steel": 2201,
+      "neon": 147,
+      "painted": 4383,
+      "lamp": 118,
+      "wood": 587,
+      "glass": 117,
+      "chrome": 395,
+      "shade": 723,
+      "enamel": 676,
+      "concrete": 600
+    },
+    "normal": {
+      "file": "garage-east-north-normal.png",
+      "bytes": 4659,
+      "sha256": "d271b9680c12e7b88c12822d02f005c6435bb4c57124456af8a9e667f68c53a9"
+    },
+    "material": {
+      "file": "garage-east-north-material.png",
+      "bytes": 3154,
+      "sha256": "d8d1325fe955bcad98fb9546f522b709b7c82a98ae09a69caf75b05960f633e4"
+    },
+    "albedo": {
+      "file": "garage-east-north-albedo.png",
+      "bytes": 37382,
+      "sha256": "6c8307f9741091079c5e075d3fcb739f77898d935f8ab50121af1e251daa625f"
+    }
+  },
+  "garage-east-south": {
+    "id": "garage-east-south",
+    "size": [
+      114,
+      126
+    ],
+    "source": {
+      "file": "../ember/garage-east-south.png",
+      "sha256": "347b3a1e6f30a5a4c8529aa9bd8056727c5b6980f1daf05bc48c833f62a13e00"
+    },
+    "summary": {
+      "pixels": 14364,
+      "emitting": 90,
+      "alphaEdges": 0,
+      "flat": 0
+    },
+    "groups": {
+      "painted": 5871,
+      "steel": 2421,
+      "iron": 616,
+      "rust": 393,
+      "gasket": 238,
+      "lamp": 106,
+      "wood": 2248,
+      "shade": 294,
+      "barrel": 1642,
+      "enamel": 390,
+      "leaf": 145
+    },
+    "normal": {
+      "file": "garage-east-south-normal.png",
+      "bytes": 1985,
+      "sha256": "48078665c05c0db7a20be593fa07c42353eb70fcb11dd888a0f1e8b1962137f4"
+    },
+    "material": {
+      "file": "garage-east-south-material.png",
+      "bytes": 3801,
+      "sha256": "743b90e900a30feea8e7ea00cc0fe868a44bfb27cbbe48cf02ec8a1ee7d9e1f5"
+    },
+    "albedo": {
+      "file": "garage-east-south-albedo.png",
+      "bytes": 35369,
+      "sha256": "57ce85579f53399ae995a9701e3ce4da78fd48f01e37ae086b3ffa830e8995d7"
+    }
+  },
+  "east-passage": {
+    "id": "east-passage",
+    "size": [
+      208,
+      168
+    ],
+    "source": {
+      "file": "../ember/east-passage.png",
+      "sha256": "651fc096919ef797b53ea5d0a03cbff8f346a7bac5d51a731a57336979e40562"
+    },
+    "summary": {
+      "pixels": 9774,
+      "emitting": 935,
+      "alphaEdges": 0,
+      "flat": 0
+    },
+    "groups": {
+      "iron": 2893,
+      "steel": 983,
+      "leather": 257,
+      "chrome": 535,
+      "neon": 935,
+      "painted": 3204,
+      "trim": 967
+    },
+    "normal": {
+      "file": "east-passage-normal.png",
+      "bytes": 1179,
+      "sha256": "6cf62509a6f29f4d398c97da77dada66a36fb6cd0528fd8fe37c7c77a12392fa"
+    },
+    "material": {
+      "file": "east-passage-material.png",
+      "bytes": 2263,
+      "sha256": "41bd478a8a994e90b9e0bfb0a2e50bb41291e49d4f460e588acf2d866228f4be"
+    }
+  },
+  "pharmacy-east": {
+    "id": "pharmacy-east",
+    "size": [
+      263,
+      177
+    ],
+    "source": {
+      "file": "../ember/pharmacy-east.png",
+      "sha256": "b7b3dd1206bebec42128ee24d19d451e01256b6ee72e7b6e81c8b864c511c518"
+    },
+    "summary": {
+      "pixels": 46551,
+      "emitting": 11841,
+      "alphaEdges": 0,
+      "flat": 506
+    },
+    "groups": {
+      "steel": 4942,
+      "leaf": 5650,
+      "shade": 659,
+      "stone": 1105,
+      "brick": 3097,
+      "rust": 1740,
+      "ceramic": 5303,
+      "sign": 971,
+      "neon": 1211,
+      "painted": 7152,
+      "iron": 935,
+      "gasket": 393,
+      "glass": 11488,
+      "chrome": 180,
+      "wood": 1725
+    },
+    "normal": {
+      "file": "pharmacy-east-normal.png",
+      "bytes": 20835,
+      "sha256": "1211e7470a8b5b77d345e9b89c078a2130a80dc01e745463a528ee68552bec53"
+    },
+    "material": {
+      "file": "pharmacy-east-material.png",
+      "bytes": 28025,
+      "sha256": "162b3673532f2ae3c92e0cdee6f6f6096ac0df5bdffeba63ad2996068e48f06e"
+    },
+    "albedo": {
+      "file": "pharmacy-east-albedo.png",
+      "bytes": 116323,
+      "sha256": "a18f1c15e60b6c3f9054d3434ab04f24650fb5765cd0422a26c1d512ece1f79d"
+    }
+  },
+  "pharmacy-south": {
+    "id": "pharmacy-south",
+    "size": [
+      300,
+      177
+    ],
+    "source": {
+      "file": "../ember/pharmacy-south.png",
+      "sha256": "446e541d1cd0f1f49ae47fc4fa50503289be3826e491a78a33495036f338ae22"
+    },
+    "summary": {
+      "pixels": 53100,
+      "emitting": 2041,
+      "alphaEdges": 0,
+      "flat": 368
+    },
+    "groups": {
+      "shade": 5046,
+      "leaf": 6805,
+      "steel": 1452,
+      "iron": 6424,
+      "stone": 1795,
+      "brick": 26679,
+      "rust": 579,
+      "glass": 2411,
+      "painted": 1909
+    },
+    "normal": {
+      "file": "pharmacy-south-normal.png",
+      "bytes": 26971,
+      "sha256": "39972e09fdd651cb23051aadd0d84e085791ddcd3adf9b2ae8da2d2d85e59223"
+    },
+    "material": {
+      "file": "pharmacy-south-material.png",
+      "bytes": 15597,
+      "sha256": "72e0e5833a8b5ff0173049cb2f68225db10fac33a807499d9c090d475f7a7442"
+    }
+  },
+  "asphalt": {
+    "id": "asphalt",
+    "size": [
+      384,
+      384
+    ],
+    "source": {
+      "file": "../ember/asphalt.png",
+      "sha256": "9faa7954da3c07882d25fdcca0772839fec74ef5eb91822548e6dbb270c3582b"
+    },
+    "summary": {
+      "pixels": 147456,
+      "emitting": 0,
+      "alphaEdges": 0,
+      "flat": 14391
+    },
+    "groups": {
+      "asphalt": 131155,
+      "tar": 10216,
+      "pool": 3236,
+      "oil": 2849
+    },
+    "normal": {
+      "file": "asphalt-normal.png",
+      "bytes": 83823,
+      "sha256": "b2406805e2122282546cc5aa72f1f372222aeadebe68b0d9e0a32880369b1aea"
+    },
+    "material": {
+      "file": "asphalt-material.png",
+      "bytes": 54198,
+      "sha256": "1951cf2986b696655662bee968eb03174c3f08b8674d35af5cdbdab3af1eb449"
+    }
+  },
+  "pavement": {
+    "id": "pavement",
+    "size": [
+      384,
+      384
+    ],
+    "source": {
+      "file": "../ember/pavement.png",
+      "sha256": "5ec1aa84a57bd25699d53128bc4dbfc57b72ad3b462bf8a9681b82f2820de1fc"
+    },
+    "summary": {
+      "pixels": 147456,
+      "emitting": 0,
+      "alphaEdges": 0,
+      "flat": 16282
+    },
+    "groups": {
+      "stone": 143335,
+      "pool": 1998,
+      "oil": 1673,
+      "brick": 450
+    },
+    "normal": {
+      "file": "pavement-normal.png",
+      "bytes": 50697,
+      "sha256": "7dd29c3e47c7640e53655920b3a48b4146eac11c19eb3f50740a9b6238007ac9"
+    },
+    "material": {
+      "file": "pavement-material.png",
+      "bytes": 32914,
+      "sha256": "a1b17c16b331d50f8e56a57d97d0582217d44d9dc861240f8961329b77d6b1aa"
+    }
+  },
+  "garage-south": {
+    "id": "garage-south",
+    "size": [
+      600,
+      126
+    ],
+    "source": {
+      "file": "../ember/garage-south.png",
+      "sha256": "385d2da56fcae96027ae2397f5b2fa75ea18a9cbe781c53680ee3839cf98f4e9"
+    },
+    "summary": {
+      "pixels": 75600,
+      "emitting": 5696,
+      "alphaEdges": 0,
+      "flat": 4028
+    },
+    "groups": {
+      "iron": 19377,
+      "leaf": 683,
+      "gasket": 2065,
+      "painted": 40670,
+      "steel": 2677,
+      "rust": 1811,
+      "glass": 7592,
+      "shade": 342,
+      "rubber": 383
+    },
+    "normal": {
+      "file": "garage-south-normal.png",
+      "bytes": 5533,
+      "sha256": "b8c3d5a09e4d2bb53260eaa3508d752d781efbd41b895e0d0696617742cad497"
+    },
+    "material": {
+      "file": "garage-south-material.png",
+      "bytes": 23198,
+      "sha256": "5910f44b3dee780b26fc1205cc8917dd8a7abbd36e12c7dcdfcd844b9d5bf100"
+    }
+  },
+  "west-shutter-closed": {
+    "id": "west-shutter-closed",
+    "size": [
+      232,
+      168
+    ],
+    "source": {
+      "file": "../ember/west-shutter-closed.png",
+      "sha256": "fdbb3a8e022f87aeadcddba3c139a9c27b0da7524fa1a06a837f99e493f76c36"
+    },
+    "summary": {
+      "pixels": 38976,
+      "emitting": 1066,
+      "alphaEdges": 0,
+      "flat": 210
+    },
+    "groups": {
+      "gasket": 1297,
+      "painted": 26645,
+      "trim": 2046,
+      "iron": 2458,
+      "steel": 5308,
+      "neon": 1222
+    },
+    "normal": {
+      "file": "west-shutter-closed-normal.png",
+      "bytes": 1778,
+      "sha256": "6cc9a5d5029e066833e5064e9f502b8423b15180563b8460440847d93f49f69f"
+    },
+    "material": {
+      "file": "west-shutter-closed-material.png",
+      "bytes": 5008,
+      "sha256": "04aeeff867371438c79b3a5818cf5a26676d60ee7c33b6e4abbcf9447900b4cf"
+    },
+    "albedo": {
+      "file": "west-shutter-closed-albedo.png",
+      "bytes": 87627,
+      "sha256": "d34e0dc26c52250c4ccceb373adcaab50f5e2d8ab9340d4f1edf8ad56f740332"
+    }
+  },
+  "west-shutter-open": {
+    "id": "west-shutter-open",
+    "size": [
+      232,
+      168
+    ],
+    "source": {
+      "file": "../ember/west-shutter-open.png",
+      "sha256": "e48b187f8037d0e885ed5373edafd1f65476444f5fa443c32f450d906bb592de"
+    },
+    "summary": {
+      "pixels": 11798,
+      "emitting": 1066,
+      "alphaEdges": 0,
+      "flat": 0
+    },
+    "groups": {
+      "gasket": 1324,
+      "painted": 4808,
+      "trim": 2046,
+      "iron": 2326,
+      "steel": 72,
+      "neon": 1222
+    },
+    "normal": {
+      "file": "west-shutter-open-normal.png",
+      "bytes": 1280,
+      "sha256": "af69a50eeacb5b9e6b2c75ddcf0ff00c1ee64fef4e501b8c6c15c66112e53299"
+    },
+    "material": {
+      "file": "west-shutter-open-material.png",
+      "bytes": 2858,
+      "sha256": "c4c1ca668de4a460576edb223c2d76bb813ab83fbb8ca3c570e884c3f7919626"
+    }
+  },
+  "metal-wall": {
+    "id": "metal-wall",
+    "size": [
+      128,
+      128
+    ],
+    "source": {
+      "file": "../metal-wall.png",
+      "sha256": "a562a33399f2cc499ec70cfc746d52c8d1c4101c04fd2814aa077f73aca87ebf"
+    },
+    "summary": {
+      "pixels": 16384,
+      "emitting": 0,
+      "alphaEdges": 0,
+      "flat": 8644
+    },
+    "groups": {
+      "iron": 1408,
+      "painted": 12200,
+      "gasket": 878,
+      "steel": 1872,
+      "rust": 26
+    },
+    "normal": {
+      "file": "metal-wall-normal.png",
+      "bytes": 894,
+      "sha256": "ad234babda12c1ae90557ac4bffdbc3d4a81beccf2b37e102643ae78414dd73f"
+    },
+    "material": {
+      "file": "metal-wall-material.png",
+      "bytes": 1255,
+      "sha256": "6d411b05f196dd7d2fc895fc310a457ca5346a4111d20a591f35240b67a7861d"
+    }
+  },
+  "concrete": {
+    "id": "concrete",
+    "size": [
+      144,
+      126
+    ],
+    "source": {
+      "file": "../concrete.png",
+      "sha256": "15117ffeb28996550514aaf0df2ba9d3e69d731a7ddb3dae7c23943254acdf22"
+    },
+    "summary": {
+      "pixels": 18144,
+      "emitting": 0,
+      "alphaEdges": 0,
+      "flat": 0
+    },
+    "groups": {
+      "painted": 756,
+      "stone": 1794,
+      "concrete": 13702,
+      "iron": 612,
+      "glass": 1008,
+      "shade": 14,
+      "steel": 258
+    },
+    "normal": {
+      "file": "concrete-normal.png",
+      "bytes": 838,
+      "sha256": "e1e6731b72b4b1d60baa63ac65cac59cccd73a518e02dd62badc2f8b4fabf7d6"
+    },
+    "material": {
+      "file": "concrete-material.png",
+      "bytes": 1216,
+      "sha256": "24a4fce931855495968317bf82ed6facda8cfd32d5c5c1f378af498053a7b4ea"
+    }
+  },
+  "metal-roof": {
+    "id": "metal-roof",
+    "size": [
+      96,
+      64
+    ],
+    "source": {
+      "file": "../metal-roof.png",
+      "sha256": "fa00301934186ae216e78bb43353a653f1ff9d195b586a3099376ead5516d65d"
+    },
+    "summary": {
+      "pixels": 6144,
+      "emitting": 0,
+      "alphaEdges": 0,
+      "flat": 3742
+    },
+    "groups": {
+      "iron": 1051,
+      "steel": 492,
+      "painted": 4411,
+      "pool": 190
+    },
+    "normal": {
+      "file": "metal-roof-normal.png",
+      "bytes": 755,
+      "sha256": "c345ebc65d66a03627ba948d3c8ffdf8e67e22c4c8a92156a2ef117c1ce54c63"
+    },
+    "material": {
+      "file": "metal-roof-material.png",
+      "bytes": 892,
+      "sha256": "e0b9c10c23b6a396ae08a3b30932e5882d2d013ba4aeb56a0b542441b8a6baa9"
+    }
+  },
+  "ammo-crate": {
+    "id": "ammo-crate",
+    "size": [
+      32,
+      32
+    ],
+    "source": {
+      "file": "../../../v3/scene/ammo-crate.png",
+      "sha256": "d777169f6a622196c1bd576ff980581b7b6263b00a4d2a9be0be126bcd58a746"
+    },
+    "summary": {
+      "pixels": 562,
+      "emitting": 48,
+      "alphaEdges": 0,
+      "flat": 306
+    },
+    "groups": {
+      "shade": 306,
+      "steel": 43,
+      "enamel": 69,
+      "painted": 47,
+      "trim": 36,
+      "ceramic": 48,
+      "iron": 13
+    },
+    "normal": {
+      "file": "ammo-crate-normal.png",
+      "bytes": 298,
+      "sha256": "4e6fefcae4be9bbf880a46ef88c9dfd0281e576ec03e4dfee76edc2850b6c4da"
+    },
+    "material": {
+      "file": "ammo-crate-material.png",
+      "bytes": 318,
+      "sha256": "78fbb8504801b46385112dd18e5c2dfceff55ec8066f890bee6e4a3ca3e0bf83"
+    }
+  },
+  "medical-crate": {
+    "id": "medical-crate",
+    "size": [
+      32,
+      32
+    ],
+    "source": {
+      "file": "../../../v3/scene/medical-crate.png",
+      "sha256": "5ab160a167951777c31a4bf8fb26038861eb00105444789dc1df6356c203039f"
+    },
+    "summary": {
+      "pixels": 562,
+      "emitting": 121,
+      "alphaEdges": 0,
+      "flat": 255
+    },
+    "groups": {
+      "shade": 255,
+      "steel": 43,
+      "enamel": 71,
+      "painted": 45,
+      "trim": 27,
+      "ceramic": 121
+    },
+    "normal": {
+      "file": "medical-crate-normal.png",
+      "bytes": 275,
+      "sha256": "327148f7529cd47838d4f8760f5ec1d981a0f3bc4a901776b55469e1ea5854d5"
+    },
+    "material": {
+      "file": "medical-crate-material.png",
+      "bytes": 294,
+      "sha256": "623bd84fb967e828629f1d51dbd8e802fc639114e522611a52dcd2228a35598d"
+    }
+  },
+  "commander-ammo": {
+    "id": "commander-ammo",
+    "size": [
+      120,
+      40
+    ],
+    "source": {
+      "file": "../../../v3/scene/commander-ammo.png",
+      "sha256": "3103a0a2e5b388815900940f1fcf3aed0cdda3b9d105e6cb434e6d62ddd413eb"
+    },
+    "summary": {
+      "pixels": 2513,
+      "emitting": 731,
+      "alphaEdges": 0,
+      "flat": 1575
+    },
+    "groups": {
+      "sign": 478,
+      "shade": 1097,
+      "painted": 196,
+      "steel": 50,
+      "enamel": 326,
+      "trim": 54,
+      "ceramic": 253,
+      "iron": 59
+    },
+    "normal": {
+      "file": "commander-ammo-normal.png",
+      "bytes": 527,
+      "sha256": "6319009f987b4ba4cd0b9774cba6d5409c9541ed5d19876ec0070779f892b326"
+    },
+    "material": {
+      "file": "commander-ammo-material.png",
+      "bytes": 686,
+      "sha256": "1e32512d0c039bd366b5e6c7a70a80cce0ae371d50767c4c4fb3fb3267f168e1"
+    }
+  },
+  "commander-supplies": {
+    "id": "commander-supplies",
+    "size": [
+      120,
+      40
+    ],
+    "source": {
+      "file": "../../../v3/scene/commander-supplies.png",
+      "sha256": "f6bbc9e39b2f202b68340029eb5990cfede7a9d932280965158eb55ecd97dbb6"
+    },
+    "summary": {
+      "pixels": 2305,
+      "emitting": 694,
+      "alphaEdges": 0,
+      "flat": 1426
+    },
+    "groups": {
+      "sign": 475,
+      "shade": 951,
+      "painted": 227,
+      "steel": 80,
+      "enamel": 206,
+      "trim": 90,
+      "ceramic": 219,
+      "iron": 57
+    },
+    "normal": {
+      "file": "commander-supplies-normal.png",
+      "bytes": 547,
+      "sha256": "f1bd055d8972228df07ef9ce219b4a50a71811b7a16ab60fc0fe1c0c41a16fc2"
+    },
+    "material": {
+      "file": "commander-supplies-material.png",
+      "bytes": 682,
+      "sha256": "3825f202f9b4f98dec01ae6fd4291be1419e5bdd95ec842b046b578dc8cdc849"
+    }
+  },
+  "engineer-device": {
+    "id": "engineer-device",
+    "size": [
+      120,
+      40
+    ],
+    "source": {
+      "file": "../../../v3/scene/engineer-device.png",
+      "sha256": "6539983b981aeb40aaa651167e9f1673c5b6bede5c3a3eaad7a8537f6d2f6334"
+    },
+    "summary": {
+      "pixels": 1803,
+      "emitting": 362,
+      "alphaEdges": 0,
+      "flat": 1292
+    },
+    "groups": {
+      "sign": 308,
+      "shade": 1054,
+      "painted": 117,
+      "steel": 54,
+      "enamel": 108,
+      "trim": 39,
+      "iron": 123
+    },
+    "normal": {
+      "file": "engineer-device-normal.png",
+      "bytes": 580,
+      "sha256": "db744c43998833378c89965a1a25013ef5237f02b720ec7d8a22e311bf92350e"
+    },
+    "material": {
+      "file": "engineer-device-material.png",
+      "bytes": 711,
+      "sha256": "bc48685986c472d373d0265a918a3fc17789ff832774a28d95e180657728b4d4"
+    }
+  },
+  "store-south": {
+    "id": "store-south",
+    "size": [
+      313,
+      177
+    ],
+    "source": {
+      "file": "../ember/store-south.png",
+      "sha256": "c3520a8d6a530295bd5cb1b01db0628cb1e47f3823cbb750e48f57030538913b"
+    },
+    "summary": {
+      "pixels": 55401,
+      "emitting": 9402,
+      "alphaEdges": 0,
+      "flat": 10767
+    },
+    "groups": {
+      "brick": 12049,
+      "leaf": 980,
+      "shade": 146,
+      "canvas": 18616,
+      "iron": 8369,
+      "lamp": 286,
+      "glass": 5154,
+      "gasket": 658,
+      "rust": 3654,
+      "ceramic": 3982,
+      "wood": 1507
+    },
+    "normal": {
+      "file": "store-south-normal.png",
+      "bytes": 14153,
+      "sha256": "2ac43f1afbd30c6155de8efcd9a1d0709b5cff7fe6c1dab78d28d82812f250de"
+    },
+    "material": {
+      "file": "store-south-material.png",
+      "bytes": 20537,
+      "sha256": "2c563e78403a1e33fe04038199bdc909cb408ee26f8f582e612f1c7d1d97f528"
+    },
+    "albedo": {
+      "file": "store-south-albedo.png",
+      "bytes": 131073,
+      "sha256": "93591b8cbc0b4aa3e4cc329900a5113aeaf7bcbf36ee7523fc44b3f23aa2fe27"
+    }
+  },
+  "store-east": {
+    "id": "store-east",
+    "size": [
+      319,
+      177
+    ],
+    "source": {
+      "file": "../ember/store-east.png",
+      "sha256": "a059b13dca9b7b9f853e68a53bac41165658d3f7b4674c864d0c0b11516db642"
+    },
+    "summary": {
+      "pixels": 56463,
+      "emitting": 0,
+      "alphaEdges": 0,
+      "flat": 27404
+    },
+    "groups": {
+      "brick": 33033,
+      "leaf": 8526,
+      "shade": 2258,
+      "iron": 4372,
+      "painted": 7003,
+      "steel": 1271
+    },
+    "normal": {
+      "file": "store-east-normal.png",
+      "bytes": 23478,
+      "sha256": "9943a1b0b54edbc0032f396c76d24981af260e3937a194bcd5397c428e15949c"
+    },
+    "material": {
+      "file": "store-east-material.png",
+      "bytes": 8946,
+      "sha256": "9e76a86d475600ab17830f910eac078d9a9d9a69cd1e0c1ec4404d8bf9e4021b"
+    }
+  },
+  "north-south": {
+    "id": "north-south",
+    "size": [
+      463,
+      177
+    ],
+    "source": {
+      "file": "../ember/north-south.png",
+      "sha256": "059580f023b2e9db702574b0df0ad0c10da6ec372ac6cfcd57e261e6ee801e31"
+    },
+    "summary": {
+      "pixels": 81951,
+      "emitting": 5533,
+      "alphaEdges": 0,
+      "flat": 3784
+    },
+    "groups": {
+      "steel": 10028,
+      "rust": 1203,
+      "painted": 48946,
+      "gasket": 1288,
+      "iron": 12384,
+      "glass": 5576,
+      "trim": 251,
+      "concrete": 2275
+    },
+    "normal": {
+      "file": "north-south-normal.png",
+      "bytes": 2356,
+      "sha256": "9789a50f32abfa49b22e71a6ad1f4bf7861ba06e18ca6a24300e3646e4e9c12a"
+    },
+    "material": {
+      "file": "north-south-material.png",
+      "bytes": 15067,
+      "sha256": "3e44dd02f818d3b406f673976cafc85ceb0c3687283af7d19b7adee66bd1aef4"
+    }
+  },
+  "north-east": {
+    "id": "north-east",
+    "size": [
+      294,
+      177
+    ],
+    "source": {
+      "file": "../ember/north-east.png",
+      "sha256": "d662c585d9a0ca19700094b24a68e2a536e0545de9408181039cce7ecb8181f6"
+    },
+    "summary": {
+      "pixels": 52038,
+      "emitting": 0,
+      "alphaEdges": 0,
+      "flat": 2176
+    },
+    "groups": {
+      "painted": 32076,
+      "steel": 4662,
+      "rust": 2658,
+      "trim": 3567,
+      "iron": 8603,
+      "gasket": 331,
+      "shade": 141
+    },
+    "normal": {
+      "file": "north-east-normal.png",
+      "bytes": 2113,
+      "sha256": "d1bdfcfd0d4b4a7962fbd1d991c0c17e849c0e7e13d9b4c9f5b402417d05e623"
+    },
+    "material": {
+      "file": "north-east-material.png",
+      "bytes": 9367,
+      "sha256": "1debfd76104ba77ff83e33527b55ba02348a2eca76ef58c73dbd2b180b8e2f4c"
+    }
+  },
+  "warehouse-south": {
+    "id": "warehouse-south",
+    "size": [
+      338,
+      177
+    ],
+    "source": {
+      "file": "../ember/warehouse-south.png",
+      "sha256": "db3da15b8e82b6856c9d70323c5c8078efd023340f7b870465d4a11ad48c11b8"
+    },
+    "summary": {
+      "pixels": 59826,
+      "emitting": 687,
+      "alphaEdges": 0,
+      "flat": 3456
+    },
+    "groups": {
+      "iron": 9321,
+      "painted": 30323,
+      "gasket": 626,
+      "rust": 5701,
+      "steel": 11398,
+      "lamp": 687,
+      "trim": 1770
+    },
+    "normal": {
+      "file": "warehouse-south-normal.png",
+      "bytes": 4264,
+      "sha256": "5f7bbfc66855451a881406cd6258997ee4d9e275202953e41d81000c198e92ff"
+    },
+    "material": {
+      "file": "warehouse-south-material.png",
+      "bytes": 15099,
+      "sha256": "6c08f4c197574c3c9e918870e10815064fcdd74fdcd39892fdd128303f3190a9"
+    },
+    "albedo": {
+      "file": "warehouse-south-albedo.png",
+      "bytes": 137763,
+      "sha256": "44cb9c177de9f30c6e50cce0ce5a820ed9ac52f83aa39252a625ce6e619e764c"
+    }
+  },
+  "warehouse-east": {
+    "id": "warehouse-east",
+    "size": [
+      275,
+      177
+    ],
+    "source": {
+      "file": "../ember/warehouse-east.png",
+      "sha256": "339bdec1640c7e92b4cd79d4ee055e9a2c93efe319e3373e04d5790aaab78149"
+    },
+    "summary": {
+      "pixels": 48675,
+      "emitting": 0,
+      "alphaEdges": 0,
+      "flat": 1952
+    },
+    "groups": {
+      "steel": 2359,
+      "rust": 663,
+      "painted": 31189,
+      "gasket": 667,
+      "iron": 9447,
+      "trim": 1784,
+      "shade": 1722,
+      "ceramic": 844
+    },
+    "normal": {
+      "file": "warehouse-east-normal.png",
+      "bytes": 2223,
+      "sha256": "a27a376d7f05fe3d815dacf684473b10349b8851c02402bc5a2d7d8d1b1e7b9b"
+    },
+    "material": {
+      "file": "warehouse-east-material.png",
+      "bytes": 6209,
+      "sha256": "8520a573984911cd5b3c74a2741ede12746944c1e1b25ccdcd0060d76fa4fc05"
+    }
+  },
+  "store-roof": {
+    "id": "store-roof",
+    "size": [
+      446,
+      316
+    ],
+    "source": {
+      "file": "../ember/store-roof.png",
+      "sha256": "32ba1a9bb3b2571fcf1be9871b6214a0442a0c40b453e39b8c735bc1aaf21ffa"
+    },
+    "summary": {
+      "pixels": 71250,
+      "emitting": 0,
+      "alphaEdges": 1014,
+      "flat": 35
+    },
+    "groups": {
+      "brick": 21350,
+      "shade": 1023,
+      "tar": 30543,
+      "pool": 3891,
+      "gasket": 460,
+      "leaf": 1637,
+      "stone": 2492,
+      "steel": 3130,
+      "iron": 3452,
+      "rust": 2973,
+      "painted": 299
+    },
+    "normal": {
+      "file": "store-roof-normal.png",
+      "bytes": 27214,
+      "sha256": "cc89f7df20694b54064bbac1d990475c536d84fe11b1a4fce69641e252508141"
+    },
+    "material": {
+      "file": "store-roof-material.png",
+      "bytes": 23526,
+      "sha256": "1c4f8650e7622d3e91b4276ebb00d65a0d8248e425e0210d25b29ffbaadcea81"
+    }
+  },
+  "warehouse-roof": {
+    "id": "warehouse-roof",
+    "size": [
+      433,
+      306
+    ],
+    "source": {
+      "file": "../ember/warehouse-roof.png",
+      "sha256": "a47d4906d23fcd6ae0568b0d0c6190827103605c6064a0c25b40831a7be786f4"
+    },
+    "summary": {
+      "pixels": 66312,
+      "emitting": 0,
+      "alphaEdges": 982,
+      "flat": 11
+    },
+    "groups": {
+      "stone": 13524,
+      "shade": 2344,
+      "tar": 30130,
+      "pool": 3025,
+      "gasket": 257,
+      "steel": 3283,
+      "painted": 5651,
+      "iron": 4665,
+      "leaf": 458,
+      "trim": 2052,
+      "rust": 923
+    },
+    "normal": {
+      "file": "warehouse-roof-normal.png",
+      "bytes": 25092,
+      "sha256": "b37b4352bb55bad776827492bffe3acbda9a80c027ffdb249355c1f35e07cefb"
+    },
+    "material": {
+      "file": "warehouse-roof-material.png",
+      "bytes": 23693,
+      "sha256": "f864fdb7d71a886d2cf49c64054b45a2edb47ef0829a085a5ffbc79737b270c3"
+    }
+  },
+  "north-roof": {
+    "id": "north-roof",
+    "size": [
+      535,
+      378
+    ],
+    "source": {
+      "file": "../ember/north-roof.png",
+      "sha256": "fcaab6795450bc85b591640f1a54431d391d6fc6ea30a0cd2a91a2db481b84dd"
+    },
+    "summary": {
+      "pixels": 97074,
+      "emitting": 0,
+      "alphaEdges": 1218,
+      "flat": 18
+    },
+    "groups": {
+      "stone": 22308,
+      "shade": 924,
+      "tar": 48718,
+      "pool": 4546,
+      "gasket": 403,
+      "iron": 6467,
+      "leaf": 1793,
+      "steel": 6029,
+      "painted": 4442,
+      "trim": 1444
+    },
+    "normal": {
+      "file": "north-roof-normal.png",
+      "bytes": 41800,
+      "sha256": "1f024d0becf40634a49decfb11feae86b368ba854a439b31673011f53a41a2e1"
+    },
+    "material": {
+      "file": "north-roof-material.png",
+      "bytes": 33023,
+      "sha256": "b16d876081e9c7629b89523f2a485f65f300c6c86db572471a39167fa10cb823"
+    }
+  },
+  "pharmacy-roof": {
+    "id": "pharmacy-roof",
+    "size": [
+      398,
+      281
+    ],
+    "source": {
+      "file": "../ember/pharmacy-roof.png",
+      "sha256": "c5bf0528644e3a8b7d94ad5bb6ac7598f51f8025d40f98ed67dfbf278f326dc1"
+    },
+    "summary": {
+      "pixels": 56354,
+      "emitting": 0,
+      "alphaEdges": 920,
+      "flat": 37
+    },
+    "groups": {
+      "stone": 12008,
+      "shade": 1190,
+      "tar": 20759,
+      "pool": 1579,
+      "gasket": 727,
+      "leaf": 3564,
+      "steel": 2333,
+      "iron": 7438,
+      "trim": 40,
+      "painted": 5148,
+      "rust": 1568
+    },
+    "normal": {
+      "file": "pharmacy-roof-normal.png",
+      "bytes": 32447,
+      "sha256": "dbd00716ae7ce57e3edf2d2b82a9fb017e8a401a63c4ba064258807e4aebc6bd"
+    },
+    "material": {
+      "file": "pharmacy-roof-material.png",
+      "bytes": 22143,
+      "sha256": "b0c8a61234a77e269a2d1c6b559607aefa305488256595bb8648713db870f8fc"
+    }
+  },
+  "curbs": {
+    "id": "curbs",
+    "size": [
+      704,
+      1920
+    ],
+    "source": {
+      "file": "../ember/curbs.png",
+      "sha256": "fced287ed84938bcc3bd17d097c794bcba02a73d6fa3eab51aaeac72ce275959"
+    },
+    "summary": {
+      "pixels": 138003,
+      "emitting": 0,
+      "alphaEdges": 56798,
+      "flat": 2
+    },
+    "groups": {
+      "shade": 31257,
+      "pool": 31052,
+      "stone": 32917,
+      "concrete": 33937,
+      "leaf": 4652,
+      "drain": 2153,
+      "oil": 1672,
+      "rubber": 363
+    },
+    "normal": {
+      "file": "curbs-normal.png",
+      "bytes": 187100,
+      "sha256": "2be6853b89ad01380749c6506c87c1ea587262257a19dc14ca6c77726dd9f082"
+    },
+    "material": {
+      "file": "curbs-material.png",
+      "bytes": 169134,
+      "sha256": "0d2ab8d27b52e79364939e220a570918147f94f5da8f21219e050456499c1b52"
+    }
+  }
+}

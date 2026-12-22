@@ -1,0 +1,709 @@
+{
+  "version": 1,
+  "base": "/art/v4/ui-taste/marks/",
+  "format": "RGBA8 straight alpha",
+  "cell": [
+    32,
+    32
+  ],
+  "anchor": [
+    16,
+    16
+  ],
+  "sourceRect": "[sx,sy,sw,sh]",
+  "scale": "nearest",
+  "roleOrder": [
+    "assault",
+    "sniper",
+    "gunner",
+    "medic",
+    "engineer",
+    "commander"
+  ],
+  "classes": [
+    {
+      "id": "assault",
+      "name": "突击手",
+      "color": "#ffa389",
+      "column": 0,
+      "skillIds": [
+        "assault_rifle",
+        "assault_mark"
+      ],
+      "active": []
+    },
+    {
+      "id": "sniper",
+      "name": "狙击手",
+      "color": "#93baff",
+      "column": 1,
+      "skillIds": [
+        "sniper_rifle",
+        "sniper_interrupt"
+      ],
+      "active": []
+    },
+    {
+      "id": "gunner",
+      "name": "火力手",
+      "color": "#efb673",
+      "column": 2,
+      "skillIds": [
+        "gunner_lmg",
+        "gunner_suppress"
+      ],
+      "active": []
+    },
+    {
+      "id": "medic",
+      "name": "医疗兵",
+      "color": "#83f1b0",
+      "column": 3,
+      "skillIds": [
+        "medic_carbine",
+        "medic_heal"
+      ],
+      "active": [
+        {
+          "skillId": "medic_heal",
+          "key": "Q",
+          "effectType": "fieldHeal",
+          "icon": "heal"
+        }
+      ]
+    },
+    {
+      "id": "engineer",
+      "name": "工程兵",
+      "color": "#ff9c3f",
+      "column": 4,
+      "skillIds": [
+        "engineer_smg",
+        "engineer_slow_device"
+      ],
+      "active": [
+        {
+          "skillId": "engineer_slow_device",
+          "key": "Q",
+          "effectType": "deploySlowDevice",
+          "icon": "slow_field"
+        }
+      ]
+    },
+    {
+      "id": "commander",
+      "name": "指挥官",
+      "color": "#53f1de",
+      "column": 5,
+      "skillIds": [
+        "commander_rifle",
+        "commander_ammo_crate",
+        "commander_supply_crate"
+      ],
+      "active": [
+        {
+          "skillId": "commander_ammo_crate",
+          "key": "Q",
+          "effectType": "deployAmmoCrate",
+          "icon": "ammo_crate"
+        },
+        {
+          "skillId": "commander_supply_crate",
+          "key": "R",
+          "effectType": "deploySupplyCrate",
+          "icon": "supply_crate"
+        }
+      ]
+    }
+  ],
+  "skillIconSheet": "skill-icons",
+  "hud": {
+    "demo-hud-icons": {
+      "path": "demo-hud-icons.png",
+      "size": [
+        160,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "icons": {
+        "clock": 0,
+        "health": 1,
+        "ammo": 2,
+        "aim": 3,
+        "hand": 4
+      }
+    },
+    "wave-survival-icons": {
+      "path": "wave-survival-icons.png",
+      "size": [
+        192,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "icons": {
+        "search_available": 0,
+        "search_active": 1,
+        "search_complete": 2,
+        "firepower": 3,
+        "vitality": 4,
+        "mobility": 5
+      }
+    },
+    "support-class-icons": {
+      "path": "support-class-icons.png",
+      "size": [
+        256,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "icons": {
+        "heal": 0,
+        "slow_field": 1,
+        "ammo_crate": 2,
+        "supply_crate": 3,
+        "voucher": 4,
+        "ready": 5,
+        "waiting": 6,
+        "claimed": 7
+      }
+    },
+    "skill-icons": {
+      "path": "skill-icons.png",
+      "size": [
+        576,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "icons": {
+        "assault_rifle": 0,
+        "assault_mark": 1,
+        "sniper_rifle": 2,
+        "sniper_interrupt": 3,
+        "gunner_lmg": 4,
+        "gunner_suppress": 5,
+        "medic_carbine": 6,
+        "medic_heal": 7,
+        "engineer_smg": 8,
+        "engineer_slow_device": 9,
+        "commander_rifle": 10,
+        "commander_ammo_crate": 11,
+        "commander_supply_crate": 12,
+        "zombie_pursuit": 13,
+        "zombie_swipe": 14,
+        "zombie_runner_swipe": 15,
+        "zombie_runner_charge": 16,
+        "zombie_brute_smash": 17
+      },
+      "optional": true
+    }
+  },
+  "sheets": {
+    "demo-hud-icons": {
+      "path": "demo-hud-icons.png",
+      "size": [
+        160,
+        32
+      ],
+      "frames": {
+        "clock": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "health": [
+          32,
+          0,
+          32,
+          32
+        ],
+        "ammo": [
+          64,
+          0,
+          32,
+          32
+        ],
+        "aim": [
+          96,
+          0,
+          32,
+          32
+        ],
+        "hand": [
+          128,
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "wave-survival-icons": {
+      "path": "wave-survival-icons.png",
+      "size": [
+        192,
+        32
+      ],
+      "frames": {
+        "search_available": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "search_active": [
+          32,
+          0,
+          32,
+          32
+        ],
+        "search_complete": [
+          64,
+          0,
+          32,
+          32
+        ],
+        "firepower": [
+          96,
+          0,
+          32,
+          32
+        ],
+        "vitality": [
+          128,
+          0,
+          32,
+          32
+        ],
+        "mobility": [
+          160,
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "support-class-icons": {
+      "path": "support-class-icons.png",
+      "size": [
+        256,
+        32
+      ],
+      "frames": {
+        "heal": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "slow_field": [
+          32,
+          0,
+          32,
+          32
+        ],
+        "ammo_crate": [
+          64,
+          0,
+          32,
+          32
+        ],
+        "supply_crate": [
+          96,
+          0,
+          32,
+          32
+        ],
+        "voucher": [
+          128,
+          0,
+          32,
+          32
+        ],
+        "ready": [
+          160,
+          0,
+          32,
+          32
+        ],
+        "waiting": [
+          192,
+          0,
+          32,
+          32
+        ],
+        "claimed": [
+          224,
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "skill-icons": {
+      "path": "skill-icons.png",
+      "size": [
+        576,
+        32
+      ],
+      "frames": {
+        "assault_rifle": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "assault_mark": [
+          32,
+          0,
+          32,
+          32
+        ],
+        "sniper_rifle": [
+          64,
+          0,
+          32,
+          32
+        ],
+        "sniper_interrupt": [
+          96,
+          0,
+          32,
+          32
+        ],
+        "gunner_lmg": [
+          128,
+          0,
+          32,
+          32
+        ],
+        "gunner_suppress": [
+          160,
+          0,
+          32,
+          32
+        ],
+        "medic_carbine": [
+          192,
+          0,
+          32,
+          32
+        ],
+        "medic_heal": [
+          224,
+          0,
+          32,
+          32
+        ],
+        "engineer_smg": [
+          256,
+          0,
+          32,
+          32
+        ],
+        "engineer_slow_device": [
+          288,
+          0,
+          32,
+          32
+        ],
+        "commander_rifle": [
+          320,
+          0,
+          32,
+          32
+        ],
+        "commander_ammo_crate": [
+          352,
+          0,
+          32,
+          32
+        ],
+        "commander_supply_crate": [
+          384,
+          0,
+          32,
+          32
+        ],
+        "zombie_pursuit": [
+          416,
+          0,
+          32,
+          32
+        ],
+        "zombie_swipe": [
+          448,
+          0,
+          32,
+          32
+        ],
+        "zombie_runner_swipe": [
+          480,
+          0,
+          32,
+          32
+        ],
+        "zombie_runner_charge": [
+          512,
+          0,
+          32,
+          32
+        ],
+        "zombie_brute_smash": [
+          544,
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "roles": {
+      "path": "roles.png",
+      "size": [
+        192,
+        64
+      ],
+      "frames": {
+        "assault": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "sniper": [
+          32,
+          0,
+          32,
+          32
+        ],
+        "gunner": [
+          64,
+          0,
+          32,
+          32
+        ],
+        "medic": [
+          96,
+          0,
+          32,
+          32
+        ],
+        "engineer": [
+          128,
+          0,
+          32,
+          32
+        ],
+        "commander": [
+          160,
+          0,
+          32,
+          32
+        ],
+        "assault.selected": [
+          0,
+          32,
+          32,
+          32
+        ],
+        "sniper.selected": [
+          32,
+          32,
+          32,
+          32
+        ],
+        "gunner.selected": [
+          64,
+          32,
+          32,
+          32
+        ],
+        "medic.selected": [
+          96,
+          32,
+          32,
+          32
+        ],
+        "engineer.selected": [
+          128,
+          32,
+          32,
+          32
+        ],
+        "commander.selected": [
+          160,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "crate-states": {
+      "path": "crate-states.png",
+      "size": [
+        128,
+        64
+      ],
+      "frames": {
+        "ammo_crate.waiting": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "ammo_crate.available": [
+          32,
+          0,
+          32,
+          32
+        ],
+        "ammo_crate.claimed": [
+          64,
+          0,
+          32,
+          32
+        ],
+        "supply_crate.waiting": [
+          0,
+          32,
+          32,
+          32
+        ],
+        "supply_crate.available": [
+          32,
+          32,
+          32,
+          32
+        ],
+        "supply_crate.claimed": [
+          64,
+          32,
+          32,
+          32
+        ],
+        "supply_crate.voucher_capacity": [
+          96,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "action-icons": {
+      "path": "action-icons.png",
+      "size": [
+        256,
+        32
+      ],
+      "frames": {
+        "look": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "rescue": [
+          32,
+          0,
+          32,
+          32
+        ],
+        "cancel": [
+          64,
+          0,
+          32,
+          32
+        ],
+        "pending": [
+          96,
+          0,
+          32,
+          32
+        ],
+        "cooldown": [
+          128,
+          0,
+          32,
+          32
+        ],
+        "blocked": [
+          160,
+          0,
+          32,
+          32
+        ],
+        "exhausted": [
+          192,
+          0,
+          32,
+          32
+        ],
+        "offline": [
+          224,
+          0,
+          32,
+          32
+        ]
+      }
+    }
+  },
+  "support": {
+    "skillField": "players[].activeSkills[]",
+    "states": [
+      "ready",
+      "cooldown",
+      "exhausted"
+    ],
+    "slotOrder": "activeSkills sorted by skillIds",
+    "keys": [
+      "Q",
+      "R"
+    ],
+    "objectField": "supportObjects[]",
+    "kinds": [
+      "ammo_crate",
+      "supply_crate"
+    ],
+    "objectStates": [
+      "waiting",
+      "available",
+      "claimed"
+    ],
+    "override": {
+      "kind": "supply_crate",
+      "state": "waiting",
+      "waitingReason": "voucher_capacity",
+      "frame": "supply_crate.voucher_capacity"
+    },
+    "countField": "teamSupplyVouchers",
+    "capField": "teamSupplyVoucherCap",
+    "interactKey": "E"
+  }
+}

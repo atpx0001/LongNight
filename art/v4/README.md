@@ -1,5 +1,9 @@
 # LongNight v4 · 角色和感染者
 
+**当前战斗版**　[光色校准和门口遮挡诊断](ember-light.md) · [雨夜角色与发布说明](ember-actors.md) · [车库东口桌面实机](proof/ember-east.png) · [正背面对照](proof/ember-sheet.png) · [冷暖光动作循环](proof/ember-cycle.webp)
+
+从 Spine 工程重新导出后，请在仓库根目录运行 `node art/v4/tools/ember-build.mjs --write` 恢复雨夜材质、衣物标记和手脚细节。下方原画与帧图留作母稿比对。
+
 [九人阵容](longnight-character-lineup-v4.png) · [双向动作动图](proof/motion.gif) · [脚点与枪口](proof/anchors.png) · [桌面试玩](proof/demo-1624x750.png) · [手机比例](proof/demo-812x375.png)
 
 ![六名队员与三类感染者的正背面和实机缩放](longnight-character-lineup-v4.png)
@@ -8,7 +12,7 @@
 
 默认战斗和图鉴共用 [Spine 4.2 运行资源](spine/)。每个职业或怪物对应同名的骨架动画 JSON、区域索引 ATLAS 和透明 PNG 图集。9 套资源共 80 段动画，脚点是骨骼坐标原点。角色头部、上臂、前臂、装备和腿部的运动由时间轴驱动。客户端继续处理角色朝向、光照、受击闪白和场景深度。
 
-修改动作请打开 [Spine 原生工程](../spine42/README.md)，保存后使用 [发布工具](../../tools/spine42/README.md) 更新游戏资源。原始 [actors.json](actors.json) 保留职业 ID、锚点、枪口、动作行列和原始素材索引。
+修改动作请打开 [Spine 原生工程](../spine42/README.md)，保存后使用 [发布工具](../../tools/spine42/README.md) 更新游戏资源，再执行[雨夜图集发布与复验](ember-actors.md#发布与复验)。原始 [actors.json](actors.json) 保留职业 ID、锚点、枪口、动作行列和原始素材索引。
 
 ## 原画及历史帧图
 

@@ -1,0 +1,170 @@
+[
+  {
+    "pose": 0,
+    "source": "街面",
+    "variant": 0,
+    "left": 0,
+    "right": 0
+  },
+  {
+    "pose": 0,
+    "source": "街面",
+    "variant": 1,
+    "left": 0,
+    "right": 0
+  },
+  {
+    "pose": 0,
+    "source": "斜上逆光",
+    "variant": 0,
+    "left": 4.54,
+    "right": 9.04
+  },
+  {
+    "pose": 0,
+    "source": "斜上逆光",
+    "variant": 1,
+    "left": 4.89,
+    "right": 15.22
+  },
+  {
+    "pose": 0,
+    "source": "近身暖灯",
+    "variant": 0,
+    "left": 14.35,
+    "right": 55.83
+  },
+  {
+    "pose": 0,
+    "source": "近身暖灯",
+    "variant": 1,
+    "left": 12.7,
+    "right": 60.13
+  },
+  {
+    "pose": 0,
+    "source": "左侧药房",
+    "variant": 0,
+    "left": 24.3,
+    "right": 5.98
+  },
+  {
+    "pose": 0,
+    "source": "左侧药房",
+    "variant": 1,
+    "left": 25.97,
+    "right": 5.35
+  },
+  {
+    "pose": 1,
+    "source": "街面",
+    "variant": 0,
+    "left": 0,
+    "right": 0
+  },
+  {
+    "pose": 1,
+    "source": "街面",
+    "variant": 1,
+    "left": 0,
+    "right": 0
+  },
+  {
+    "pose": 1,
+    "source": "斜上逆光",
+    "variant": 0,
+    "left": 4.5,
+    "right": 7.75
+  },
+  {
+    "pose": 1,
+    "source": "斜上逆光",
+    "variant": 1,
+    "left": 5.27,
+    "right": 13.12
+  },
+  {
+    "pose": 1,
+    "source": "近身暖灯",
+    "variant": 0,
+    "left": 12.81,
+    "right": 54.87
+  },
+  {
+    "pose": 1,
+    "source": "近身暖灯",
+    "variant": 1,
+    "left": 11.89,
+    "right": 58.2
+  },
+  {
+    "pose": 1,
+    "source": "左侧药房",
+    "variant": 0,
+    "left": 25.75,
+    "right": 6.26
+  },
+  {
+    "pose": 1,
+    "source": "左侧药房",
+    "variant": 1,
+    "left": 26.6,
+    "right": 5.76
+  },
+  {
+    "pose": 2,
+    "source": "街面",
+    "variant": 0,
+    "left": 0,
+    "right": 0
+  },
+  {
+    "pose": 2,
+    "source": "街面",
+    "variant": 1,
+    "left": 0,
+    "right": 0
+  },
+  {
+    "pose": 2,
+    "source": "斜上逆光",
+    "variant": 0,
+    "left": 3.28,
+    "right": 5.47
+  },
+  {
+    "pose": 2,
+    "source": "斜上逆光",
+    "variant": 1,
+    "left": 3.54,
+    "right": 9
+  },
+  {
+    "pose": 2,
+    "source": "近身暖灯",
+    "variant": 0,
+    "left": 8.61,
+    "right": 42.49
+  },
+  {
+    "pose": 2,
+    "source": "近身暖灯",
+    "variant": 1,
+    "left": 7.89,
+    "right": 44.43
+  },
+  {
+    "pose": 2,
+    "source": "左侧药房",
+    "variant": 0,
+    "left": 20.9,
+    "right": 5.16
+  },
+  {
+    "pose": 2,
+    "source": "左侧药房",
+    "variant": 1,
+    "left": 20.89,
+    "right": 4.48
+  }
+]

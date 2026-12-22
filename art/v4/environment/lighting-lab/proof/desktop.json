@@ -1,0 +1,164 @@
+{
+  "version": "Chrome/159.0.8154.59",
+  "url": "http://127.0.0.1:18102/?demo=1&lighting=webgl2",
+  "report": [
+    [
+      "L",
+      45
+    ],
+    [
+      "L",
+      45
+    ],
+    {
+      "name": "east",
+      "clip": {
+        "x": 692,
+        "y": 193,
+        "width": 480,
+        "height": 344,
+        "scale": 1
+      },
+      "look": null
+    },
+    [
+      "W",
+      701
+    ],
+    [
+      "WA",
+      104
+    ],
+    [
+      "L",
+      45
+    ],
+    [
+      "L",
+      45
+    ],
+    {
+      "name": "van",
+      "clip": {
+        "x": 503,
+        "y": 62,
+        "width": 480,
+        "height": 344,
+        "scale": 1
+      },
+      "look": [
+        687,
+        207
+      ]
+    },
+    [
+      "L",
+      45
+    ],
+    [
+      "L",
+      45
+    ],
+    {
+      "name": "van-844",
+      "clip": {
+        "x": 246,
+        "y": 16,
+        "width": 288,
+        "height": 212,
+        "scale": 1
+      },
+      "look": [
+        357,
+        108
+      ]
+    },
+    [
+      "S",
+      301
+    ],
+    [
+      "SA",
+      1268
+    ],
+    [
+      "L",
+      45
+    ],
+    [
+      "L",
+      45
+    ],
+    {
+      "name": "pharmacy",
+      "clip": {
+        "x": 521,
+        "y": 114,
+        "width": 480,
+        "height": 344,
+        "scale": 1
+      },
+      "look": [
+        635,
+        231
+      ]
+    },
+    [
+      "L",
+      45
+    ],
+    [
+      "L",
+      45
+    ],
+    {
+      "name": "pharmacy-844",
+      "clip": {
+        "x": 265,
+        "y": 54,
+        "width": 288,
+        "height": 212,
+        "scale": 1
+      },
+      "look": [
+        330,
+        120
+      ]
+    }
+  ],
+  "errors": [],
+  "bytes": 834021,
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Version 26.6.2 (Build 25G83))",
+  "environment": [
+    "asphalt-material.png",
+    "asphalt-normal.png",
+    "east-passage-material.png",
+    "east-passage-normal.png",
+    "garage-east-north-albedo.png",
+    "garage-east-north-material.png",
+    "garage-east-north-normal.png",
+    "garage-east-south-albedo.png",
+    "garage-east-south-material.png",
+    "garage-east-south-normal.png",
+    "garage-floor-material.png",
+    "garage-floor-normal.png",
+    "garage-north-albedo.png",
+    "garage-north-material.png",
+    "garage-north-normal.png",
+    "pavement-material.png",
+    "pavement-normal.png",
+    "pharmacy-east-albedo.png",
+    "pharmacy-east-material.png",
+    "pharmacy-east-normal.png",
+    "pharmacy-south-material.png",
+    "pharmacy-south-normal.png",
+    "repair-van-material.png",
+    "repair-van-normal.png"
+  ],
+  "actors": [
+    "commander-material.png",
+    "commander-normal.png",
+    "zombie_brute-material.png",
+    "zombie_brute-normal.png"
+  ]
+}

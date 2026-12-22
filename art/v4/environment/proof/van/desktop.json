@@ -1,0 +1,671 @@
+{
+  "chrome": "Chrome/159.0.8154.59",
+  "entry": "/?demo=1",
+  "desktop": [
+    1624,
+    750
+  ],
+  "environment": [
+    "asphalt.png",
+    "curbs.png",
+    "east-passage.png",
+    "garage-east-north.png",
+    "garage-east-south.png",
+    "garage-floor.png",
+    "garage-north.png",
+    "garage-south.png",
+    "north-east.png",
+    "north-roof.png",
+    "north-south.png",
+    "pavement.png",
+    "pharmacy-east.png",
+    "pharmacy-roof.png",
+    "pharmacy-south.png",
+    "repair-van-shadow.png",
+    "repair-van.png",
+    "store-east.png",
+    "store-roof.png",
+    "store-south.png",
+    "warehouse-east.png",
+    "warehouse-roof.png",
+    "warehouse-south.png",
+    "west-shutter-closed.png",
+    "west-shutter-open.png",
+    "wet-amber.png",
+    "wet-mint.png",
+    "wet-sky.png"
+  ],
+  "spine": [
+    "assault.atlas",
+    "assault.json",
+    "assault.png",
+    "commander.atlas",
+    "commander.json",
+    "commander.png",
+    "engineer.atlas",
+    "engineer.json",
+    "engineer.png",
+    "gunner.atlas",
+    "gunner.json",
+    "gunner.png",
+    "medic.atlas",
+    "medic.json",
+    "medic.png",
+    "sniper.atlas",
+    "sniper.json",
+    "sniper.png",
+    "zombie_brute.atlas",
+    "zombie_brute.json",
+    "zombie_brute.png",
+    "zombie_common.atlas",
+    "zombie_common.json",
+    "zombie_common.png",
+    "zombie_runner.atlas",
+    "zombie_runner.json",
+    "zombie_runner.png"
+  ],
+  "material": {
+    "id": "garage-repair-van",
+    "x": 14344,
+    "y": 14316,
+    "width": 144,
+    "height": 64
+  },
+  "log": [
+    {
+      "frame": "east",
+      "look": null
+    },
+    {
+      "frame": "west",
+      "look": [
+        575,
+        162
+      ]
+    },
+    {
+      "frame": "pharmacy",
+      "look": [
+        495,
+        552
+      ]
+    },
+    {
+      "keys": "W",
+      "ms": 650
+    },
+    {
+      "frame": "threshold",
+      "look": [
+        685,
+        209
+      ]
+    },
+    {
+      "frame": "threshold-dark",
+      "look": [
+        1170,
+        524
+      ]
+    },
+    {
+      "frame": "threshold-844",
+      "look": [
+        356,
+        109
+      ]
+    },
+    {
+      "keys": "WA",
+      "ms": 805
+    },
+    {
+      "frame": "aisle",
+      "look": [
+        860,
+        170
+      ]
+    },
+    {
+      "keys": "W",
+      "ms": 375
+    },
+    {
+      "frame": "contact",
+      "look": [
+        845,
+        193
+      ]
+    },
+    {
+      "keys": "WA",
+      "ms": 250
+    },
+    {
+      "frame": "slide",
+      "look": [
+        944,
+        372
+      ]
+    },
+    {
+      "keys": "W",
+      "ms": 470
+    },
+    {
+      "frame": "behind",
+      "look": [
+        1033,
+        477
+      ]
+    },
+    {
+      "reload": true
+    },
+    {
+      "keys": "W",
+      "ms": 650
+    },
+    {
+      "keys": "WA",
+      "ms": 745
+    },
+    {
+      "keys": "SD",
+      "ms": 2156,
+      "clip": {
+        "x": 644,
+        "y": 219,
+        "width": 336,
+        "height": 214,
+        "scale": 1
+      }
+    },
+    {
+      "frame": "street",
+      "look": [
+        1110,
+        508
+      ]
+    },
+    {
+      "keys": "S",
+      "ms": 920
+    },
+    {
+      "frame": "dispensary",
+      "look": [
+        455,
+        451
+      ]
+    }
+  ],
+  "errors": [],
+  "motionMillis": [
+    82,
+    205,
+    342,
+    497,
+    675,
+    870,
+    1058,
+    1239,
+    1459,
+    1698,
+    1891,
+    2036
+  ],
+  "cameraEstimateFromRoof": {
+    "threshold": {
+      "screenOffset": [
+        -32,
+        93
+      ],
+      "meanGreenError": 2.87,
+      "estimatedWorld": [
+        14659,
+        14452
+      ],
+      "van": [
+        714,
+        202
+      ]
+    },
+    "threshold-dark": {
+      "screenOffset": [
+        -32,
+        93
+      ],
+      "meanGreenError": 2.87,
+      "estimatedWorld": [
+        14659,
+        14452
+      ],
+      "van": [
+        714,
+        202
+      ]
+    },
+    "aisle": {
+      "screenOffset": [
+        83,
+        209
+      ],
+      "meanGreenError": 4.11,
+      "estimatedWorld": [
+        14461,
+        14418
+      ],
+      "van": [
+        829,
+        318
+      ]
+    },
+    "contact": {
+      "screenOffset": [
+        119,
+        251
+      ],
+      "meanGreenError": 3.71,
+      "estimatedWorld": [
+        14394,
+        14401
+      ],
+      "van": [
+        865,
+        360
+      ]
+    },
+    "slide": {
+      "screenOffset": [
+        173,
+        288
+      ],
+      "meanGreenError": 4.53,
+      "estimatedWorld": [
+        14319,
+        14402
+      ],
+      "van": [
+        919,
+        397
+      ]
+    },
+    "behind": {
+      "screenOffset": [
+        133,
+        327
+      ],
+      "meanGreenError": 2.71,
+      "estimatedWorld": [
+        14308,
+        14335
+      ],
+      "van": [
+        879,
+        436
+      ]
+    },
+    "street": {
+      "screenOffset": [
+        -222,
+        -92
+      ],
+      "meanGreenError": 3.47,
+      "estimatedWorld": [
+        14978,
+        14503
+      ],
+      "van": [
+        524,
+        17
+      ]
+    }
+  },
+  "fog": {
+    "van": {
+      "rect": [
+        681,
+        133,
+        58,
+        56
+      ],
+      "count": 3248,
+      "medianRatio": 0.4957,
+      "within3": 1
+    },
+    "pharmacyRoof": {
+      "rect": [
+        450,
+        367,
+        54,
+        42
+      ],
+      "count": 2267,
+      "medianRatio": 0.4956,
+      "within3": 0.9938
+    },
+    "crossing": {
+      "rect": [
+        1000,
+        506,
+        48,
+        50
+      ],
+      "count": 2400,
+      "medianRatio": 0.4968,
+      "within3": 1
+    },
+    "warehouseDoor": {
+      "rect": [
+        1131,
+        387,
+        68,
+        45
+      ],
+      "count": 3060,
+      "medianRatio": 0.4972,
+      "within3": 0.9905
+    }
+  },
+  "shadowComparison": {
+    "centres": [
+      [
+        710,
+        194
+      ],
+      [
+        714,
+        199
+      ],
+      [
+        714,
+        202
+      ]
+    ],
+    "size": [
+      368,
+      260
+    ],
+    "offset": [
+      -178,
+      -131
+    ],
+    "probe": "green, PNG x=143 y=172…182, transparent last apron pixels",
+    "samples": [
+      [
+        17,
+        19,
+        21,
+        23,
+        23,
+        29,
+        66,
+        76,
+        76,
+        75,
+        79
+      ],
+      [
+        24,
+        25,
+        25,
+        25,
+        25,
+        26,
+        47,
+        74,
+        74,
+        78,
+        77
+      ],
+      [
+        48,
+        50,
+        50,
+        53,
+        50,
+        53,
+        40,
+        53,
+        52,
+        56,
+        60
+      ]
+    ]
+  },
+  "bayComparison": {
+    "centres": [
+      [
+        714,
+        199
+      ],
+      [
+        714,
+        202
+      ]
+    ],
+    "size": [
+      504,
+      430
+    ],
+    "offset": [
+      -236,
+      -196
+    ]
+  },
+  "joint": [
+    {
+      "x": 740,
+      "top": 234,
+      "bottom": 250,
+      "darker": 0
+    },
+    {
+      "x": 741,
+      "top": 234,
+      "bottom": 250,
+      "darker": 0
+    },
+    {
+      "x": 742,
+      "top": 234,
+      "bottom": 250,
+      "darker": 0
+    },
+    {
+      "x": 743,
+      "top": 234,
+      "bottom": 250,
+      "darker": 0
+    },
+    {
+      "x": 744,
+      "top": 234,
+      "bottom": 250,
+      "darker": 0
+    }
+  ],
+  "previousJoint": {
+    "center": [
+      714,
+      199
+    ],
+    "samples": [
+      [
+        [
+          44,
+          33,
+          44
+        ],
+        [
+          44,
+          33,
+          47
+        ],
+        [
+          44,
+          33,
+          45
+        ],
+        [
+          47,
+          34,
+          46
+        ],
+        [
+          48,
+          34,
+          49
+        ],
+        [
+          50,
+          36,
+          51
+        ],
+        [
+          51,
+          38,
+          51
+        ],
+        [
+          48,
+          37,
+          50
+        ],
+        [
+          48,
+          36,
+          51
+        ],
+        [
+          51,
+          38,
+          52
+        ],
+        [
+          52,
+          36,
+          51
+        ],
+        [
+          56,
+          38,
+          56
+        ],
+        [
+          55,
+          39,
+          54
+        ],
+        [
+          57,
+          39,
+          54
+        ],
+        [
+          57,
+          39,
+          55
+        ],
+        [
+          57,
+          41,
+          58
+        ],
+        [
+          55,
+          39,
+          53
+        ]
+      ],
+      [
+        [
+          44,
+          45,
+          44
+        ],
+        [
+          44,
+          45,
+          47
+        ],
+        [
+          44,
+          46,
+          45
+        ],
+        [
+          47,
+          47,
+          46
+        ],
+        [
+          48,
+          47,
+          49
+        ],
+        [
+          50,
+          49,
+          51
+        ],
+        [
+          51,
+          52,
+          51
+        ],
+        [
+          48,
+          51,
+          50
+        ],
+        [
+          48,
+          49,
+          51
+        ],
+        [
+          51,
+          52,
+          52
+        ],
+        [
+          52,
+          49,
+          51
+        ],
+        [
+          56,
+          52,
+          56
+        ],
+        [
+          55,
+          54,
+          54
+        ],
+        [
+          57,
+          54,
+          54
+        ],
+        [
+          57,
+          54,
+          55
+        ],
+        [
+          57,
+          57,
+          58
+        ],
+        [
+          55,
+          54,
+          53
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+[
+ {
+  "vw": 1624,
+  "vh": 750,
+  "findings": [
+   {
+    "rule": "container",
+    "where": "page",
+    "detail": "no .wrap"
+   }
+  ],
+  "size": "1624x750",
+  "overflowX": false
+ },
+ {
+  "vw": 844,
+  "vh": 390,
+  "findings": [
+   {
+    "rule": "container",
+    "where": "page",
+    "detail": "no .wrap"
+   }
+  ],
+  "size": "844x390",
+  "overflowX": false
+ }
+]

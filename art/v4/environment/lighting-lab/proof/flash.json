@@ -1,0 +1,354 @@
+{
+  "format": "8 bit sRGB mean, rounded per channel. Coordinates relative to one panel.",
+  "compare": [
+    "first peak",
+    "adjusted peak",
+    "decay",
+    "off"
+  ],
+  "timing": [
+    "before",
+    "peak",
+    "after"
+  ],
+  "sources": {
+    "socket-east": {
+      "file": "proof/socket-east.png",
+      "bytes": 279458,
+      "sha256": "8fd1fefe49761c82547d392bec64b9a27465e98971334c22d013641fa53b033f"
+    },
+    "socket-hood": {
+      "file": "proof/socket-hood.png",
+      "bytes": 350991,
+      "sha256": "313d4f3f191d5dc251ff945ad2286f53c6ff8b49facde9d00d0f32f49697cfb5"
+    },
+    "socket-hood-time": {
+      "file": "proof/socket-hood-time.png",
+      "bytes": 354984,
+      "sha256": "707e56af7d7f35cca7e2badc9600eb0a04bc38b9598726b1e7fedc47b28036c0"
+    }
+  },
+  "probes": {
+    "trousers": {
+      "id": "socket-east",
+      "rect": [
+        96,
+        121,
+        48,
+        28
+      ],
+      "frames": [
+        [
+          87,
+          84,
+          90
+        ],
+        [
+          53,
+          53,
+          61
+        ],
+        [
+          45,
+          47,
+          57
+        ],
+        [
+          41,
+          41,
+          52
+        ]
+      ]
+    },
+    "crossing": {
+      "id": "socket-east",
+      "rect": [
+        140,
+        155,
+        36,
+        17
+      ],
+      "frames": [
+        [
+          139,
+          150,
+          162
+        ],
+        [
+          118,
+          119,
+          123
+        ],
+        [
+          55,
+          65,
+          83
+        ],
+        [
+          51,
+          61,
+          80
+        ]
+      ]
+    },
+    "sleeve": {
+      "id": "socket-east",
+      "rect": [
+        126,
+        93,
+        15,
+        12
+      ],
+      "frames": [
+        [
+          76,
+          75,
+          93
+        ],
+        [
+          110,
+          102,
+          110
+        ],
+        [
+          65,
+          67,
+          88
+        ],
+        [
+          60,
+          51,
+          48
+        ]
+      ]
+    },
+    "floor": {
+      "id": "socket-hood",
+      "rect": [
+        145,
+        112,
+        33,
+        20
+      ],
+      "frames": [
+        [
+          204,
+          190,
+          176
+        ],
+        [
+          169,
+          138,
+          120
+        ],
+        [
+          119,
+          97,
+          91
+        ],
+        [
+          115,
+          94,
+          88
+        ]
+      ]
+    },
+    "legs": {
+      "id": "socket-hood",
+      "rect": [
+        107,
+        121,
+        32,
+        24
+      ],
+      "frames": [
+        [
+          118,
+          114,
+          125
+        ],
+        [
+          107,
+          96,
+          101
+        ],
+        [
+          72,
+          67,
+          79
+        ],
+        [
+          68,
+          60,
+          72
+        ]
+      ]
+    },
+    "workshop": {
+      "id": "socket-hood",
+      "rect": [
+        188,
+        38,
+        42,
+        35
+      ],
+      "frames": [
+        [
+          174,
+          133,
+          100
+        ],
+        [
+          169,
+          118,
+          81
+        ],
+        [
+          144,
+          97,
+          69
+        ],
+        [
+          141,
+          95,
+          68
+        ]
+      ]
+    },
+    "paint": {
+      "id": "socket-hood",
+      "rect": [
+        139,
+        20,
+        19,
+        17
+      ],
+      "frames": [
+        [
+          224,
+          139,
+          89
+        ],
+        [
+          222,
+          128,
+          78
+        ],
+        [
+          210,
+          115,
+          71
+        ],
+        [
+          209,
+          114,
+          70
+        ]
+      ]
+    },
+    "drain": {
+      "id": "socket-hood-time",
+      "rect": [
+        239,
+        221,
+        34,
+        15
+      ],
+      "frames": [
+        [
+          118,
+          96,
+          90
+        ],
+        [
+          174,
+          142,
+          123
+        ],
+        [
+          118,
+          96,
+          90
+        ]
+      ]
+    },
+    "wall": {
+      "id": "socket-hood-time",
+      "rect": [
+        296,
+        132,
+        33,
+        39
+      ],
+      "frames": [
+        [
+          144,
+          100,
+          70
+        ],
+        [
+          167,
+          120,
+          81
+        ],
+        [
+          144,
+          100,
+          70
+        ]
+      ]
+    },
+    "van": {
+      "id": "socket-hood-time",
+      "rect": [
+        221,
+        129,
+        21,
+        23
+      ],
+      "frames": [
+        [
+          178,
+          92,
+          63
+        ],
+        [
+          193,
+          104,
+          69
+        ],
+        [
+          178,
+          92,
+          63
+        ]
+      ]
+    },
+    "control": {
+      "id": "socket-hood-time",
+      "rect": [
+        49,
+        144,
+        49,
+        29
+      ],
+      "frames": [
+        [
+          80,
+          75,
+          79
+        ],
+        [
+          80,
+          75,
+          79
+        ],
+        [
+          80,
+          75,
+          79
+        ]
+      ]
+    }
+  }
+}

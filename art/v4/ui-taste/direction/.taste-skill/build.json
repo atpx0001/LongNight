@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "gaming",
+ "category": "车库长夜 · 2–4 人合作生存",
+ "primary": "创建房间",
+ "rounds": 3,
+ "start": "2026-12-16T05:58:21.443Z",
+ "by": "gate.mjs --start"
+}

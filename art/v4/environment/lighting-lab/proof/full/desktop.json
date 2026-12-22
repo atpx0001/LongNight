@@ -1,0 +1,403 @@
+{
+  "version": "Chrome/159.0.8154.59",
+  "url": "http://127.0.0.1:18104/?demo=1",
+  "report": [
+    [
+      "L",
+      45
+    ],
+    [
+      "L",
+      45
+    ],
+    {
+      "name": "street",
+      "clip": {
+        "x": 745,
+        "y": 178,
+        "width": 628,
+        "height": 433,
+        "scale": 1
+      },
+      "look": null
+    },
+    [
+      "L",
+      45
+    ],
+    [
+      "L",
+      45
+    ],
+    {
+      "name": "pharmacy-front",
+      "clip": {
+        "x": 378,
+        "y": 230,
+        "width": 462,
+        "height": 457,
+        "scale": 1
+      },
+      "look": [
+        500,
+        461
+      ]
+    },
+    [
+      "D",
+      655
+    ],
+    [
+      "SD",
+      960
+    ],
+    [
+      "L",
+      45
+    ],
+    [
+      "L",
+      45
+    ],
+    {
+      "name": "docks",
+      "clip": {
+        "x": 560,
+        "y": 34,
+        "width": 586,
+        "height": 438,
+        "scale": 1
+      },
+      "look": [
+        816,
+        226
+      ]
+    },
+    [
+      "A",
+      3250
+    ],
+    [
+      "L",
+      45
+    ],
+    [
+      "L",
+      45
+    ],
+    {
+      "name": "shop",
+      "clip": {
+        "x": 657,
+        "y": 7,
+        "width": 560,
+        "height": 426,
+        "scale": 1
+      },
+      "look": [
+        846,
+        208
+      ]
+    },
+    [
+      "L",
+      45
+    ],
+    [
+      "L",
+      45
+    ],
+    {
+      "name": "shop-844",
+      "clip": {
+        "x": 288,
+        "y": 0,
+        "width": 312,
+        "height": 254,
+        "scale": 1
+      },
+      "look": [
+        440,
+        111
+      ]
+    },
+    [
+      "A",
+      933
+    ],
+    [
+      "WA",
+      2235
+    ],
+    [
+      "W",
+      1252
+    ],
+    [
+      "L",
+      45
+    ],
+    [
+      "L",
+      45
+    ],
+    {
+      "name": "north",
+      "clip": {
+        "x": 555,
+        "y": 0,
+        "width": 661,
+        "height": 465,
+        "scale": 1
+      },
+      "look": [
+        838,
+        246
+      ]
+    },
+    [
+      "W",
+      701
+    ],
+    [
+      "WA",
+      105
+    ],
+    [
+      "L",
+      45
+    ],
+    [
+      "L",
+      45
+    ],
+    {
+      "name": "bay",
+      "clip": {
+        "x": 497,
+        "y": 46,
+        "width": 529,
+        "height": 400,
+        "scale": 1
+      },
+      "look": [
+        683,
+        212
+      ]
+    },
+    [
+      "WA",
+      992
+    ],
+    [
+      "L",
+      45
+    ],
+    [
+      "L",
+      45
+    ],
+    {
+      "name": "shutter",
+      "clip": {
+        "x": 568,
+        "y": 156,
+        "width": 425,
+        "height": 345,
+        "scale": 1
+      },
+      "look": [
+        683,
+        344
+      ]
+    },
+    [
+      "S",
+      301
+    ],
+    [
+      "SA",
+      1268
+    ],
+    [
+      "L",
+      45
+    ],
+    [
+      "L",
+      45
+    ],
+    {
+      "name": "pharmacy",
+      "clip": {
+        "x": 494,
+        "y": 75,
+        "width": 532,
+        "height": 447,
+        "scale": 1
+      },
+      "look": [
+        635,
+        231
+      ]
+    },
+    [
+      "L",
+      45
+    ],
+    [
+      "L",
+      45
+    ],
+    {
+      "name": "pharmacy-844",
+      "clip": {
+        "x": 256,
+        "y": 30,
+        "width": 290,
+        "height": 248,
+        "scale": 1
+      },
+      "look": [
+        330,
+        120
+      ]
+    },
+    [
+      "SD",
+      23000
+    ],
+    [
+      "D",
+      2500
+    ],
+    [
+      "SD",
+      2780
+    ],
+    [
+      "L",
+      45
+    ],
+    [
+      "L",
+      45
+    ],
+    {
+      "name": "outer-east",
+      "clip": {
+        "x": 480,
+        "y": 0,
+        "width": 754,
+        "height": 508,
+        "scale": 1
+      },
+      "look": [
+        884,
+        185
+      ]
+    }
+  ],
+  "errors": [],
+  "bytes": 1949891,
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Version 26.6.2 (Build 25G83))",
+  "captions": [
+    "Canvas 2D",
+    "WebGL2"
+  ],
+  "environment": [
+    "ammo-crate-material.png",
+    "ammo-crate-normal.png",
+    "asphalt-material.png",
+    "asphalt-normal.png",
+    "commander-ammo-material.png",
+    "commander-ammo-normal.png",
+    "commander-supplies-material.png",
+    "commander-supplies-normal.png",
+    "concrete-material.png",
+    "concrete-normal.png",
+    "curbs-material.png",
+    "curbs-normal.png",
+    "east-passage-material.png",
+    "east-passage-normal.png",
+    "engineer-device-material.png",
+    "engineer-device-normal.png",
+    "garage-east-north-albedo.png",
+    "garage-east-north-material.png",
+    "garage-east-north-normal.png",
+    "garage-east-south-albedo.png",
+    "garage-east-south-material.png",
+    "garage-east-south-normal.png",
+    "garage-floor-material.png",
+    "garage-floor-normal.png",
+    "garage-north-albedo.png",
+    "garage-north-material.png",
+    "garage-north-normal.png",
+    "garage-south-material.png",
+    "garage-south-normal.png",
+    "medical-crate-material.png",
+    "medical-crate-normal.png",
+    "metal-roof-material.png",
+    "metal-roof-normal.png",
+    "metal-wall-material.png",
+    "metal-wall-normal.png",
+    "north-east-material.png",
+    "north-east-normal.png",
+    "north-roof-material.png",
+    "north-roof-normal.png",
+    "north-south-material.png",
+    "north-south-normal.png",
+    "pavement-material.png",
+    "pavement-normal.png",
+    "pharmacy-east-albedo.png",
+    "pharmacy-east-material.png",
+    "pharmacy-east-normal.png",
+    "pharmacy-roof-material.png",
+    "pharmacy-roof-normal.png",
+    "pharmacy-south-material.png",
+    "pharmacy-south-normal.png",
+    "repair-van-material.png",
+    "repair-van-normal.png",
+    "store-east-material.png",
+    "store-east-normal.png",
+    "store-roof-material.png",
+    "store-roof-normal.png",
+    "store-south-albedo.png",
+    "store-south-material.png",
+    "store-south-normal.png",
+    "warehouse-east-material.png",
+    "warehouse-east-normal.png",
+    "warehouse-roof-material.png",
+    "warehouse-roof-normal.png",
+    "warehouse-south-albedo.png",
+    "warehouse-south-material.png",
+    "warehouse-south-normal.png",
+    "west-shutter-closed-albedo.png",
+    "west-shutter-closed-material.png",
+    "west-shutter-closed-normal.png",
+    "west-shutter-open-material.png",
+    "west-shutter-open-normal.png"
+  ],
+  "actors": [
+    "assault-material.png",
+    "assault-normal.png",
+    "commander-material.png",
+    "commander-normal.png",
+    "engineer-material.png",
+    "engineer-normal.png",
+    "garage-night-material.png",
+    "garage-night-normal.png",
+    "gunner-material.png",
+    "gunner-normal.png",
+    "medic-material.png",
+    "medic-normal.png",
+    "sniper-material.png",
+    "sniper-normal.png",
+    "zombie_brute-material.png",
+    "zombie_brute-normal.png",
+    "zombie_common-material.png",
+    "zombie_common-normal.png",
+    "zombie_runner-material.png",
+    "zombie_runner-normal.png"
+  ]
+}

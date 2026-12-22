@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>车库长夜 · 右下操作区排版复核</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; height:100vh; gap:1px; background:#365366 }
+  section { position:relative; overflow:hidden }
+  iframe { position:absolute; bottom:0; right:0; width:100vw; height:100vh; border:0; pointer-events:none }
+  output { position:absolute; top:10%; left:7%; white-space:pre; font:600 clamp(11px,1vw,15px)/1.55 system-ui; color:#a5ffda; background:#061426ed; padding:5px 9px }
+  output[data-bad] { color:#ff9268 }
+</style>
+<body>
+<script type="module">
+/* Local QA only. Each crop is the bottom right of a full-width viewport.
+   Read current markup without running the game, opening a socket or changing player state. */
+const root = '../../../../';
+const page = await (await fetch(root+'client/index.html')).text();
+const dom = new DOMParser().parseFromString(page,'text/html');
+const markup = dom.querySelector('.actions').outerHTML;
+const results = [];
+const cases = location.hash==='#names' ? [
+  ['短昵称', 'rescue', '正在救援 白露 · 0.5/3.0 秒', 0.5],
+  ['混合昵称', 'rescue', '正在救援 白露Ranger12队 · 2.2/3.0 秒', 2.2],
+  ['救援 · 63 字节','rescue','正在救援 '+'车库东街值班员'.repeat(3)+' · 1.4/3.0 秒', 1.4],
+  ['救援 · 64 字节','rescue','正在救援 '+'W'.repeat(64)+' · 2.8/3.0 秒', 2.8],
+] : [
+  ['普通搜索', 'search', '正在搜索 弹药 · 0.6/3.0 秒 · 再按取消', 0.6],
+  ['消券搜索', 'voucher', '用券搜索 医疗 · 2.2/3.0 秒 · 再按取消', 2.2],
+  ['救援 · 63 字节','rescue','正在救援 '+'车库东街值班员'.repeat(3)+' · 1.4/3.0 秒', 1.4],
+  ['救援 · 64 字节','rescue','正在救援 '+'W'.repeat(64)+' · 2.8/3.0 秒', 2.8],
+];
+for (const [title, mode, label, elapsed] of cases) {
+  const tile = document.body.appendChild(document.createElement('section'));
+  const frame = tile.appendChild(document.createElement('iframe'));
+  const out = tile.appendChild(document.createElement('output'));
+  out.textContent=title;
+  frame.title=title;
+  frame.srcdoc = `<!doctype html>
+  <html lang="zh-CN" data-ui="taste" class="hud-atlas-ready"><meta charset="utf-8">
+  <link rel="stylesheet" href="../../../../client/styles.css">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="../marks/marks.css">
+  <link rel="stylesheet" href="../../../../design/ui-taste/preview.css">
+  <main id="viewport" class="viewport"><div id="stage" class="stage">
+    <img id="scene" src="../../../../design/ui-taste/baseline/1624/battle-world.png" alt="">
+    <section id="game" class="game">
+    <div id="team-supplies" hidden><span id="team-voucher-count"></span></div>${markup}</section>
+  </div></main>
+  <script type="module">
+    import {fitStage,element} from '../../../../client/dist/view.js';
+    import {SupportHud} from '../../../../client/dist/support-hud.js';
+    fitStage();
+    const mode = '${mode}';
+    new SupportHud(()=>{},()=>{}).show([
+      {id:'commander_ammo_crate', icon:'ammo_crate', name:'呼叫弹药箱', state:'ready', enabled:true, detail:'可用 · 余 4'},
+      {id:'commander_supply_crate',icon:'supply_crate', name:'呼叫战地物资箱', state:'ready', enabled:true, detail:'可用 · 余 3'}
+    ]);
+    for (const id of ['interact-button','look-button','fire-button','rescue-panel']) {
+      element(id).hidden=false;
+      element(id).disabled=false;
+    }
+    element('interact-button').dataset.uiAction=mode==='rescue'?'rescue':'cancel';
+    element('interact-label').textContent=mode==='rescue'?'救援':'取消';
+    element('rescue-panel').dataset.mode=mode;
+    element('rescue-label').textContent=${JSON.stringify(label)};
+    const bar = element('rescue-progress'); bar.max=3000; bar.value=${elapsed*1000};
+    await document.fonts.ready;
+    requestAnimationFrame(()=>parent.measure(frameElement));
+  <\/script></html>`;
+}
+window.measure = frame => {
+  const doc=frame.contentDocument;
+  const rect=sel=>doc.querySelector(sel).getBoundingClientRect();
+  const label=doc.querySelector('#rescue-label'), message=label.textContent;
+  const controls=[...doc.querySelectorAll('.actions button')].map(b=>{
+    const r=b.getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(Math.round);
+  });
+  const lines=new Map();
+  for(let i=0;i<message.length;i++){
+    const range=doc.createRange();
+    range.setStart(label.firstChild,i); range.setEnd(label.firstChild,i+1);
+    const y=Math.round(range.getBoundingClientRect().top);
+    lines.set(y,(lines.get(y)||'')+message[i]);
+  }
+  const rows=[...lines.values()].map(line=>line.trim()).filter(Boolean);
+  const panel=rect('.rescue-panel'), progress=rect('progress');
+  const gap= Math.round(panel.left-rect('.support-actions').right);
+  const ok=gap>=7 && panel.bottom<rect('#fire-button').top && progress.width>100 &&
+    rect('p').bottom<=progress.top && label.scrollWidth<=label.clientWidth+1 &&
+    (!message.includes('再按取消') || rows.some(s=>s.includes('再按取消'))) && rows.at(-1).length>1 &&
+    (!results.length || JSON.stringify(controls)===JSON.stringify(results[0].controls));
+  results.push({title:frame.title,rows,controls,gap,ok});
+  const legend=frame.nextElementSibling;
+  legend.toggleAttribute('data-bad',!ok);
+  legend.textContent=frame.title+'\n'+(ok?'通过':'复查')+' · 间距 '+gap+' px';
+  if(results.length===cases.length) console.table(results);
+};
+</script>
+</body></html>

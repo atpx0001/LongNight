@@ -1,0 +1,183 @@
+{
+  "url": "http://127.0.0.1:18104/",
+  "chrome": "159.0.8154.59",
+  "initial": "webgl2",
+  "cover": [
+    {
+      "t": 0.05,
+      "medic": {
+        "meanDelta": 0.11,
+        "above2": 0,
+        "white": 0,
+        "area": 1470
+      },
+      "engineer": {
+        "meanDelta": 4.435,
+        "above2": 5808,
+        "white": 0,
+        "area": 10800
+      },
+      "scarf": {
+        "meanDelta": 26.952,
+        "above2": 1484,
+        "white": 0,
+        "area": 1600
+      },
+      "cheek": {
+        "meanDelta": 25.466,
+        "above2": 696,
+        "white": 0,
+        "area": 696
+      },
+      "arm": {
+        "meanDelta": 10.618,
+        "above2": 1908,
+        "white": 0,
+        "area": 2052
+      },
+      "radio": {
+        "meanDelta": 12.079,
+        "above2": 6885,
+        "white": 1,
+        "area": 8505
+      }
+    },
+    {
+      "t": 2.48,
+      "medic": {
+        "meanDelta": 0.104,
+        "above2": 0,
+        "white": 0,
+        "area": 1470
+      },
+      "engineer": {
+        "meanDelta": 4.731,
+        "above2": 5979,
+        "white": 0,
+        "area": 10800
+      },
+      "scarf": {
+        "meanDelta": 26.256,
+        "above2": 1566,
+        "white": 0,
+        "area": 1600
+      },
+      "cheek": {
+        "meanDelta": 24.038,
+        "above2": 633,
+        "white": 0,
+        "area": 696
+      },
+      "arm": {
+        "meanDelta": 9.721,
+        "above2": 1828,
+        "white": 0,
+        "area": 2052
+      },
+      "radio": {
+        "meanDelta": 15.891,
+        "above2": 7945,
+        "white": 0,
+        "area": 8505
+      }
+    }
+  ],
+  "roster": [
+    {
+      "name": "突击手",
+      "covered": 5655,
+      "white": 0,
+      "first": "ff1d444ab26b92f3f332f687d41267066cd99244ed31f93d86e5dd864ef991ed",
+      "second": "2f5b9d76c55f36a9541c0e8ce3ec0aa0f56d70a8969446dcdfd9d659f13c9b59"
+    },
+    {
+      "name": "狙击手",
+      "covered": 7961,
+      "white": 0,
+      "first": "be77265353cde3b7a95e76389e062148e5d50fd81311cb847f0cff605f38c2d2",
+      "second": "baec1dfd33b9dfdd6309963bdd95f20843d21bf235c8bc4b311e069cd771f21b"
+    },
+    {
+      "name": "火力手",
+      "covered": 8205,
+      "white": 0,
+      "first": "da33171b78441621500c5336936d29e2ded44f4cb7267ab29222db8a440c00c5",
+      "second": "558e583ccf675a8048bcf10b56dfd968f6f7051e272ee5dbcf55ab2e086d94d9"
+    },
+    {
+      "name": "医疗兵",
+      "covered": 7194,
+      "white": 0,
+      "first": "48e9ca33bb9848bde63049519edd242cd72272a37c81afdaa262280e9b88666e",
+      "second": "1507a2bad22d7b4ab72f6e96fe6b45a7a93bd799d630ee6ad9fda05528722780"
+    },
+    {
+      "name": "工程兵",
+      "covered": 8200,
+      "white": 0,
+      "first": "3dbdfe8a170cc7f2ab7d6cb69f2e3fe3f3ec08c3a88eea2eadd562691c3021dd",
+      "second": "cd76f58a17493667e567fa6e82f9b80266d8c3f2db00eac130d0281167a8fce0"
+    },
+    {
+      "name": "指挥官",
+      "covered": 7910,
+      "white": 0,
+      "first": "6d36a0e26e7f037e2017e320149f9401b593358786e53e7b3a200c866f1c3e01",
+      "second": "028744cd720db2db32577e1d0ff8ab3965bc5fea7465e8418d784a038e8673f4"
+    },
+    {
+      "name": "普通丧尸",
+      "covered": 5682,
+      "white": 0,
+      "first": "0f01c3ca0da19e3e53294f5905cad412762fd14da74a0fb46db6e842d1a30578",
+      "second": "83312c3c6ed3bb4eb3cb691b7a569b317344dcb922190df4874e1dfd60703521"
+    },
+    {
+      "name": "疾行感染者",
+      "covered": 5468,
+      "white": 0,
+      "first": "7bea8a7ebe804d37f8b6838d5af927c0bba5dc3a4e243a9f8883b3cb59056ce1",
+      "second": "a2bb5ec79698a9d16c5ef1f2c84a2fa109efe026fd24c112c5fa32d8bd574f8d"
+    },
+    {
+      "name": "重击感染者",
+      "covered": 11118,
+      "white": 0,
+      "first": "4dc3eefdc70c3dd36ae48240e250bfdaf8b57a23596e6395a67ded7f39496930",
+      "second": "7c8fe7e3bb5826dc53bc80b09066c653e9e9c4dafe95161416694f7a37121c2f"
+    }
+  ],
+  "served": {
+    "/dist/cover.js": "5cafab838d2946d3680c464169a826904f18f661002b6d16b2ac28fba1c702eb",
+    "/dist/gallery.js": "7d5b3d64db5ad7b0c100556c3dd1fd6c0fdefbf8503d2b809acd383173827295",
+    "/dist/lighting.js": "9d37b8e080f2f96a81f96c52ceec2394f3ffebe406583aecc1fa61710180f279",
+    "/dist/cover-rig.js": "ca610e72df8c91421314b1ea7f4d515ff4f36079cf04c823e4ce82b1fb45f31d",
+    "/dist/actor-light.js": "e7a550fa3fd7fb6fa42e1ac6f220f9e19d0b192c9212bf96a4619769550e3ac4",
+    "/dist/spine-actor.js": "d9bf2696c195780317b5777fdff1fc0bb74914885e4b91903efba9c5a358c33d",
+    "/dist/surface-light.js": "e7dec55058619ae0d52a3508346408a054743644f255919f1f37002e12b3caa3",
+    "/dist/surface-shaders.js": "73ec2ac384222ba7d7af98f7be3337b771a7e9735a42ba7bc963bbb65d1fa6fb",
+    "/dist/surface-model.js": "c69146396405ae80c08aa7082b7a5b976773714291523951ac6b96103ce27d57",
+    "/art/v4/lighting-lab/actors/assault-normal.png": "7d1851fa84ff258b6b4cf20b725e22966651ebc5e54e9239ea1da0f95948eff1",
+    "/art/v4/lighting-lab/actors/assault-material.png": "57bd056c627fe2cd4bb9177061f6109599c89c5573ca332ed45008da94dc4679",
+    "/art/v4/lighting-lab/actors/sniper-normal.png": "181ac7fce7d495ecbe4bc951754c92b5013429902e7ebf289867b837b346e329",
+    "/art/v4/lighting-lab/actors/sniper-material.png": "740207b21b2e63b6cd1c410667fa487988789f30551a6a8bfa98ede14668ef02",
+    "/art/v4/lighting-lab/actors/gunner-material.png": "c05e2d3d22e9385621d4444ff7319283fd4f6ae1d4a88e7742704d9b743e40e1",
+    "/art/v4/lighting-lab/actors/gunner-normal.png": "556c10e3d448673ed139095a4142848d6696f9c28a1b7d0789067e35043669f1",
+    "/art/v4/lighting-lab/actors/medic-normal.png": "45c424a422a3bda3315904b050fda7b66f9d78c777abbe9f33a337555a6564e6",
+    "/art/v4/lighting-lab/actors/medic-material.png": "f0c2bf5a3f3196382bf51f1bf6f71665132bb9badc354eabb201f74d1279a5b3",
+    "/art/v4/lighting-lab/actors/engineer-normal.png": "639f9ec5fed09e7ae2bec9ab1a5ea3f52b98545a734def5d57d574ccc8db81f0",
+    "/art/v4/lighting-lab/actors/engineer-material.png": "6047528ecdec36ac033dc4207793e59fb1d85fa1fd13b84b89e9cb1e0d2d4288",
+    "/art/v4/lighting-lab/actors/zombie_common-normal.png": "1408a235935ae15e0ab10a43dcabdaf0d1068501d8437d9d9de079f79948bfc7",
+    "/art/v4/lighting-lab/actors/commander-normal.png": "ea138fe2086fe83f31d8ab7b23fb374c991913e49778d928b7b5ebbb1628728a",
+    "/art/v4/lighting-lab/actors/zombie_common-material.png": "8bbb8e4b1e8dd5d215560ea345ab8c56d35abcedf08145b50e9e8305b661b69c",
+    "/art/v4/lighting-lab/actors/zombie_runner-normal.png": "1ed951cbbddb053163c4a9201b05c2e913f343aea50c97dc6a3af82ef0ec30e3",
+    "/art/v4/lighting-lab/actors/commander-material.png": "d2e532d43a55dc97a224120066725e1e5b3d7b8affd1fb6c61dd3021e3530e4b",
+    "/art/v4/lighting-lab/actors/zombie_runner-material.png": "cd3c3aee2a16083d7bcc56c9870a67b70344f572b0516f8efad451f69c5874cc",
+    "/art/v4/lighting-lab/actors/zombie_brute-normal.png": "3d851c893942fca03071df83320404acc94592c7e314d2d9958d592cfe03d0db",
+    "/art/v4/lighting-lab/actors/garage-night-normal.png": "3231563115cca450b940130afed228272f12806b0d9c9d91376d55ca28037ecd",
+    "/art/v4/lighting-lab/actors/garage-night-material.png": "8cde516dc5bb99c082d21040dcd3731b281e1d38bb76471de0930072ebda6a2a",
+    "/art/v4/lighting-lab/actors/zombie_brute-material.png": "e7f1bf861ab48851fc9dfd468b817c3602c1864cd805eaf225bc0f0133d72fbd"
+  },
+  "errors": [],
+  "failed": []
+}

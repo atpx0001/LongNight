@@ -1,0 +1,802 @@
+{
+  "totals": {
+    "files": 71,
+    "bytes": 1949891,
+    "rgbaBytes": 26813232
+  },
+  "coverage": 1601482,
+  "pixels": 3198735,
+  "tests": {
+    "repair-van": {
+      "maxNormalError": 0.01214,
+      "highGloss": 7973,
+      "emissionAtLeast191": 0
+    },
+    "garage-north": {
+      "maxNormalError": 0.010086,
+      "highGloss": 10237,
+      "emissionAtLeast191": 258
+    },
+    "garage-floor": {
+      "maxNormalError": 0.004701,
+      "highGloss": 4172,
+      "emissionAtLeast191": 0
+    },
+    "garage-east-north": {
+      "maxNormalError": 0.009134,
+      "highGloss": 3389,
+      "emissionAtLeast191": 194
+    },
+    "garage-east-south": {
+      "maxNormalError": 0.007905,
+      "highGloss": 2811,
+      "emissionAtLeast191": 49
+    },
+    "east-passage": {
+      "maxNormalError": 0.0041,
+      "highGloss": 1518,
+      "emissionAtLeast191": 669
+    },
+    "pharmacy-east": {
+      "maxNormalError": 0.00772,
+      "highGloss": 16610,
+      "emissionAtLeast191": 1052
+    },
+    "pharmacy-south": {
+      "maxNormalError": 0.008468,
+      "highGloss": 3863,
+      "emissionAtLeast191": 0
+    },
+    "asphalt": {
+      "maxNormalError": 0.004194,
+      "highGloss": 2784,
+      "emissionAtLeast191": 0
+    },
+    "pavement": {
+      "maxNormalError": 0.004194,
+      "highGloss": 1787,
+      "emissionAtLeast191": 0
+    },
+    "garage-south": {
+      "maxNormalError": 0.008343,
+      "highGloss": 10269,
+      "emissionAtLeast191": 299
+    },
+    "west-shutter-closed": {
+      "maxNormalError": 0.008366,
+      "highGloss": 5308,
+      "emissionAtLeast191": 744
+    },
+    "west-shutter-open": {
+      "maxNormalError": 0.008366,
+      "highGloss": 72,
+      "emissionAtLeast191": 744
+    },
+    "metal-wall": {
+      "maxNormalError": 0.007197,
+      "highGloss": 1872,
+      "emissionAtLeast191": 0
+    },
+    "concrete": {
+      "maxNormalError": 0.006344,
+      "highGloss": 1266,
+      "emissionAtLeast191": 0
+    },
+    "metal-roof": {
+      "maxNormalError": 0.005658,
+      "highGloss": 682,
+      "emissionAtLeast191": 0
+    },
+    "ammo-crate": {
+      "maxNormalError": 0.004701,
+      "highGloss": 112,
+      "emissionAtLeast191": 0
+    },
+    "medical-crate": {
+      "maxNormalError": 0.004701,
+      "highGloss": 114,
+      "emissionAtLeast191": 0
+    },
+    "commander-ammo": {
+      "maxNormalError": 0.004701,
+      "highGloss": 376,
+      "emissionAtLeast191": 478
+    },
+    "commander-supplies": {
+      "maxNormalError": 0.004701,
+      "highGloss": 286,
+      "emissionAtLeast191": 475
+    },
+    "engineer-device": {
+      "maxNormalError": 0.004701,
+      "highGloss": 162,
+      "emissionAtLeast191": 266
+    },
+    "store-south": {
+      "maxNormalError": 0.007843,
+      "highGloss": 5154,
+      "emissionAtLeast191": 1547
+    },
+    "store-east": {
+      "maxNormalError": 0.008151,
+      "highGloss": 1271,
+      "emissionAtLeast191": 0
+    },
+    "north-south": {
+      "maxNormalError": 0.00852,
+      "highGloss": 15604,
+      "emissionAtLeast191": 1300
+    },
+    "north-east": {
+      "maxNormalError": 0.00852,
+      "highGloss": 4662,
+      "emissionAtLeast191": 0
+    },
+    "warehouse-south": {
+      "maxNormalError": 0.007443,
+      "highGloss": 9071,
+      "emissionAtLeast191": 482
+    },
+    "warehouse-east": {
+      "maxNormalError": 0.008151,
+      "highGloss": 2359,
+      "emissionAtLeast191": 0
+    },
+    "store-roof": {
+      "maxNormalError": 0.011711,
+      "highGloss": 7021,
+      "emissionAtLeast191": 0
+    },
+    "warehouse-roof": {
+      "maxNormalError": 0.01162,
+      "highGloss": 6308,
+      "emissionAtLeast191": 0
+    },
+    "north-roof": {
+      "maxNormalError": 0.011558,
+      "highGloss": 10575,
+      "emissionAtLeast191": 0
+    },
+    "pharmacy-roof": {
+      "maxNormalError": 0.010884,
+      "highGloss": 3912,
+      "emissionAtLeast191": 0
+    },
+    "curbs": {
+      "maxNormalError": 0.008093,
+      "highGloss": 33205,
+      "emissionAtLeast191": 0
+    }
+  },
+  "probes": {
+    "windscreen": {
+      "id": "repair-van",
+      "x": 124,
+      "y": 103,
+      "n": [
+        190,
+        148,
+        237,
+        255
+      ],
+      "m": [
+        44,
+        183,
+        0,
+        255
+      ]
+    },
+    "hood": {
+      "id": "repair-van",
+      "x": 146,
+      "y": 127,
+      "n": [
+        177,
+        156,
+        242,
+        255
+      ],
+      "m": [
+        91,
+        124,
+        0,
+        255
+      ]
+    },
+    "tyre": {
+      "id": "repair-van",
+      "x": 46,
+      "y": 128,
+      "n": [
+        38,
+        97,
+        213,
+        255
+      ],
+      "m": [
+        224,
+        10,
+        0,
+        255
+      ]
+    },
+    "pendant": {
+      "id": "garage-north",
+      "x": 453,
+      "y": 36,
+      "n": [
+        131,
+        64,
+        238,
+        255
+      ],
+      "m": [
+        64,
+        61,
+        232,
+        255
+      ]
+    },
+    "east pendant": {
+      "id": "garage-east-north",
+      "x": 63,
+      "y": 36,
+      "n": [
+        131,
+        64,
+        238,
+        255
+      ],
+      "m": [
+        64,
+        61,
+        232,
+        255
+      ]
+    },
+    "wall lamp": {
+      "id": "garage-east-south",
+      "x": 67,
+      "y": 25,
+      "n": [
+        131,
+        64,
+        238,
+        255
+      ],
+      "m": [
+        64,
+        61,
+        232,
+        255
+      ]
+    },
+    "cross": {
+      "id": "pharmacy-east",
+      "x": 98,
+      "y": 29,
+      "n": [
+        119,
+        125,
+        255,
+        255
+      ],
+      "m": [
+        48,
+        18,
+        255,
+        255
+      ]
+    },
+    "door": {
+      "id": "pharmacy-east",
+      "x": 87,
+      "y": 127,
+      "n": [
+        107,
+        138,
+        253,
+        255
+      ],
+      "m": [
+        69,
+        119,
+        0,
+        255
+      ]
+    },
+    "strip": {
+      "id": "east-passage",
+      "x": 102,
+      "y": 12,
+      "n": [
+        128,
+        117,
+        255,
+        255
+      ],
+      "m": [
+        48,
+        18,
+        255,
+        255
+      ]
+    },
+    "aperture": {
+      "id": "east-passage",
+      "x": 104,
+      "y": 100,
+      "n": [
+        128,
+        128,
+        255,
+        0
+      ],
+      "m": [
+        236,
+        8,
+        0,
+        0
+      ]
+    },
+    "dry": {
+      "id": "garage-floor",
+      "x": 166,
+      "y": 190,
+      "n": [
+        124,
+        131,
+        255,
+        255
+      ],
+      "m": [
+        212,
+        17,
+        0,
+        255
+      ]
+    },
+    "damp": {
+      "id": "garage-floor",
+      "x": 294,
+      "y": 68,
+      "n": [
+        128,
+        128,
+        255,
+        255
+      ],
+      "m": [
+        102,
+        93,
+        0,
+        255
+      ]
+    },
+    "warehouse-left": {
+      "id": "warehouse-south",
+      "x": 88,
+      "y": 44,
+      "n": [
+        129,
+        67,
+        240,
+        255
+      ],
+      "m": [
+        56,
+        66,
+        187,
+        255
+      ]
+    },
+    "warehouse-right": {
+      "id": "warehouse-south",
+      "x": 241,
+      "y": 43,
+      "n": [
+        129,
+        67,
+        240,
+        255
+      ],
+      "m": [
+        56,
+        66,
+        255,
+        255
+      ]
+    },
+    "store-lamp": {
+      "id": "store-south",
+      "x": 8,
+      "y": 64,
+      "n": [
+        129,
+        67,
+        240,
+        255
+      ],
+      "m": [
+        56,
+        66,
+        255,
+        255
+      ]
+    },
+    "canvas": {
+      "id": "store-south",
+      "x": 92,
+      "y": 49,
+      "n": [
+        94,
+        204,
+        224,
+        255
+      ],
+      "m": [
+        211,
+        19,
+        0,
+        255
+      ]
+    },
+    "glass": {
+      "id": "store-south",
+      "x": 177,
+      "y": 99,
+      "n": [
+        131,
+        141,
+        254,
+        255
+      ],
+      "m": [
+        62,
+        171,
+        217,
+        255
+      ]
+    },
+    "high-window": {
+      "id": "north-south",
+      "x": 341,
+      "y": 37,
+      "n": [
+        131,
+        139,
+        254,
+        255
+      ],
+      "m": [
+        57,
+        174,
+        212,
+        255
+      ]
+    },
+    "bay-window": {
+      "id": "garage-south",
+      "x": 219,
+      "y": 22,
+      "n": [
+        131,
+        137,
+        255,
+        255
+      ],
+      "m": [
+        62,
+        171,
+        192,
+        255
+      ]
+    },
+    "open-strip": {
+      "id": "west-shutter-open",
+      "x": 108,
+      "y": 12,
+      "n": [
+        128,
+        125,
+        255,
+        255
+      ],
+      "m": [
+        48,
+        18,
+        255,
+        255
+      ]
+    },
+    "closed-strip": {
+      "id": "west-shutter-closed",
+      "x": 108,
+      "y": 12,
+      "n": [
+        128,
+        125,
+        255,
+        255
+      ],
+      "m": [
+        48,
+        18,
+        255,
+        255
+      ]
+    },
+    "open-bay": {
+      "id": "west-shutter-open",
+      "x": 106,
+      "y": 110,
+      "n": [
+        128,
+        128,
+        255,
+        0
+      ],
+      "m": [
+        236,
+        8,
+        0,
+        0
+      ]
+    },
+    "closed-bay": {
+      "id": "west-shutter-closed",
+      "x": 106,
+      "y": 110,
+      "n": [
+        128,
+        119,
+        255,
+        255
+      ],
+      "m": [
+        145,
+        87,
+        0,
+        255
+      ]
+    },
+    "sheet": {
+      "id": "warehouse-roof",
+      "x": 235,
+      "y": 86,
+      "n": [
+        115,
+        236,
+        192,
+        255
+      ],
+      "m": [
+        88,
+        153,
+        0,
+        255
+      ]
+    },
+    "unit-east": {
+      "id": "warehouse-roof",
+      "x": 263,
+      "y": 154,
+      "n": [
+        218,
+        64,
+        191,
+        255
+      ],
+      "m": [
+        136,
+        93,
+        0,
+        255
+      ]
+    },
+    "unit-south": {
+      "id": "warehouse-roof",
+      "x": 215,
+      "y": 147,
+      "n": [
+        24,
+        125,
+        202,
+        255
+      ],
+      "m": [
+        130,
+        96,
+        0,
+        255
+      ]
+    },
+    "fan": {
+      "id": "pharmacy-roof",
+      "x": 239,
+      "y": 82,
+      "n": [
+        128,
+        218,
+        218,
+        255
+      ],
+      "m": [
+        79,
+        159,
+        0,
+        255
+      ]
+    },
+    "turbine": {
+      "id": "north-roof",
+      "x": 282,
+      "y": 136,
+      "n": [
+        115,
+        149,
+        253,
+        255
+      ],
+      "m": [
+        75,
+        161,
+        0,
+        255
+      ]
+    },
+    "compressor": {
+      "id": "store-roof",
+      "x": 311,
+      "y": 141,
+      "n": [
+        128,
+        218,
+        218,
+        255
+      ],
+      "m": [
+        88,
+        153,
+        0,
+        255
+      ]
+    },
+    "threshold": {
+      "id": "curbs",
+      "x": 463,
+      "y": 179,
+      "n": [
+        172,
+        216,
+        208,
+        255
+      ],
+      "m": [
+        104,
+        132,
+        0,
+        255
+      ]
+    },
+    "seam": {
+      "id": "metal-roof",
+      "x": 1,
+      "y": 29,
+      "n": [
+        130,
+        132,
+        255,
+        255
+      ],
+      "m": [
+        90,
+        152,
+        0,
+        255
+      ]
+    },
+    "beam": {
+      "id": "metal-wall",
+      "x": 6,
+      "y": 29,
+      "n": [
+        124,
+        128,
+        255,
+        255
+      ],
+      "m": [
+        136,
+        93,
+        0,
+        255
+      ]
+    },
+    "medical": {
+      "id": "medical-crate",
+      "x": 13,
+      "y": 19,
+      "n": [
+        114,
+        90,
+        249,
+        255
+      ],
+      "m": [
+        128,
+        69,
+        98,
+        255
+      ]
+    },
+    "ammo": {
+      "id": "ammo-crate",
+      "x": 12,
+      "y": 19,
+      "n": [
+        114,
+        90,
+        249,
+        255
+      ],
+      "m": [
+        128,
+        69,
+        98,
+        255
+      ]
+    },
+    "waiting": {
+      "id": "commander-ammo",
+      "x": 27,
+      "y": 7,
+      "n": [
+        128,
+        128,
+        255,
+        255
+      ],
+      "m": [
+        73,
+        39,
+        255,
+        255
+      ]
+    },
+    "available": {
+      "id": "commander-supplies",
+      "x": 70,
+      "y": 8,
+      "n": [
+        128,
+        128,
+        255,
+        255
+      ],
+      "m": [
+        73,
+        39,
+        255,
+        255
+      ]
+    },
+    "inactive": {
+      "id": "engineer-device",
+      "x": 100,
+      "y": 15,
+      "n": [
+        128,
+        128,
+        255,
+        255
+      ],
+      "m": [
+        73,
+        39,
+        255,
+        255
+      ]
+    }
+  }
+}

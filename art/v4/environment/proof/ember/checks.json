@@ -1,0 +1,450 @@
+{
+  "pharmacy-south": {
+    "bounds": [
+      0,
+      0,
+      299,
+      176
+    ],
+    "nonempty": 53100,
+    "lumaP10_P50_P90": [
+      20,
+      47,
+      89
+    ],
+    "bytes": 100672,
+    "sha256": "446e541d1cd0f1f49ae47fc4fa50503289be3826e491a78a33495036f338ae22"
+  },
+  "pharmacy-east": {
+    "bounds": [
+      0,
+      0,
+      262,
+      176
+    ],
+    "nonempty": 46551,
+    "lumaP10_P50_P90": [
+      35,
+      79,
+      169
+    ],
+    "bytes": 101998,
+    "sha256": "b7b3dd1206bebec42128ee24d19d451e01256b6ee72e7b6e81c8b864c511c518"
+  },
+  "pharmacy-roof": {
+    "bounds": [
+      0,
+      0,
+      397,
+      280
+    ],
+    "nonempty": 56354,
+    "lumaP10_P50_P90": [
+      21,
+      51,
+      116
+    ],
+    "bytes": 147431,
+    "sha256": "c5bf0528644e3a8b7d94ad5bb6ac7598f51f8025d40f98ed67dfbf278f326dc1"
+  },
+  "warehouse-south": {
+    "bounds": [
+      0,
+      0,
+      337,
+      176
+    ],
+    "nonempty": 59826,
+    "lumaP10_P50_P90": [
+      39,
+      74,
+      137
+    ],
+    "bytes": 120448,
+    "sha256": "db3da15b8e82b6856c9d70323c5c8078efd023340f7b870465d4a11ad48c11b8"
+  },
+  "warehouse-east": {
+    "bounds": [
+      0,
+      0,
+      274,
+      176
+    ],
+    "nonempty": 48675,
+    "lumaP10_P50_P90": [
+      21,
+      48,
+      76
+    ],
+    "bytes": 87425,
+    "sha256": "339bdec1640c7e92b4cd79d4ee055e9a2c93efe319e3373e04d5790aaab78149"
+  },
+  "warehouse-roof": {
+    "bounds": [
+      0,
+      0,
+      432,
+      305
+    ],
+    "nonempty": 66312,
+    "lumaP10_P50_P90": [
+      27,
+      49,
+      104
+    ],
+    "bytes": 166837,
+    "sha256": "a47d4906d23fcd6ae0568b0d0c6190827103605c6064a0c25b40831a7be786f4"
+  },
+  "store-south": {
+    "bounds": [
+      0,
+      0,
+      312,
+      176
+    ],
+    "nonempty": 55401,
+    "lumaP10_P50_P90": [
+      38,
+      82,
+      166
+    ],
+    "bytes": 114124,
+    "sha256": "c3520a8d6a530295bd5cb1b01db0628cb1e47f3823cbb750e48f57030538913b"
+  },
+  "store-east": {
+    "bounds": [
+      0,
+      0,
+      318,
+      176
+    ],
+    "nonempty": 56463,
+    "lumaP10_P50_P90": [
+      23,
+      54,
+      92
+    ],
+    "bytes": 108717,
+    "sha256": "a059b13dca9b7b9f853e68a53bac41165658d3f7b4674c864d0c0b11516db642"
+  },
+  "store-roof": {
+    "bounds": [
+      0,
+      0,
+      445,
+      315
+    ],
+    "nonempty": 71250,
+    "lumaP10_P50_P90": [
+      28,
+      52,
+      110
+    ],
+    "bytes": 174036,
+    "sha256": "32ba1a9bb3b2571fcf1be9871b6214a0442a0c40b453e39b8c735bc1aaf21ffa"
+  },
+  "north-south": {
+    "bounds": [
+      0,
+      0,
+      462,
+      176
+    ],
+    "nonempty": 81951,
+    "lumaP10_P50_P90": [
+      24,
+      48,
+      107
+    ],
+    "bytes": 141405,
+    "sha256": "059580f023b2e9db702574b0df0ad0c10da6ec372ac6cfcd57e261e6ee801e31"
+  },
+  "north-east": {
+    "bounds": [
+      0,
+      0,
+      293,
+      176
+    ],
+    "nonempty": 52038,
+    "lumaP10_P50_P90": [
+      28,
+      59,
+      94
+    ],
+    "bytes": 97274,
+    "sha256": "d662c585d9a0ca19700094b24a68e2a536e0545de9408181039cce7ecb8181f6"
+  },
+  "north-roof": {
+    "bounds": [
+      0,
+      0,
+      534,
+      377
+    ],
+    "nonempty": 97074,
+    "lumaP10_P50_P90": [
+      30,
+      50,
+      102
+    ],
+    "bytes": 240649,
+    "sha256": "fcaab6795450bc85b591640f1a54431d391d6fc6ea30a0cd2a91a2db481b84dd"
+  },
+  "repair-van": {
+    "bounds": [
+      22,
+      19,
+      168,
+      173
+    ],
+    "nonempty": 13923,
+    "lumaP10_P50_P90": [
+      22,
+      56,
+      110
+    ],
+    "bytes": 42621,
+    "sha256": "0142b1e359f168b631fca9f4851bb8a151fce4090a91a01ff43bb936d6f7d9cd"
+  },
+  "repair-van-shadow": {
+    "bounds": [
+      17,
+      91,
+      168,
+      184
+    ],
+    "nonempty": 8172,
+    "lumaP10_P50_P90": [
+      10,
+      10,
+      10
+    ],
+    "bytes": 4820,
+    "sha256": "05d98714fecef31920067af5f8263dff38b7868fee6b71ec68166c77d3f75351"
+  },
+  "garage-north": {
+    "bounds": [
+      0,
+      0,
+      599,
+      125
+    ],
+    "nonempty": 75600,
+    "lumaP10_P50_P90": [
+      15,
+      43,
+      100
+    ],
+    "bytes": 161878,
+    "sha256": "be3452835c10cc5bb7f443ad130861ef81d5c5ca38bfe9c291bb0dd02d341ec3"
+  },
+  "garage-south": {
+    "bounds": [
+      0,
+      0,
+      599,
+      125
+    ],
+    "nonempty": 75600,
+    "lumaP10_P50_P90": [
+      19,
+      47,
+      87
+    ],
+    "bytes": 157973,
+    "sha256": "385d2da56fcae96027ae2397f5b2fa75ea18a9cbe781c53680ee3839cf98f4e9"
+  },
+  "garage-east-north": {
+    "bounds": [
+      0,
+      0,
+      119,
+      125
+    ],
+    "nonempty": 15120,
+    "lumaP10_P50_P90": [
+      17,
+      56,
+      128
+    ],
+    "bytes": 32951,
+    "sha256": "02ccb8fc7a5b1b0cbaf95037f6304cc405312e0ef41baac4b84635dc091a8028"
+  },
+  "garage-east-south": {
+    "bounds": [
+      0,
+      0,
+      113,
+      125
+    ],
+    "nonempty": 14364,
+    "lumaP10_P50_P90": [
+      24,
+      58,
+      114
+    ],
+    "bytes": 31058,
+    "sha256": "347b3a1e6f30a5a4c8529aa9bd8056727c5b6980f1daf05bc48c833f62a13e00"
+  },
+  "east-passage": {
+    "bounds": [
+      0,
+      0,
+      207,
+      167
+    ],
+    "nonempty": 9774,
+    "lumaP10_P50_P90": [
+      26,
+      64,
+      140
+    ],
+    "bytes": 24997,
+    "sha256": "651fc096919ef797b53ea5d0a03cbff8f346a7bac5d51a731a57336979e40562"
+  },
+  "west-shutter-closed": {
+    "bounds": [
+      0,
+      0,
+      231,
+      167
+    ],
+    "nonempty": 38976,
+    "lumaP10_P50_P90": [
+      23,
+      59,
+      107
+    ],
+    "bytes": 88382,
+    "sha256": "fdbb3a8e022f87aeadcddba3c139a9c27b0da7524fa1a06a837f99e493f76c36"
+  },
+  "west-shutter-open": {
+    "bounds": [
+      0,
+      0,
+      231,
+      167
+    ],
+    "nonempty": 11798,
+    "lumaP10_P50_P90": [
+      20,
+      61,
+      136
+    ],
+    "bytes": 29088,
+    "sha256": "e48b187f8037d0e885ed5373edafd1f65476444f5fa443c32f450d906bb592de"
+  },
+  "pavement": {
+    "bounds": [
+      0,
+      0,
+      383,
+      383
+    ],
+    "nonempty": 147456,
+    "lumaP10_P50_P90": [
+      40,
+      45,
+      54
+    ],
+    "bytes": 170522,
+    "sha256": "5ec1aa84a57bd25699d53128bc4dbfc57b72ad3b462bf8a9681b82f2820de1fc"
+  },
+  "asphalt": {
+    "bounds": [
+      0,
+      0,
+      383,
+      383
+    ],
+    "nonempty": 147456,
+    "lumaP10_P50_P90": [
+      27,
+      32,
+      41
+    ],
+    "bytes": 161886,
+    "sha256": "9faa7954da3c07882d25fdcca0772839fec74ef5eb91822548e6dbb270c3582b"
+  },
+  "garage-floor": {
+    "bounds": [
+      0,
+      0,
+      399,
+      299
+    ],
+    "nonempty": 120000,
+    "lumaP10_P50_P90": [
+      27,
+      45,
+      55
+    ],
+    "bytes": 145235,
+    "sha256": "af62feb929f32df1b2ad9e8260118340516a2f1d685fd32377eac3cd3afd4531"
+  },
+  "wet-amber": {
+    "bounds": [
+      19,
+      7,
+      175,
+      136
+    ],
+    "nonempty": 8403,
+    "lumaP10_P50_P90": [
+      45,
+      70,
+      190
+    ],
+    "bytes": 23221,
+    "sha256": "c69e2b4043b8968370391ccaabae969c11d29a3a2d45e9b39555a8716b3e39f7"
+  },
+  "wet-mint": {
+    "bounds": [
+      14,
+      7,
+      174,
+      136
+    ],
+    "nonempty": 9441,
+    "lumaP10_P50_P90": [
+      41,
+      70,
+      201
+    ],
+    "bytes": 24947,
+    "sha256": "731bd4503c855e54956a94dd9c127d41ab08ef0c8222f4341dcd6686a2be3625"
+  },
+  "wet-sky": {
+    "bounds": [
+      3,
+      7,
+      188,
+      136
+    ],
+    "nonempty": 9982,
+    "lumaP10_P50_P90": [
+      32,
+      54,
+      106
+    ],
+    "bytes": 21040,
+    "sha256": "9956ac25538187028ebd9326b05f7e2898b1303d89940e280357e254ded730cc"
+  },
+  "curbs": {
+    "bounds": [
+      22,
+      34,
+      606,
+      1847
+    ],
+    "nonempty": 138003,
+    "lumaP10_P50_P90": [
+      12,
+      68,
+      131
+    ],
+    "bytes": 404244,
+    "sha256": "fced287ed84938bcc3bd17d097c794bcba02a73d6fa3eab51aaeac72ce275959"
+  }
+}

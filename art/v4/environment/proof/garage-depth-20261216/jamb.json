@@ -1,0 +1,128 @@
+{
+  "url": "http://127.0.0.1:18104/?demo=1",
+  "version": "Chrome/159.0.8154.59",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Version 26.6.2 (Build 25G83))",
+  "mode": "webgl2",
+  "role": "assault",
+  "viewport": [
+    1624,
+    750
+  ],
+  "clip": {
+    "x": 685,
+    "y": 247,
+    "width": 260,
+    "height": 185,
+    "scale": 1
+  },
+  "scripts": {
+    "/dist/scene.js": "87afcc933e41de542c940e21382626aa926018cb9ccc42d709c1214a6361b099",
+    "/dist/gate-frame.js": "bdb3a7fae573f610c6b0bc51bc866de1b5440aacd8f44081b6a69fbccd2fdf4a",
+    "/dist/actor-light.js": "19526d85a7b2d65fe67d5af31b32b6d3bbca50e05e9b6122aaf6d6ea4a91f9fc",
+    "/dist/scene-depth.js": "e903ccc2866ba3f8da2ace6cc3d17ee6cf173d16ae371a749f466e99545d00d7",
+    "/dist/spine-actor.js": "03128e89e0e4709c41fb2dd59d232fb9d1e0414d93d69d54aaf01f733f6c47cb",
+    "/dist/surface-shaders.js": "4afe629068488c522ceaa4a5c7af7fceabd5ab047f924706a9d9a01310d7551e"
+  },
+  "art": {
+    "/art/v4/lighting-lab/actors/assault-material.png": "d62251d73c0a183e1ada688217211e343d7a48a98a25036811a28a4113cde715",
+    "/art/v4/lighting-lab/actors/assault-normal.png": "e317eac8f77a47a90cb7e530f1443ba47052323c562f6ad1a430d967defd69be"
+  },
+  "errors": [],
+  "time": "ms from route start, [request, response, SHA256 of captured PNG]",
+  "jamb": {
+    "input": [
+      {
+        "t": 2,
+        "press": "W",
+        "release": ""
+      },
+      {
+        "t": 566,
+        "press": "A",
+        "release": ""
+      },
+      {
+        "t": 714,
+        "press": "",
+        "release": "AW"
+      },
+      {
+        "t": 943,
+        "press": "SD",
+        "release": ""
+      },
+      {
+        "t": 1141,
+        "press": "A",
+        "release": "D"
+      },
+      {
+        "t": 1397,
+        "press": "",
+        "release": "AS"
+      }
+    ],
+    "frames": [
+      [
+        342,
+        414,
+        "f3e1df06913b0d35f37f1294701e6b19f6794bd3fae80fb4fa65c27cf7b60c1b"
+      ],
+      [
+        483,
+        534,
+        "164e1cd92290c3a4f3e1d4eb28b45b32257124e60eb7f6fe273c37ec503b09a1"
+      ],
+      [
+        551,
+        602,
+        "d66d2b5dd42317552c621d54c7d8af0241a2a4fdbbf1c468f48f44e51d5c6707"
+      ],
+      [
+        612,
+        668,
+        "1029abcbc9da38899a60bfbc53d7f23eaecbe5ac8ba3caa1c24adf3d3346e113"
+      ],
+      [
+        683,
+        735,
+        "5601c65b69abd9e459411774543c562dfb92244d4f163ed33db5365cf8f0eb70"
+      ],
+      [
+        771,
+        800,
+        "5109c0d76f74e9d783cd090ea1c8147482b34281bc036a8b24b65b289efc6995"
+      ],
+      [
+        940,
+        984,
+        "77a34dc8cd26778f7b366aa43a44d56fee692e7275863ae234c1d3aa4bbd446b"
+      ],
+      [
+        1011,
+        1050,
+        "9982f0602880dcad2b8716e2b8147aff8ac0b53e87510a0a11a73599064745b7"
+      ],
+      [
+        1082,
+        1116,
+        "57c095dc9f1e574e319f1e0bc277bed8807f79206ce4792f5477d18decd97713"
+      ],
+      [
+        1150,
+        1184,
+        "bb3e549887c082a07855d4837e2c5230332d4756e6f17647485067bf3c0858ba"
+      ],
+      [
+        1257,
+        1317,
+        "a19b2bd47f0519bb96f6e454dd3cc4f0168df6d1debd5e19089bf5af2822fbb2"
+      ],
+      [
+        1480,
+        1517,
+        "e20bac3832b051b6da4e5596fa7e9863b9a63c62407f100ff2b19308b832e021"
+      ]
+    ]
+  }
+}

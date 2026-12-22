@@ -1,0 +1,686 @@
+{
+  "level": "garage-district",
+  "folder": "./art/v4/environment/ember/",
+  "groundMatrix": [
+    0.7071067811865476,
+    0.5,
+    -0.7071067811865476,
+    0.5
+  ],
+  "convention": "g0 NW, g1 NE, g2 SE, g3 SW. Wall anchor at source bottom left. Screen offsets are in 1624x750 design pixels.",
+  "textures": {
+    "pharmacy-south": {
+      "file": "pharmacy-south.png",
+      "size": [
+        300,
+        177
+      ],
+      "alpha": false,
+      "id": "pharmacy-block",
+      "layer": "south",
+      "from": 3,
+      "to": 2,
+      "worldLength": 240,
+      "height": 118,
+      "anchor": "bottom-left",
+      "repeat": false,
+      "footprint": [
+        240,
+        210
+      ]
+    },
+    "pharmacy-east": {
+      "file": "pharmacy-east.png",
+      "size": [
+        263,
+        177
+      ],
+      "alpha": false,
+      "id": "pharmacy-block",
+      "layer": "east",
+      "from": 1,
+      "to": 2,
+      "worldLength": 210,
+      "height": 118,
+      "anchor": "bottom-left",
+      "repeat": false,
+      "footprint": [
+        240,
+        210
+      ]
+    },
+    "pharmacy-roof": {
+      "file": "pharmacy-roof.png",
+      "size": [
+        398,
+        281
+      ],
+      "alpha": true,
+      "id": "pharmacy-block",
+      "layer": "roof",
+      "footprint": [
+        240,
+        210
+      ],
+      "height": 118,
+      "anchor": "top-bounds",
+      "projected": true
+    },
+    "warehouse-south": {
+      "file": "warehouse-south.png",
+      "size": [
+        338,
+        177
+      ],
+      "alpha": false,
+      "id": "warehouse",
+      "layer": "south",
+      "from": 3,
+      "to": 2,
+      "worldLength": 270,
+      "height": 118,
+      "anchor": "bottom-left",
+      "repeat": false,
+      "footprint": [
+        270,
+        220
+      ]
+    },
+    "warehouse-east": {
+      "file": "warehouse-east.png",
+      "size": [
+        275,
+        177
+      ],
+      "alpha": false,
+      "id": "warehouse",
+      "layer": "east",
+      "from": 1,
+      "to": 2,
+      "worldLength": 220,
+      "height": 118,
+      "anchor": "bottom-left",
+      "repeat": false,
+      "footprint": [
+        270,
+        220
+      ]
+    },
+    "warehouse-roof": {
+      "file": "warehouse-roof.png",
+      "size": [
+        433,
+        306
+      ],
+      "alpha": true,
+      "id": "warehouse",
+      "layer": "roof",
+      "footprint": [
+        270,
+        220
+      ],
+      "height": 118,
+      "anchor": "top-bounds",
+      "projected": true
+    },
+    "store-south": {
+      "file": "store-south.png",
+      "size": [
+        313,
+        177
+      ],
+      "alpha": false,
+      "id": "store-block",
+      "layer": "south",
+      "from": 3,
+      "to": 2,
+      "worldLength": 250,
+      "height": 118,
+      "anchor": "bottom-left",
+      "repeat": false,
+      "footprint": [
+        250,
+        255
+      ]
+    },
+    "store-east": {
+      "file": "store-east.png",
+      "size": [
+        319,
+        177
+      ],
+      "alpha": false,
+      "id": "store-block",
+      "layer": "east",
+      "from": 1,
+      "to": 2,
+      "worldLength": 255,
+      "height": 118,
+      "anchor": "bottom-left",
+      "repeat": false,
+      "footprint": [
+        250,
+        255
+      ]
+    },
+    "store-roof": {
+      "file": "store-roof.png",
+      "size": [
+        446,
+        316
+      ],
+      "alpha": true,
+      "id": "store-block",
+      "layer": "roof",
+      "footprint": [
+        250,
+        255
+      ],
+      "height": 118,
+      "anchor": "top-bounds",
+      "projected": true
+    },
+    "north-south": {
+      "file": "north-south.png",
+      "size": [
+        463,
+        177
+      ],
+      "alpha": false,
+      "id": "north-block",
+      "layer": "south",
+      "from": 3,
+      "to": 2,
+      "worldLength": 370,
+      "height": 118,
+      "anchor": "bottom-left",
+      "repeat": false,
+      "footprint": [
+        370,
+        235
+      ]
+    },
+    "north-east": {
+      "file": "north-east.png",
+      "size": [
+        294,
+        177
+      ],
+      "alpha": false,
+      "id": "north-block",
+      "layer": "east",
+      "from": 1,
+      "to": 2,
+      "worldLength": 235,
+      "height": 118,
+      "anchor": "bottom-left",
+      "repeat": false,
+      "footprint": [
+        370,
+        235
+      ]
+    },
+    "north-roof": {
+      "file": "north-roof.png",
+      "size": [
+        535,
+        378
+      ],
+      "alpha": true,
+      "id": "north-block",
+      "layer": "roof",
+      "footprint": [
+        370,
+        235
+      ],
+      "height": 118,
+      "anchor": "top-bounds",
+      "projected": true
+    },
+    "repair-van": {
+      "file": "repair-van.png",
+      "size": [
+        192,
+        208
+      ],
+      "alpha": true,
+      "id": "garage-repair-van",
+      "anchor": [
+        96,
+        140
+      ],
+      "footprint": [
+        144,
+        64
+      ],
+      "world": [
+        14416,
+        14348
+      ],
+      "projected": true,
+      "bearing": "+X",
+      "repeat": false,
+      "layer": "scenery",
+      "mask": "alpha",
+      "ground": [
+        [
+          67.72,
+          88
+        ],
+        [
+          169.54,
+          160
+        ],
+        [
+          124.28,
+          192
+        ],
+        [
+          22.46,
+          120
+        ]
+      ],
+      "wheels": [
+        {
+          "axle": "rear",
+          "side": "near",
+          "world": [
+            14376,
+            14377
+          ],
+          "pixel": [
+            47.21,
+            134.5
+          ]
+        },
+        {
+          "axle": "front",
+          "side": "near",
+          "world": [
+            14453,
+            14377
+          ],
+          "pixel": [
+            101.66,
+            173
+          ]
+        },
+        {
+          "axle": "rear",
+          "side": "far",
+          "world": [
+            14376,
+            14319
+          ],
+          "pixel": [
+            88.22,
+            105.5
+          ]
+        },
+        {
+          "axle": "front",
+          "side": "far",
+          "world": [
+            14453,
+            14319
+          ],
+          "pixel": [
+            142.67,
+            144
+          ]
+        }
+      ]
+    },
+    "repair-van-shadow": {
+      "file": "repair-van-shadow.png",
+      "size": [
+        192,
+        208
+      ],
+      "alpha": true,
+      "id": "garage-repair-van",
+      "anchor": [
+        96,
+        140
+      ],
+      "footprint": [
+        144,
+        64
+      ],
+      "world": [
+        14416,
+        14348
+      ],
+      "projected": true,
+      "bearing": "+X",
+      "repeat": false,
+      "layer": "ground-shadow",
+      "mask": false
+    },
+    "garage-north": {
+      "file": "garage-north.png",
+      "size": [
+        600,
+        126
+      ],
+      "alpha": false,
+      "id": "garage-north",
+      "layer": "south",
+      "from": 3,
+      "to": 2,
+      "worldLength": 400,
+      "height": 84,
+      "anchor": "bottom-left",
+      "repeat": false
+    },
+    "garage-south": {
+      "file": "garage-south.png",
+      "size": [
+        600,
+        126
+      ],
+      "alpha": false,
+      "id": "garage-south",
+      "layer": "south",
+      "from": 3,
+      "to": 2,
+      "worldLength": 400,
+      "height": 84,
+      "anchor": "bottom-left",
+      "repeat": false
+    },
+    "garage-east-north": {
+      "file": "garage-east-north.png",
+      "size": [
+        120,
+        126
+      ],
+      "alpha": false,
+      "id": "garage-east-north",
+      "layer": "east",
+      "from": 1,
+      "to": 2,
+      "worldLength": 80,
+      "height": 84,
+      "anchor": "bottom-left",
+      "repeat": false
+    },
+    "garage-east-south": {
+      "file": "garage-east-south.png",
+      "size": [
+        114,
+        126
+      ],
+      "alpha": false,
+      "id": "garage-east-south",
+      "layer": "east",
+      "from": 1,
+      "to": 2,
+      "worldLength": 76,
+      "height": 84,
+      "anchor": "bottom-left",
+      "repeat": false
+    },
+    "east-passage": {
+      "file": "east-passage.png",
+      "size": [
+        208,
+        168
+      ],
+      "alpha": true,
+      "id": "garage-east-passage",
+      "layer": "gate",
+      "worldLength": 104,
+      "height": 84,
+      "x": 14654,
+      "anchor": "bottom-left",
+      "mask": "alpha",
+      "aperture": [
+        17,
+        30,
+        191,
+        168
+      ]
+    },
+    "west-shutter-closed": {
+      "file": "west-shutter-closed.png",
+      "size": [
+        232,
+        168
+      ],
+      "alpha": true,
+      "id": "garage-door",
+      "layer": "gate",
+      "worldLength": 116,
+      "height": 84,
+      "x": 14274,
+      "anchor": "bottom-left",
+      "mask": "alpha",
+      "aperture": null
+    },
+    "west-shutter-open": {
+      "file": "west-shutter-open.png",
+      "size": [
+        232,
+        168
+      ],
+      "alpha": true,
+      "id": "garage-door",
+      "layer": "gate",
+      "worldLength": 116,
+      "height": 84,
+      "x": 14274,
+      "anchor": "bottom-left",
+      "mask": "alpha",
+      "aperture": [
+        18,
+        36,
+        214,
+        168
+      ]
+    },
+    "pavement": {
+      "file": "pavement.png",
+      "size": [
+        384,
+        384
+      ],
+      "alpha": false,
+      "layer": "ground",
+      "tile": [
+        384,
+        384
+      ],
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "asphalt": {
+      "file": "asphalt.png",
+      "size": [
+        384,
+        384
+      ],
+      "alpha": false,
+      "layer": "ground",
+      "tile": [
+        384,
+        384
+      ],
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "garage-floor": {
+      "file": "garage-floor.png",
+      "size": [
+        400,
+        300
+      ],
+      "alpha": false,
+      "layer": "ground",
+      "id": "garage",
+      "fit": "footprint",
+      "repeat": false
+    },
+    "wet-amber": {
+      "file": "wet-amber.png",
+      "size": [
+        192,
+        144
+      ],
+      "alpha": true,
+      "layer": "reflection",
+      "projected": true,
+      "anchor": [
+        96,
+        32
+      ],
+      "opacity": 1
+    },
+    "wet-mint": {
+      "file": "wet-mint.png",
+      "size": [
+        192,
+        144
+      ],
+      "alpha": true,
+      "layer": "reflection",
+      "projected": true,
+      "anchor": [
+        96,
+        32
+      ],
+      "opacity": 1
+    },
+    "wet-sky": {
+      "file": "wet-sky.png",
+      "size": [
+        192,
+        144
+      ],
+      "alpha": true,
+      "layer": "reflection",
+      "projected": true,
+      "anchor": [
+        96,
+        32
+      ],
+      "opacity": 0.45
+    },
+    "curbs": {
+      "file": "curbs.png",
+      "size": [
+        704,
+        1920
+      ],
+      "alpha": true,
+      "layer": "ground-detail",
+      "projected": true,
+      "anchor": [
+        352,
+        244
+      ],
+      "corner": 2,
+      "cells": [
+        {
+          "id": "garage",
+          "rect": [
+            0,
+            0,
+            704,
+            384
+          ],
+          "footprint": [
+            400,
+            300
+          ],
+          "bounds": [
+            22,
+            34,
+            606,
+            333
+          ]
+        },
+        {
+          "id": "pharmacy-block",
+          "rect": [
+            0,
+            384,
+            704,
+            384
+          ],
+          "footprint": [
+            240,
+            210
+          ],
+          "bounds": [
+            137,
+            114,
+            558,
+            360
+          ]
+        },
+        {
+          "id": "store-block",
+          "rect": [
+            0,
+            768,
+            704,
+            384
+          ],
+          "footprint": [
+            250,
+            255
+          ],
+          "bounds": [
+            123,
+            106,
+            576,
+            361
+          ]
+        },
+        {
+          "id": "warehouse",
+          "rect": [
+            0,
+            1152,
+            704,
+            384
+          ],
+          "footprint": [
+            270,
+            220
+          ],
+          "bounds": [
+            120,
+            99,
+            548,
+            340
+          ]
+        },
+        {
+          "id": "north-block",
+          "rect": [
+            0,
+            1536,
+            704,
+            384
+          ],
+          "footprint": [
+            370,
+            235
+          ],
+          "bounds": [
+            46,
+            49,
+            556,
+            311
+          ]
+        }
+      ]
+    }
+  }
+}

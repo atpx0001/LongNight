@@ -1,0 +1,136 @@
+{
+  "sheet": {
+    "file": "proof/full/curbs-before-after.png",
+    "bytes": 565945,
+    "sha256": "9b8cf440732ff2513a0c2655a7aa847f8ec769774286ec321cd39448c23b392e"
+  },
+  "sources": [
+    "stage-b/street",
+    "stage-c/street",
+    "stage-b/pharmacy",
+    "stage-c/pharmacy"
+  ],
+  "metric": "RGB8 in the two marked strips of each curb, luma .213 R + .715 G + .072 B. Sign-centre registration at the pharmacy.",
+  "warehouseWorld": "x = 14944 + [49..81,114..154,184..216], y = 14406 + [6..17] at h=1",
+  "pharmacyWorld": "x = 14774 + [5..26], y = sign.y + [31..52] at h=4",
+  "before": {
+    "warehouse": [
+      {
+        "n": 286,
+        "average": 179.8,
+        "p10": 157.6,
+        "p50": 177.4,
+        "p90": 210.6,
+        "rgb": [
+          232,
+          173,
+          92
+        ],
+        "redOrGreenOver235": 42.3
+      },
+      {
+        "n": 355,
+        "average": 118.3,
+        "p10": 54.7,
+        "p50": 120.5,
+        "p90": 161.1,
+        "rgb": [
+          161,
+          109,
+          87
+        ],
+        "redOrGreenOver235": 0.3
+      },
+      {
+        "n": 286,
+        "average": 168.2,
+        "p10": 140,
+        "p50": 169.1,
+        "p90": 199,
+        "rgb": [
+          225,
+          160,
+          85
+        ],
+        "redOrGreenOver235": 1.4
+      }
+    ],
+    "pharmacy": {
+      "n": 349,
+      "average": 188.9,
+      "p10": 106.5,
+      "p50": 206.3,
+      "p90": 220.2,
+      "rgb": [
+        81,
+        219,
+        205
+      ],
+      "redOrGreenOver235": 66.2
+    },
+    "sign": [
+      777.65,
+      252.48
+    ]
+  },
+  "after": {
+    "warehouse": [
+      {
+        "n": 286,
+        "average": 134.8,
+        "p10": 111.8,
+        "p50": 130.6,
+        "p90": 167.7,
+        "rgb": [
+          191,
+          124,
+          76
+        ],
+        "redOrGreenOver235": 1
+      },
+      {
+        "n": 355,
+        "average": 71.8,
+        "p10": 59.8,
+        "p50": 73.5,
+        "p90": 84.1,
+        "rgb": [
+          87,
+          68,
+          66
+        ],
+        "redOrGreenOver235": 0
+      },
+      {
+        "n": 286,
+        "average": 128.9,
+        "p10": 102.3,
+        "p50": 130.8,
+        "p90": 159.1,
+        "rgb": [
+          180,
+          119,
+          73
+        ],
+        "redOrGreenOver235": 0
+      }
+    ],
+    "pharmacy": {
+      "n": 349,
+      "average": 164.1,
+      "p10": 109,
+      "p50": 170.7,
+      "p90": 198.6,
+      "rgb": [
+        65,
+        194,
+        166
+      ],
+      "redOrGreenOver235": 8.3
+    },
+    "sign": [
+      782.41,
+      244.58
+    ]
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "materialAgreement": {
+    "probes": 42,
+    "source": "coverage/map.json",
+    "bound": [
+      "ammo-crate",
+      "asphalt",
+      "commander-ammo",
+      "commander-supplies",
+      "concrete",
+      "curbs",
+      "east-passage",
+      "engineer-device",
+      "garage-east-north",
+      "garage-east-south",
+      "garage-floor",
+      "garage-north",
+      "garage-south",
+      "medical-crate",
+      "metal-roof",
+      "metal-wall",
+      "north-east",
+      "north-roof",
+      "north-south",
+      "pavement",
+      "pharmacy-east",
+      "pharmacy-roof",
+      "pharmacy-south",
+      "repair-van",
+      "store-east",
+      "store-roof",
+      "store-south",
+      "warehouse-east",
+      "warehouse-roof",
+      "warehouse-south",
+      "west-shutter-closed",
+      "west-shutter-open"
+    ],
+    "filesWithMatchingSHA256": 71
+  },
+  "camera": "desktop Chrome, client/evidence/district-light-20261215",
+  "fog": {
+    "source": "comparison/webgl2-{1624,844}-{east,turn}.png",
+    "value": "sum of RGB behind fog / sum of RGB in sight, fixed static locations",
+    "samples": {
+      "844": {
+        "shutter": {
+          "rect": [
+            599,
+            222,
+            22,
+            11
+          ],
+          "reference": "east",
+          "ratio": 0.4975
+        },
+        "leftLamp": {
+          "rect": [
+            577,
+            176,
+            12,
+            8
+          ],
+          "reference": "east",
+          "ratio": 0.498
+        },
+        "road": {
+          "rect": [
+            537,
+            319,
+            25,
+            14
+          ],
+          "reference": "east",
+          "ratio": 0.4901
+        },
+        "street": {
+          "rect": [
+            493,
+            210,
+            20,
+            11
+          ],
+          "reference": "east",
+          "ratio": 0.4974
+        },
+        "pavement": {
+          "rect": [
+            93,
+            167,
+            47,
+            25
+          ],
+          "reference": "turn",
+          "ratio": 0.4944
+        },
+        "roof": {
+          "rect": [
+            240,
+            188,
+            20,
+            14
+          ],
+          "reference": "turn",
+          "ratio": 0.4954
+        }
+      },
+      "1624": {
+        "shutter": {
+          "rect": [
+            1153,
+            427,
+            43,
+            21
+          ],
+          "reference": "east",
+          "ratio": 0.4975
+        },
+        "leftLamp": {
+          "rect": [
+            1110,
+            338,
+            23,
+            15
+          ],
+          "reference": "east",
+          "ratio": 0.4982
+        },
+        "road": {
+          "rect": [
+            1033,
+            613,
+            49,
+            27
+          ],
+          "reference": "east",
+          "ratio": 0.4902
+        },
+        "street": {
+          "rect": [
+            949,
+            405,
+            38,
+            21
+          ],
+          "reference": "east",
+          "ratio": 0.4971
+        },
+        "pavement": {
+          "rect": [
+            178,
+            321,
+            90,
+            49
+          ],
+          "reference": "turn",
+          "ratio": 0.4944
+        },
+        "roof": {
+          "rect": [
+            461,
+            361,
+            38,
+            27
+          ],
+          "reference": "turn",
+          "ratio": 0.4954
+        }
+      }
+    }
+  },
+  "studio": {
+    "source": "guide/{before,after}-{144,768,1440}[-sprite].png",
+    "sheet": {
+      "file": "proof/full/studio.png",
+      "bytes": 516358,
+      "sha256": "16bb7d3d8ea45529f579c5243d61dba00d2a76715d289460d2847795f26057c5"
+    },
+    "layers": "matched alpha per sprite, Y709 >= 210, alpha >= 128",
+    "strengthBefore": [
+      0.87,
+      0.78
+    ],
+    "strengthAfter": [
+      0.76,
+      0.68
+    ],
+    "guide": [
+      {
+        "ms": 144,
+        "before": 982,
+        "after": 717
+      },
+      {
+        "ms": 768,
+        "before": 925,
+        "after": 705
+      },
+      {
+        "ms": 1440,
+        "before": 876,
+        "after": 656
+      }
+    ],
+    "counts": [
+      2783,
+      2078
+    ],
+    "percentReduction": 25.33
+  }
+}

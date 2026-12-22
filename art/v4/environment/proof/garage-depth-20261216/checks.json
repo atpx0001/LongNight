@@ -1,0 +1,1106 @@
+{
+  "source": "client/evidence/garage-depth-20261216/before",
+  "reportSHA256": "f4305afda468504e13a5aa14a795a56442d412090fdc09555519facb945d03bf",
+  "crop": {
+    "left": 624,
+    "top": 178,
+    "width": 392,
+    "height": 336
+  },
+  "foot": [
+    812,
+    375
+  ],
+  "footInCrop": [
+    188,
+    197
+  ],
+  "gate": {
+    "x": 14654,
+    "y": 14396,
+    "worldLength": 104,
+    "height": 84,
+    "transparentHalfOpenUV": [
+      [
+        17,
+        24,
+        186,
+        29
+      ],
+      [
+        17,
+        29,
+        192,
+        168
+      ]
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "east-passage",
+      "litTexels": 668,
+      "uv": [
+        103.9281,
+        12.5284
+      ],
+      "worldAndLift": [
+        14654,
+        14447.9641,
+        77.7358
+      ],
+      "emitter": [
+        14654,
+        14448,
+        78
+      ],
+      "pixelDistance": 0.2476
+    },
+    {
+      "id": "garage-east-south",
+      "litTexels": 47,
+      "uv": [
+        67.6489,
+        24.9681
+      ],
+      "worldAndLift": [
+        14664,
+        14545.0993,
+        67.3546
+      ],
+      "emitter": [
+        14664,
+        14545,
+        67
+      ],
+      "pixelDistance": 0.3129
+    },
+    {
+      "id": "garage-east-north",
+      "litTexels": 60,
+      "uv": [
+        63.65,
+        35.7833
+      ],
+      "worldAndLift": [
+        14664,
+        14358.4333,
+        60.1444
+      ],
+      "emitter": [
+        14664,
+        14357,
+        62
+      ],
+      "pixelDistance": 2.7647
+    }
+  ],
+  "assets": {
+    "east-passage": {
+      "size": [
+        208,
+        168
+      ],
+      "matched": 3,
+      "nonzeroAlpha": 9774
+    },
+    "garage-east-south": {
+      "size": [
+        114,
+        126
+      ],
+      "matched": 4,
+      "nonzeroAlpha": 14364
+    },
+    "garage-east-north": {
+      "size": [
+        120,
+        126
+      ],
+      "matched": 4,
+      "nonzeroAlpha": 15120
+    },
+    "garage-south": {
+      "size": [
+        600,
+        126
+      ],
+      "matched": 3,
+      "nonzeroAlpha": 75600
+    },
+    "metal-roof": {
+      "size": [
+        96,
+        64
+      ],
+      "matched": 3,
+      "nonzeroAlpha": 6144
+    },
+    "concrete": {
+      "size": [
+        144,
+        126
+      ],
+      "matched": 3,
+      "nonzeroAlpha": 18144
+    },
+    "garage-floor": {
+      "size": [
+        400,
+        300
+      ],
+      "matched": 3,
+      "nonzeroAlpha": 120000
+    },
+    "curbs": {
+      "size": [
+        704,
+        1920
+      ],
+      "matched": 3,
+      "nonzeroAlpha": 138003
+    }
+  },
+  "matchedAgainstChrome": [
+    "/art/v4/environment/ember/east-passage.png",
+    "/art/v4/environment/lighting-lab/east-passage-normal.png",
+    "/art/v4/environment/lighting-lab/east-passage-material.png",
+    "/art/v4/environment/ember/garage-east-south.png",
+    "/art/v4/environment/lighting-lab/garage-east-south-albedo.png",
+    "/art/v4/environment/lighting-lab/garage-east-south-normal.png",
+    "/art/v4/environment/lighting-lab/garage-east-south-material.png",
+    "/art/v4/environment/ember/garage-east-north.png",
+    "/art/v4/environment/lighting-lab/garage-east-north-albedo.png",
+    "/art/v4/environment/lighting-lab/garage-east-north-normal.png",
+    "/art/v4/environment/lighting-lab/garage-east-north-material.png",
+    "/art/v4/environment/ember/garage-south.png",
+    "/art/v4/environment/lighting-lab/garage-south-normal.png",
+    "/art/v4/environment/lighting-lab/garage-south-material.png",
+    "/art/v4/environment/metal-roof.png",
+    "/art/v4/environment/lighting-lab/metal-roof-normal.png",
+    "/art/v4/environment/lighting-lab/metal-roof-material.png",
+    "/art/v4/environment/concrete.png",
+    "/art/v4/environment/lighting-lab/concrete-normal.png",
+    "/art/v4/environment/lighting-lab/concrete-material.png",
+    "/art/v4/environment/ember/garage-floor.png",
+    "/art/v4/environment/lighting-lab/garage-floor-normal.png",
+    "/art/v4/environment/lighting-lab/garage-floor-material.png",
+    "/art/v4/environment/ember/curbs.png",
+    "/art/v4/environment/lighting-lab/curbs-normal.png",
+    "/art/v4/environment/lighting-lab/curbs-material.png"
+  ],
+  "original": {
+    "threshold": {
+      "t": 2232.0999,
+      "source": "00090.jpg",
+      "xy": [
+        14605.9151,
+        14445.3889
+      ],
+      "wallTop": [
+        [
+          800.3142,
+          337.348
+        ],
+        [
+          814.4563,
+          347.348
+        ],
+        [
+          760.7162,
+          385.348
+        ],
+        [
+          746.5741,
+          375.348
+        ]
+      ],
+      "center": {
+        "u": 194.9475,
+        "gateTop": 339.0849,
+        "wallTop": 345.6111,
+        "transitions": [
+          [
+            339.09,
+            "beam"
+          ],
+          [
+            345.62,
+            "cap"
+          ],
+          [
+            349.09,
+            "face"
+          ]
+        ]
+      },
+      "floorAt375": {
+        "796": "face",
+        "804": "face",
+        "812": "face",
+        "815": "clear",
+        "820": "clear",
+        "828": "clear"
+      },
+      "lamps": [
+        {
+          "owner": "garage-east-passage",
+          "weight": 0.798,
+          "xyz": [
+            14654,
+            14448,
+            78
+          ],
+          "screen": [
+            844.1548,
+            322.348
+          ]
+        },
+        {
+          "owner": "garage-north",
+          "weight": 0.1963,
+          "xyz": [
+            14566,
+            14316,
+            60
+          ],
+          "screen": [
+            875.2675,
+            230.348
+          ]
+        }
+      ],
+      "sample": {
+        "color": "#ffb669",
+        "strength": 0.9942,
+        "side": 0.7309,
+        "castX": -15.7039,
+        "castY": -4.5117
+      },
+      "wetness": 0
+    },
+    "stride": {
+      "t": 2632.2,
+      "source": "00102.jpg",
+      "xy": [
+        14582.2608,
+        14441.3305
+      ],
+      "wallTop": [
+        [
+          814.1706,
+          351.2044
+        ],
+        [
+          828.3127,
+          361.2044
+        ],
+        [
+          774.5726,
+          399.2044
+        ],
+        [
+          760.4305,
+          389.2044
+        ]
+      ],
+      "center": {
+        "u": 234.1393,
+        "gateTop": null,
+        "wallTop": 352.7392,
+        "transitions": [
+          [
+            352.74,
+            "cap"
+          ],
+          [
+            372.74,
+            "face"
+          ]
+        ]
+      },
+      "floorAt375": {
+        "796": "cap",
+        "804": "cap",
+        "812": "face",
+        "815": "face",
+        "820": "face",
+        "828": "face"
+      },
+      "lamps": [
+        {
+          "owner": "garage-east-passage",
+          "weight": 0.6205,
+          "xyz": [
+            14654,
+            14448,
+            78
+          ],
+          "screen": [
+            858.0112,
+            336.2044
+          ]
+        },
+        {
+          "owner": "garage-north",
+          "weight": 0.295,
+          "xyz": [
+            14566,
+            14316,
+            60
+          ],
+          "screen": [
+            889.1239,
+            244.2044
+          ]
+        }
+      ],
+      "sample": {
+        "color": "#ffb567",
+        "strength": 0.9155,
+        "side": 0.8481,
+        "castX": -17.616,
+        "castY": -3.2008
+      },
+      "wetness": 0
+    }
+  },
+  "control": {
+    "threshold": {
+      "xy": [
+        14605.9151,
+        14445.3889
+      ],
+      "wallTop": [
+        [
+          800.3142,
+          337.348
+        ],
+        [
+          814.4563,
+          347.348
+        ],
+        [
+          760.7162,
+          385.348
+        ],
+        [
+          746.5741,
+          375.348
+        ]
+      ],
+      "center": {
+        "u": 194.9475,
+        "gateTop": 339.0849,
+        "wallTop": 345.6111,
+        "transitions": [
+          [
+            339.09,
+            "beam"
+          ],
+          [
+            345.62,
+            "cap"
+          ],
+          [
+            349.09,
+            "face"
+          ]
+        ]
+      },
+      "floorAt375": {
+        "796": "face",
+        "804": "face",
+        "812": "face",
+        "815": "clear",
+        "820": "clear",
+        "828": "clear"
+      },
+      "lamps": [
+        {
+          "owner": "garage-east-passage",
+          "weight": 0.798,
+          "xyz": [
+            14654,
+            14448,
+            78
+          ],
+          "screen": [
+            844.1548,
+            322.348
+          ]
+        },
+        {
+          "owner": "garage-north",
+          "weight": 0.1963,
+          "xyz": [
+            14566,
+            14316,
+            60
+          ],
+          "screen": [
+            875.2675,
+            230.348
+          ]
+        }
+      ],
+      "sample": {
+        "color": "#ffb669",
+        "strength": 0.9942,
+        "side": 0.7309,
+        "castX": -15.7039,
+        "castY": -4.5117
+      },
+      "wetness": 0
+    },
+    "stride": {
+      "xy": [
+        14590.1613,
+        14442.686
+      ],
+      "wallTop": [
+        [
+          809.5425,
+          346.5763
+        ],
+        [
+          823.6847,
+          356.5763
+        ],
+        [
+          769.9446,
+          394.5763
+        ],
+        [
+          755.8024,
+          384.5763
+        ]
+      ],
+      "center": {
+        "u": 221.0493,
+        "gateTop": null,
+        "wallTop": 348.314,
+        "transitions": [
+          [
+            348.32,
+            "cap"
+          ],
+          [
+            364.84,
+            "face"
+          ]
+        ]
+      },
+      "floorAt375": {
+        "796": "cap",
+        "804": "face",
+        "812": "face",
+        "815": "face",
+        "820": "face",
+        "828": "clear"
+      },
+      "lamps": [
+        {
+          "owner": "garage-east-passage",
+          "weight": 0.684,
+          "xyz": [
+            14654,
+            14448,
+            78
+          ],
+          "screen": [
+            853.3832,
+            331.5763
+          ]
+        },
+        {
+          "owner": "garage-north",
+          "weight": 0.266,
+          "xyz": [
+            14566,
+            14316,
+            60
+          ],
+          "screen": [
+            884.4959,
+            239.5763
+          ]
+        }
+      ],
+      "sample": {
+        "color": "#ffb568",
+        "strength": 0.95,
+        "side": 0.8173,
+        "castX": -17.2052,
+        "castY": -3.769
+      },
+      "wetness": 0
+    },
+    "stride-2632": {
+      "xy": [
+        14582.2608,
+        14441.3305
+      ],
+      "wallTop": [
+        [
+          814.1706,
+          351.2044
+        ],
+        [
+          828.3127,
+          361.2044
+        ],
+        [
+          774.5726,
+          399.2044
+        ],
+        [
+          760.4305,
+          389.2044
+        ]
+      ],
+      "center": {
+        "u": 234.1393,
+        "gateTop": null,
+        "wallTop": 352.7392,
+        "transitions": [
+          [
+            352.74,
+            "cap"
+          ],
+          [
+            372.74,
+            "face"
+          ]
+        ]
+      },
+      "floorAt375": {
+        "796": "cap",
+        "804": "cap",
+        "812": "face",
+        "815": "face",
+        "820": "face",
+        "828": "face"
+      },
+      "lamps": [
+        {
+          "owner": "garage-east-passage",
+          "weight": 0.6205,
+          "xyz": [
+            14654,
+            14448,
+            78
+          ],
+          "screen": [
+            858.0112,
+            336.2044
+          ]
+        },
+        {
+          "owner": "garage-north",
+          "weight": 0.295,
+          "xyz": [
+            14566,
+            14316,
+            60
+          ],
+          "screen": [
+            889.1239,
+            244.2044
+          ]
+        }
+      ],
+      "sample": {
+        "color": "#ffb567",
+        "strength": 0.9155,
+        "side": 0.8481,
+        "castX": -17.616,
+        "castY": -3.2008
+      },
+      "wetness": 0
+    },
+    "past": {
+      "xy": [
+        14523,
+        14431
+      ],
+      "wallTop": [
+        [
+          848.7696,
+          386
+        ],
+        [
+          862.9117,
+          396
+        ],
+        [
+          809.1716,
+          434
+        ],
+        [
+          795.0294,
+          424
+        ]
+      ],
+      "center": {
+        "u": 332,
+        "gateTop": null,
+        "wallTop": 412,
+        "transitions": []
+      },
+      "floorAt375": {
+        "796": "clear",
+        "804": "clear",
+        "812": "clear",
+        "815": "clear",
+        "820": "clear",
+        "828": "clear"
+      },
+      "lamps": [
+        {
+          "owner": "garage-east-passage",
+          "weight": 0.1321,
+          "xyz": [
+            14654,
+            14448,
+            78
+          ],
+          "screen": [
+            892.6102,
+            371
+          ]
+        },
+        {
+          "owner": "garage-north",
+          "weight": 0.3116,
+          "xyz": [
+            14566,
+            14316,
+            60
+          ],
+          "screen": [
+            923.7229,
+            279
+          ]
+        }
+      ],
+      "sample": {
+        "color": "#ffb163",
+        "strength": 0.4436,
+        "side": 0.9574,
+        "castX": -14.3433,
+        "castY": 1.9912
+      },
+      "wetness": 0
+    },
+    "under": {
+      "xy": [
+        14632,
+        14448
+      ],
+      "wallTop": [
+        [
+          783.7157,
+          323
+        ],
+        [
+          797.8579,
+          333
+        ],
+        [
+          744.1177,
+          371
+        ],
+        [
+          729.9756,
+          361
+        ]
+      ],
+      "center": {
+        "u": 148,
+        "gateTop": 313,
+        "wallTop": null,
+        "transitions": [
+          [
+            313,
+            "beam"
+          ],
+          [
+            325,
+            "clear"
+          ]
+        ]
+      },
+      "floorAt375": {
+        "796": "face",
+        "804": "clear",
+        "812": "clear",
+        "815": "clear",
+        "820": "clear",
+        "828": "clear"
+      },
+      "lamps": [
+        {
+          "owner": "garage-east-passage",
+          "weight": 0.9364,
+          "xyz": [
+            14654,
+            14448,
+            78
+          ],
+          "screen": [
+            827.5563,
+            308
+          ]
+        },
+        {
+          "owner": "sky",
+          "weight": 0.0031,
+          "xyz": [
+            14845,
+            14485,
+            0
+          ],
+          "screen": [
+            936.4508,
+            500
+          ]
+        },
+        {
+          "owner": "garage-north",
+          "weight": 0.0831,
+          "xyz": [
+            14566,
+            14316,
+            60
+          ],
+          "screen": [
+            858.669,
+            216
+          ]
+        }
+      ],
+      "sample": {
+        "color": "#ffb76a",
+        "strength": 1,
+        "side": 0.4488,
+        "castX": -9.6586,
+        "castY": -3.3973
+      },
+      "wetness": 0
+    },
+    "by-post": {
+      "xy": [
+        14653,
+        14478
+      ],
+      "wallTop": [
+        [
+          790.0797,
+          297.5
+        ],
+        [
+          804.2218,
+          307.5
+        ],
+        [
+          750.4817,
+          345.5
+        ],
+        [
+          736.3396,
+          335.5
+        ]
+      ],
+      "center": {
+        "u": 166,
+        "gateTop": 292,
+        "wallTop": null,
+        "transitions": [
+          [
+            292,
+            "beam"
+          ],
+          [
+            304,
+            "clear"
+          ]
+        ]
+      },
+      "floorAt375": {
+        "796": "face",
+        "804": "face",
+        "812": "clear",
+        "815": "clear",
+        "820": "clear",
+        "828": "clear"
+      },
+      "lamps": [
+        {
+          "owner": "garage-east-passage",
+          "weight": 0.9366,
+          "xyz": [
+            14654,
+            14448,
+            78
+          ],
+          "screen": [
+            833.9203,
+            282.5
+          ]
+        },
+        {
+          "owner": "sky",
+          "weight": 0.021,
+          "xyz": [
+            14845,
+            14485,
+            0
+          ],
+          "screen": [
+            942.8148,
+            474.5
+          ]
+        }
+      ],
+      "sample": {
+        "color": "#fcb86d",
+        "strength": 0.9576,
+        "side": 0.5265,
+        "castX": -11.8748,
+        "castY": 6.7677
+      },
+      "wetness": 0
+    },
+    "outside": {
+      "xy": [
+        14693,
+        14525
+      ],
+      "wallTop": [
+        [
+          795.0294,
+          254
+        ],
+        [
+          809.1716,
+          264
+        ],
+        [
+          755.4315,
+          302
+        ],
+        [
+          741.2893,
+          292
+        ]
+      ],
+      "center": {
+        "u": 180,
+        "gateTop": 252,
+        "wallTop": null,
+        "transitions": []
+      },
+      "floorAt375": {
+        "796": "clear",
+        "804": "clear",
+        "812": "clear",
+        "815": "clear",
+        "820": "clear",
+        "828": "clear"
+      },
+      "lamps": [
+        {
+          "owner": "garage-east-passage",
+          "weight": 0.6183,
+          "xyz": [
+            14654,
+            14448,
+            78
+          ],
+          "screen": [
+            838.8701,
+            239
+          ]
+        },
+        {
+          "owner": "sky",
+          "weight": 0.0653,
+          "xyz": [
+            14845,
+            14485,
+            0
+          ],
+          "screen": [
+            947.7645,
+            431
+          ]
+        },
+        {
+          "owner": "garage-east-south",
+          "weight": 0.1766,
+          "xyz": [
+            14664,
+            14545,
+            67
+          ],
+          "screen": [
+            777.3518,
+            303.5
+          ]
+        }
+      ],
+      "sample": {
+        "color": "#f6b36f",
+        "strength": 0.8602,
+        "side": 0.2868,
+        "castX": -2.4478,
+        "castY": 13.4285
+      },
+      "wetness": 1
+    },
+    "toward": {
+      "xy": [
+        14699,
+        14444
+      ],
+      "wallTop": [
+        [
+          733.5111,
+          291.5
+        ],
+        [
+          747.6533,
+          301.5
+        ],
+        [
+          693.9132,
+          339.5
+        ],
+        [
+          679.771,
+          329.5
+        ]
+      ],
+      "center": {
+        "u": 6,
+        "gateTop": 246,
+        "wallTop": 236,
+        "transitions": []
+      },
+      "floorAt375": {
+        "796": "clear",
+        "804": "clear",
+        "812": "clear",
+        "815": "clear",
+        "820": "clear",
+        "828": "clear"
+      },
+      "lamps": [
+        {
+          "owner": "garage-east-passage",
+          "weight": 0.9232,
+          "xyz": [
+            14654,
+            14448,
+            78
+          ],
+          "screen": [
+            777.3518,
+            276.5
+          ]
+        },
+        {
+          "owner": "sky",
+          "weight": 0.0735,
+          "xyz": [
+            14845,
+            14485,
+            0
+          ],
+          "screen": [
+            886.2462,
+            468.5
+          ]
+        }
+      ],
+      "sample": {
+        "color": "#f6b773",
+        "strength": 0.9967,
+        "side": -0.6581,
+        "castX": 16.4875,
+        "castY": 8.1539
+      },
+      "wetness": 1
+    },
+    "south": {
+      "xy": [
+        14548,
+        14552
+      ],
+      "wallTop": [
+        [
+          916.6518,
+          313
+        ],
+        [
+          930.7939,
+          323
+        ],
+        [
+          877.0538,
+          361
+        ],
+        [
+          862.9117,
+          351
+        ]
+      ],
+      "center": {
+        "u": 524,
+        "gateTop": null,
+        "wallTop": 315,
+        "transitions": [
+          [
+            315,
+            "cap"
+          ],
+          [
+            335,
+            "face"
+          ]
+        ]
+      },
+      "floorAt375": {
+        "796": "face",
+        "804": "face",
+        "812": "face",
+        "815": "face",
+        "820": "face",
+        "828": "face"
+      },
+      "lamps": [
+        {
+          "owner": "garage-east-passage",
+          "weight": 0.0547,
+          "xyz": [
+            14654,
+            14448,
+            78
+          ],
+          "screen": [
+            960.4924,
+            298
+          ]
+        }
+      ],
+      "sample": {
+        "color": "#ffb86b",
+        "strength": 0.0547,
+        "side": 0.9743,
+        "castX": -1.9119,
+        "castY": 3.7941
+      },
+      "wetness": 0
+    }
+  }
+}

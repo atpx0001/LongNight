@@ -1,0 +1,76 @@
+{
+  "version": "Chrome/159.0.8154.59",
+  "url": "../../../../client/evidence/district-light-20261215/room-741233/741233-commander-10s.mp4",
+  "report": [
+    {
+      "time": 0.32,
+      "clip": {
+        "x": 578,
+        "y": 178,
+        "width": 458,
+        "height": 302,
+        "scale": 1
+      }
+    },
+    {
+      "time": 1.84,
+      "clip": {
+        "x": 578,
+        "y": 178,
+        "width": 458,
+        "height": 302,
+        "scale": 1
+      }
+    },
+    {
+      "time": 2.31,
+      "clip": {
+        "x": 578,
+        "y": 178,
+        "width": 458,
+        "height": 302,
+        "scale": 1
+      }
+    },
+    {
+      "time": 4.17,
+      "clip": {
+        "x": 578,
+        "y": 178,
+        "width": 458,
+        "height": 302,
+        "scale": 1
+      }
+    },
+    {
+      "time": 6.37,
+      "clip": {
+        "x": 578,
+        "y": 178,
+        "width": 458,
+        "height": 302,
+        "scale": 1
+      }
+    },
+    {
+      "time": 8.279999,
+      "clip": {
+        "x": 578,
+        "y": 178,
+        "width": 458,
+        "height": 302,
+        "scale": 1
+      }
+    }
+  ],
+  "errors": [],
+  "bytes": 1949891,
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Version 26.6.2 (Build 25G83))",
+  "media": [
+    1624,
+    750,
+    10
+  ],
+  "environment": [],
+  "actors": []
+}

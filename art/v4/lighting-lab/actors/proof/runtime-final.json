@@ -1,0 +1,451 @@
+{
+  "chrome": "159.0.8154.59",
+  "errors": [],
+  "warnings": [],
+  "served": {
+    "/dist/scene.js": "e5c801d420bc3dc536beb20c6b61fca0547f2093f9e9567aab969bf397030dc5",
+    "/dist/actor-light.js": "e7a550fa3fd7fb6fa42e1ac6f220f9e19d0b192c9212bf96a4619769550e3ac4",
+    "/dist/spine-actor.js": "d9bf2696c195780317b5777fdff1fc0bb74914885e4b91903efba9c5a358c33d",
+    "/dist/surface-light.js": "d69bcf1972954595c87fced4e8d3ef239d0783a0a71d593a357825323ed852bf",
+    "/dist/surface-shaders.js": "d5b1c6e68c7e134cf2b38babf75553b79411d69a50f013b56df1fe9c02d8b9cf",
+    "/dist/surface-model.js": "6b1b29f0500c7f6278bc5bd454c94a43e26256ff11f3e172bb309f19574fcab3",
+    "/art/v4/lighting-lab/actors/commander-normal.png": "ea138fe2086fe83f31d8ab7b23fb374c991913e49778d928b7b5ebbb1628728a",
+    "/art/v4/lighting-lab/actors/commander-material.png": "d2e532d43a55dc97a224120066725e1e5b3d7b8affd1fb6c61dd3021e3530e4b",
+    "/art/v4/lighting-lab/actors/zombie_brute-material.png": "e7f1bf861ab48851fc9dfd468b817c3602c1864cd805eaf225bc0f0133d72fbd",
+    "/art/v4/lighting-lab/actors/zombie_brute-normal.png": "3d851c893942fca03071df83320404acc94592c7e314d2d9958d592cfe03d0db"
+  },
+  "probes": [
+    {
+      "name": "指挥官 / 阴影",
+      "p": {
+        "x": 14417.00055,
+        "y": 14401.06662
+      },
+      "id": "commander",
+      "back": true,
+      "mirror": false,
+      "source": {
+        "color": "#89afd8",
+        "strength": 0,
+        "side": 0,
+        "castX": 6,
+        "castY": 5
+      },
+      "edgeGain": [
+        0,
+        0
+      ],
+      "vsCanvas": {
+        "count": 1790,
+        "changed": 0,
+        "hot": 0,
+        "white": 1,
+        "lum": 57.64,
+        "delta": -6.8,
+        "rgb": [
+          -8.97,
+          -7,
+          -1.48
+        ],
+        "left": -6.88,
+        "right": -6.73
+      },
+      "vsAmbient": {
+        "count": 1790,
+        "changed": 0,
+        "hot": 0,
+        "white": 1,
+        "lum": 57.64,
+        "delta": 0,
+        "rgb": [
+          0,
+          0,
+          0
+        ],
+        "left": 0,
+        "right": 0
+      }
+    },
+    {
+      "name": "指挥官 / 东口",
+      "p": {
+        "x": 14618.41666,
+        "y": 14451.59618
+      },
+      "id": "commander",
+      "back": true,
+      "mirror": false,
+      "source": {
+        "color": "#ffb76a",
+        "strength": 0.9799752278633069,
+        "side": 0.6593072787887547,
+        "castX": -14.61660865434271,
+        "castY": -4.081406054260207
+      },
+      "edgeGain": [
+        57.434,
+        74.872
+      ],
+      "vsCanvas": {
+        "count": 1790,
+        "changed": 0,
+        "hot": 1139,
+        "white": 280,
+        "lum": 109.71,
+        "delta": 35.48,
+        "rgb": [
+          41.5,
+          34.88,
+          26.46
+        ],
+        "left": 36.2,
+        "right": 34.8
+      },
+      "vsAmbient": {
+        "count": 1790,
+        "changed": 0,
+        "hot": 1540,
+        "white": 280,
+        "lum": 109.71,
+        "delta": 52.07,
+        "rgb": [
+          67.93,
+          50.35,
+          28.96
+        ],
+        "left": 48.92,
+        "right": 55.09
+      }
+    },
+    {
+      "name": "指挥官 / 药房",
+      "p": {
+        "x": 14808.22089,
+        "y": 14916.19226
+      },
+      "id": "commander",
+      "back": true,
+      "mirror": false,
+      "source": {
+        "color": "#63e8bf",
+        "strength": 1,
+        "side": -0.6473661387129708,
+        "castX": 15.513930913079905,
+        "castY": 7.726617540806685
+      },
+      "edgeGain": [
+        68.091,
+        40.087
+      ],
+      "vsCanvas": {
+        "count": 1790,
+        "changed": 0,
+        "hot": 670,
+        "white": 211,
+        "lum": 95.2,
+        "delta": 18.14,
+        "rgb": [
+          2.07,
+          23.04,
+          25.76
+        ],
+        "left": 17.88,
+        "right": 18.39
+      },
+      "vsAmbient": {
+        "count": 1790,
+        "changed": 0,
+        "hot": 1146,
+        "white": 211,
+        "lum": 95.2,
+        "delta": 37.56,
+        "rgb": [
+          15.16,
+          46.36,
+          38.32
+        ],
+        "left": 41.12,
+        "right": 34.15
+      }
+    },
+    {
+      "name": "指挥官 / 转身",
+      "p": {
+        "x": 14808.22089,
+        "y": 14916.19226
+      },
+      "id": "commander",
+      "back": false,
+      "mirror": true,
+      "source": {
+        "color": "#63e8bf",
+        "strength": 1,
+        "side": -0.6473661387129708,
+        "castX": 15.513930913079905,
+        "castY": 7.726617540806685
+      },
+      "edgeGain": [
+        56.096,
+        50.123
+      ],
+      "vsCanvas": {
+        "count": 1910,
+        "changed": 0,
+        "hot": 820,
+        "white": 277,
+        "lum": 102.43,
+        "delta": 21.28,
+        "rgb": [
+          3.73,
+          26.74,
+          29.05
+        ],
+        "left": 22.24,
+        "right": 19.89
+      },
+      "vsAmbient": {
+        "count": 1910,
+        "changed": 0,
+        "hot": 1288,
+        "white": 277,
+        "lum": 102.43,
+        "delta": 40.46,
+        "rgb": [
+          17.45,
+          49.69,
+          40.32
+        ],
+        "left": 42.18,
+        "right": 37.98
+      }
+    },
+    {
+      "name": "重击者 / 仓库",
+      "p": {
+        "x": 15167.35966,
+        "y": 14532.65656
+      },
+      "id": "zombie_brute",
+      "back": true,
+      "mirror": false,
+      "source": {
+        "color": "#ffaf59",
+        "strength": 0.26133004086806155,
+        "side": 0.8668678452048632,
+        "castX": -5.825610986349215,
+        "castY": 10.80105518190178
+      },
+      "edgeGain": [
+        8.671,
+        20.198
+      ],
+      "vsCanvas": {
+        "count": 3018,
+        "changed": 0,
+        "hot": 65,
+        "white": 13,
+        "lum": 68.75,
+        "delta": -8.68,
+        "rgb": [
+          -12.39,
+          -8.74,
+          -0.99
+        ],
+        "left": -5.51,
+        "right": -12.11
+      },
+      "vsAmbient": {
+        "count": 3018,
+        "changed": 0,
+        "hot": 62,
+        "white": 13,
+        "lum": 68.75,
+        "delta": 4.64,
+        "rgb": [
+          7.82,
+          3.94,
+          1.78
+        ],
+        "left": 4.53,
+        "right": 4.75
+      }
+    },
+    {
+      "name": "重击者 / 仓库",
+      "p": {
+        "x": 15167.35966,
+        "y": 14532.65656
+      },
+      "id": "zombie_brute",
+      "back": false,
+      "mirror": true,
+      "source": {
+        "color": "#ffaf59",
+        "strength": 0.26133004086806155,
+        "side": 0.8668678452048632,
+        "castX": -5.825610986349215,
+        "castY": 10.80105518190178
+      },
+      "edgeGain": [
+        8.946,
+        17.921
+      ],
+      "vsCanvas": {
+        "count": 3108,
+        "changed": 0,
+        "hot": 43,
+        "white": 19,
+        "lum": 69.29,
+        "delta": -8.77,
+        "rgb": [
+          -12.65,
+          -8.84,
+          -0.68
+        ],
+        "left": -5.85,
+        "right": -11.95
+      },
+      "vsAmbient": {
+        "count": 3108,
+        "changed": 0,
+        "hot": 62,
+        "white": 19,
+        "lum": 69.29,
+        "delta": 4.5,
+        "rgb": [
+          7.51,
+          3.85,
+          1.74
+        ],
+        "left": 4.21,
+        "right": 4.81
+      }
+    }
+  ],
+  "flashStudy": {
+    "upper": {
+      "normal": {
+        "count": 1037,
+        "changed": 0,
+        "hot": 439,
+        "white": 140,
+        "lum": 109.07,
+        "delta": 31.67,
+        "rgb": [
+          35.83,
+          31.76,
+          22.88
+        ],
+        "left": 17.01,
+        "right": 55.3
+      },
+      "noSpecular": {
+        "count": 1037,
+        "changed": 0,
+        "hot": 429,
+        "white": 124,
+        "lum": 105.45,
+        "delta": 29.22,
+        "rgb": [
+          33.16,
+          29.27,
+          21.14
+        ],
+        "left": 16.4,
+        "right": 49.89
+      },
+      "decay": {
+        "count": 1037,
+        "changed": 0,
+        "hot": 269,
+        "white": 78,
+        "lum": 95.22,
+        "delta": 17.81,
+        "rgb": [
+          21.2,
+          17.56,
+          12.26
+        ],
+        "left": 9.33,
+        "right": 31.48
+      },
+      "at115ms": {
+        "count": 1037,
+        "changed": 0,
+        "hot": 0,
+        "white": 37,
+        "lum": 77.41,
+        "delta": 0,
+        "rgb": [
+          0,
+          0,
+          0
+        ],
+        "left": 0,
+        "right": 0
+      }
+    },
+    "legs": {
+      "normal": {
+        "count": 864,
+        "changed": 0,
+        "hot": 156,
+        "white": 40,
+        "lum": 72.18,
+        "delta": 15.93,
+        "rgb": [
+          19.3,
+          15.49,
+          11.38
+        ],
+        "left": 5.82,
+        "right": 27.5
+      },
+      "noSpecular": {
+        "count": 864,
+        "changed": 0,
+        "hot": 147,
+        "white": 32,
+        "lum": 70.45,
+        "delta": 14.62,
+        "rgb": [
+          17.87,
+          14.17,
+          10.42
+        ],
+        "left": 5.61,
+        "right": 24.94
+      },
+      "decay": {
+        "count": 864,
+        "changed": 0,
+        "hot": 92,
+        "white": 19,
+        "lum": 65.14,
+        "delta": 8.89,
+        "rgb": [
+          11.08,
+          8.56,
+          6.15
+        ],
+        "left": 3.03,
+        "right": 15.59
+      },
+      "at115ms": {
+        "count": 864,
+        "changed": 0,
+        "hot": 0,
+        "white": 0,
+        "lum": 56.25,
+        "delta": 0,
+        "rgb": [
+          0,
+          0,
+          0
+        ],
+        "left": 0,
+        "right": 0
+      }
+    }
+  }
+}

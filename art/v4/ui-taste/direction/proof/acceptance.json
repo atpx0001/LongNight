@@ -1,0 +1,327 @@
+{
+  "files": {
+    "ui.css": "12b646552361741657127f935100fdeb3d78e8b5245e23182295a4406ff62581",
+    "skyline.svg": "423bb6394828ea8ccb9474983ff51ad371018f21e5fb47bdb56732db205c425f"
+  },
+  "previews": {
+    "844": {
+      "filename": "qa/paired-844.json",
+      "browser": "159.0.8154.59",
+      "source": "914225 / 18099, recorded personal websocket updates, desktop Chrome clock held between styles",
+      "versions": {
+        "ui.css": "12b646552361741657127f935100fdeb3d78e8b5245e23182295a4406ff62581",
+        "skyline.svg": "423bb6394828ea8ccb9474983ff51ad371018f21e5fb47bdb56732db205c425f"
+      },
+      "frames": [
+        "lobby",
+        "network",
+        "guide",
+        "connecting",
+        "choosing",
+        "squad",
+        "battle",
+        "stats",
+        "waiting",
+        "growth",
+        "deployed",
+        "contact",
+        "down",
+        "warning",
+        "settlement"
+      ],
+      "worldPairs": 15,
+      "pointTests": 485,
+      "centerFailures": [],
+      "warnings": [],
+      "lobbyMinHeight": 44,
+      "activeFrames": 8,
+      "states": [
+        "ready",
+        "waiting",
+        "available",
+        "cooldown"
+      ],
+      "boxes": {
+        "commander_ammo_crate": [
+          454,
+          260,
+          158,
+          54
+        ],
+        "commander_supply_crate": [
+          454,
+          318,
+          158,
+          54
+        ],
+        "look-button": [
+          620,
+          313,
+          59,
+          59
+        ],
+        "interact-button": [
+          687,
+          313,
+          59,
+          59
+        ],
+        "fire-button": [
+          754,
+          299,
+          73,
+          73
+        ]
+      },
+      "resultButtons": [
+        "back-button"
+      ],
+      "supportOnGrowth": [
+        [
+          358,
+          312,
+          240,
+          54
+        ],
+        [
+          454,
+          260,
+          158,
+          112
+        ]
+      ]
+    },
+    "1624": {
+      "filename": "qa/paired-1624.json",
+      "browser": "159.0.8154.59",
+      "source": "914225 / 18099, recorded personal websocket updates, desktop Chrome clock held between styles",
+      "versions": {
+        "ui.css": "12b646552361741657127f935100fdeb3d78e8b5245e23182295a4406ff62581",
+        "skyline.svg": "423bb6394828ea8ccb9474983ff51ad371018f21e5fb47bdb56732db205c425f"
+      },
+      "frames": [
+        "lobby",
+        "network",
+        "guide",
+        "connecting",
+        "choosing",
+        "squad",
+        "battle",
+        "stats",
+        "waiting",
+        "growth",
+        "deployed",
+        "contact",
+        "down",
+        "warning",
+        "settlement"
+      ],
+      "worldPairs": 15,
+      "pointTests": 485,
+      "centerFailures": [],
+      "warnings": [],
+      "lobbyMinHeight": 44,
+      "activeFrames": 8,
+      "states": [
+        "ready",
+        "waiting",
+        "available",
+        "cooldown"
+      ],
+      "boxes": {
+        "commander_ammo_crate": [
+          1054,
+          580,
+          206,
+          60
+        ],
+        "commander_supply_crate": [
+          1054,
+          645,
+          206,
+          60
+        ],
+        "look-button": [
+          1274,
+          627,
+          78,
+          78
+        ],
+        "interact-button": [
+          1366,
+          627,
+          78,
+          78
+        ],
+        "fire-button": [
+          1459,
+          603,
+          102,
+          102
+        ]
+      },
+      "resultButtons": [
+        "back-button"
+      ],
+      "supportOnGrowth": [
+        [
+          904,
+          632,
+          357,
+          73
+        ],
+        [
+          1054,
+          580,
+          206,
+          125
+        ]
+      ]
+    }
+  },
+  "live": {
+    "234592": {
+      "source": "live/234592/check.json",
+      "steps": [
+        "voucher-cap",
+        "claimed",
+        "claimed-1624",
+        "interrupted",
+        "recovered",
+        "settled"
+      ],
+      "states": [
+        "available",
+        "waiting",
+        "claimed",
+        "cooldown"
+      ],
+      "progress": []
+    },
+    "287224": {
+      "source": "live/287224/check.json",
+      "steps": [
+        "at-supply",
+        "search",
+        "cancelled",
+        "retry",
+        "search-result",
+        "allocated",
+        "target",
+        "rescue",
+        "rescue-result"
+      ],
+      "states": [
+        "ready"
+      ],
+      "progress": [
+        {
+          "step": "search",
+          "panel": [
+            624,
+            238,
+            203,
+            51
+          ],
+          "gap": 12
+        },
+        {
+          "step": "retry",
+          "panel": [
+            624,
+            238,
+            203,
+            51
+          ],
+          "gap": 12
+        },
+        {
+          "step": "rescue",
+          "panel": [
+            675,
+            254,
+            151,
+            35
+          ],
+          "gap": 63
+        }
+      ]
+    },
+    "517281": {
+      "source": "live/517281/check.json",
+      "steps": [
+        "before",
+        "interrupt",
+        "restored",
+        "allocation",
+        "team",
+        "battle2",
+        "battle3"
+      ],
+      "states": [
+        "ready",
+        "unavailable"
+      ],
+      "progress": []
+    },
+    "726929": {
+      "source": "live/726929/check.json",
+      "steps": [
+        "at-supply",
+        "search",
+        "cancelled",
+        "retry",
+        "search-result",
+        "allocated",
+        "target",
+        "rescue",
+        "rescue-result"
+      ],
+      "states": [
+        "ready"
+      ],
+      "progress": [
+        {
+          "step": "search",
+          "panel": [
+            620,
+            254,
+            207,
+            35
+          ],
+          "gap": 8,
+          "lines": [
+            "正在搜索 弹药 · 0.5/3.0 秒 · 再按取消"
+          ]
+        },
+        {
+          "step": "retry",
+          "panel": [
+            620,
+            254,
+            207,
+            35
+          ],
+          "gap": 8,
+          "lines": [
+            "正在搜索 弹药 · 0.7/3.0 秒 · 再按取消"
+          ]
+        },
+        {
+          "step": "rescue",
+          "panel": [
+            675,
+            254,
+            151,
+            35
+          ],
+          "gap": 63,
+          "lines": [
+            "正在救援 白露 · 0.5/3.0 秒"
+          ]
+        }
+      ]
+    }
+  },
+  "open": []
+}

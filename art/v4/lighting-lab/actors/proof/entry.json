@@ -1,0 +1,164 @@
+{
+  "chrome": "159.0.8154.59",
+  "?demo=1": {
+    "requestedLabMaps": 0,
+    "actorFiles": [],
+    "modes": [
+      null
+    ],
+    "errors": []
+  },
+  "?demo=1&lighting=webgl2": {
+    "requestedLabMaps": 28,
+    "actorFiles": [
+      "/art/v4/lighting-lab/actors/commander-normal.png",
+      "/art/v4/lighting-lab/actors/commander-material.png",
+      "/art/v4/lighting-lab/actors/zombie_brute-normal.png",
+      "/art/v4/lighting-lab/actors/zombie_brute-material.png"
+    ],
+    "modes": [
+      "webgl2",
+      "canvas",
+      "webgl2"
+    ],
+    "errors": []
+  },
+  "socket": {
+    "socket-east": {
+      "sha256": "8fd1fefe49761c82547d392bec64b9a27465e98971334c22d013641fa53b033f",
+      "rows": [
+        {
+          "rect": [
+            95,
+            117,
+            51,
+            34
+          ],
+          "count": 1734,
+          "bright": 150,
+          "mean": 82.5
+        },
+        {
+          "rect": [
+            95,
+            117,
+            51,
+            34
+          ],
+          "count": 1734,
+          "bright": 39,
+          "mean": 54.24
+        },
+        {
+          "rect": [
+            95,
+            117,
+            51,
+            34
+          ],
+          "count": 1734,
+          "bright": 0,
+          "mean": 47.35
+        },
+        {
+          "rect": [
+            95,
+            117,
+            51,
+            34
+          ],
+          "count": 1734,
+          "bright": 0,
+          "mean": 43.07
+        }
+      ]
+    },
+    "socket-hood": {
+      "sha256": "313d4f3f191d5dc251ff945ad2286f53c6ff8b49facde9d00d0f32f49697cfb5",
+      "rows": [
+        {
+          "rect": [
+            95,
+            117,
+            51,
+            34
+          ],
+          "count": 1734,
+          "bright": 391,
+          "mean": 125.56
+        },
+        {
+          "rect": [
+            95,
+            117,
+            51,
+            34
+          ],
+          "count": 1734,
+          "bright": 42,
+          "mean": 101.78
+        },
+        {
+          "rect": [
+            95,
+            117,
+            51,
+            34
+          ],
+          "count": 1734,
+          "bright": 9,
+          "mean": 70.14
+        },
+        {
+          "rect": [
+            95,
+            117,
+            51,
+            34
+          ],
+          "count": 1734,
+          "bright": 2,
+          "mean": 63.15
+        }
+      ]
+    },
+    "socket-hood-time": {
+      "sha256": "707e56af7d7f35cca7e2badc9600eb0a04bc38b9598726b1e7fedc47b28036c0",
+      "rows": [
+        {
+          "rect": [
+            193,
+            228,
+            53,
+            34
+          ],
+          "count": 1802,
+          "bright": 1,
+          "mean": 64.27
+        },
+        {
+          "rect": [
+            193,
+            228,
+            53,
+            34
+          ],
+          "count": 1802,
+          "bright": 41,
+          "mean": 102.28
+        },
+        {
+          "rect": [
+            193,
+            228,
+            53,
+            34
+          ],
+          "count": 1802,
+          "bright": 2,
+          "mean": 64.22
+        }
+      ]
+    }
+  }
+}

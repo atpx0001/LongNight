@@ -1,0 +1,122 @@
+{
+  "chrome": "159.0.8154.59",
+  "pose": "idle_BL, phase 0.12, scale 0.5",
+  "report": [
+    {
+      "id": "commander",
+      "at": {
+        "x": 14618.41666,
+        "y": 14451.59618
+      },
+      "color": "#ffb76a",
+      "strength": 0.9799752278633069,
+      "side": 0.6593072787887547,
+      "castX": -14.408974493607051,
+      "castY": -3.989945321993804,
+      "solid": 1790,
+      "changed": 850,
+      "gate": {
+        "altered": 486,
+        "at72": 424,
+        "averageKept": 0.7401
+      },
+      "walls": {
+        "altered": 552,
+        "at72": 544,
+        "averageKept": 0.7237
+      },
+      "all": {
+        "altered": 850,
+        "at72": 798,
+        "averageKept": 0.731
+      }
+    },
+    {
+      "id": "commander",
+      "at": {
+        "x": 14417.00055,
+        "y": 14401.06662
+      },
+      "color": "#89afd8",
+      "strength": 0,
+      "side": 0,
+      "castX": 6,
+      "castY": 5,
+      "solid": 1790,
+      "changed": 0,
+      "gate": {
+        "altered": 0,
+        "at72": 0,
+        "averageKept": 1
+      },
+      "walls": {
+        "altered": 0,
+        "at72": 0,
+        "averageKept": 1
+      },
+      "all": {
+        "altered": 0,
+        "at72": 0,
+        "averageKept": 1
+      }
+    },
+    {
+      "id": "zombie_brute",
+      "at": {
+        "x": 15167.35966,
+        "y": 14532.65656
+      },
+      "color": "#ffaf59",
+      "strength": 0.0416915026086203,
+      "side": 0.8668678452048632,
+      "castX": 5.035557215868001,
+      "castY": 5.473107547423554,
+      "solid": 3018,
+      "changed": 0,
+      "gate": {
+        "altered": 0,
+        "at72": 0,
+        "averageKept": 1
+      },
+      "walls": {
+        "altered": 0,
+        "at72": 0,
+        "averageKept": 1
+      },
+      "all": {
+        "altered": 0,
+        "at72": 0,
+        "averageKept": 1
+      }
+    },
+    {
+      "id": "commander",
+      "at": {
+        "x": 14799.12997,
+        "y": 14863.20648
+      },
+      "color": "#63e8c0",
+      "strength": 0.9618408756381673,
+      "side": -0.8600836212969755,
+      "castX": 22.138111014671647,
+      "castY": -4.615593441352468,
+      "solid": 1790,
+      "changed": 0,
+      "gate": {
+        "altered": 0,
+        "at72": 0,
+        "averageKept": 1
+      },
+      "walls": {
+        "altered": 0,
+        "at72": 0,
+        "averageKept": 1
+      },
+      "all": {
+        "altered": 0,
+        "at72": 0,
+        "averageKept": 1
+      }
+    }
+  ]
+}

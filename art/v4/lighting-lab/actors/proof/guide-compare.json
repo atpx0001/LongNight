@@ -1,0 +1,56 @@
+{
+  "source": "../../../../client/evidence/district-light-20261215/guide/",
+  "report": [
+    {
+      "phaseMs": 144,
+      "alphaMismatch": 0,
+      "rosterDiff": 0,
+      "before": {
+        "covered": 11152,
+        "mean": 111.322,
+        "hot": 247,
+        "white": 0
+      },
+      "after": {
+        "covered": 11152,
+        "mean": 105.916,
+        "hot": 165,
+        "white": 0
+      }
+    },
+    {
+      "phaseMs": 768,
+      "alphaMismatch": 0,
+      "rosterDiff": 0,
+      "before": {
+        "covered": 10724,
+        "mean": 112.523,
+        "hot": 241,
+        "white": 0
+      },
+      "after": {
+        "covered": 10724,
+        "mean": 107.181,
+        "hot": 174,
+        "white": 0
+      }
+    },
+    {
+      "phaseMs": 1440,
+      "alphaMismatch": 0,
+      "rosterDiff": 0,
+      "before": {
+        "covered": 10342,
+        "mean": 110.331,
+        "hot": 241,
+        "white": 0
+      },
+      "after": {
+        "covered": 10342,
+        "mean": 105.045,
+        "hot": 162,
+        "white": 0
+      }
+    }
+  ]
+}

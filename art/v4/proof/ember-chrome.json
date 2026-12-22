@@ -1,0 +1,71 @@
+{
+  "chrome": "159.0.8154.59",
+  "files": 27,
+  "previewFrames": 48,
+  "errors": [],
+  "report": {
+    "commander": {
+      "clips": 9,
+      "frames": 321,
+      "gait": 96,
+      "changedAlpha": 0,
+      "clipped": 0
+    },
+    "medic": {
+      "clips": 9,
+      "frames": 321,
+      "gait": 96,
+      "changedAlpha": 0,
+      "clipped": 0
+    },
+    "engineer": {
+      "clips": 9,
+      "frames": 321,
+      "gait": 96,
+      "changedAlpha": 0,
+      "clipped": 0
+    },
+    "assault": {
+      "clips": 7,
+      "frames": 271,
+      "gait": 96,
+      "changedAlpha": 0,
+      "clipped": 0
+    },
+    "sniper": {
+      "clips": 7,
+      "frames": 271,
+      "gait": 96,
+      "changedAlpha": 0,
+      "clipped": 0
+    },
+    "gunner": {
+      "clips": 7,
+      "frames": 271,
+      "gait": 96,
+      "changedAlpha": 0,
+      "clipped": 0
+    },
+    "zombie_common": {
+      "clips": 8,
+      "frames": 200,
+      "gait": 0,
+      "changedAlpha": 0,
+      "clipped": 0
+    },
+    "zombie_runner": {
+      "clips": 12,
+      "frames": 300,
+      "gait": 0,
+      "changedAlpha": 0,
+      "clipped": 0
+    },
+    "zombie_brute": {
+      "clips": 12,
+      "frames": 300,
+      "gait": 0,
+      "changedAlpha": 0,
+      "clipped": 0
+    }
+  }
+}

@@ -1,0 +1,586 @@
+{
+  "metric": {
+    "panel": "#071423",
+    "definition": "Binary mask of pixels with relative luminance contrast >= 3:1 against panel, nearest sampling, minimum over both tie breaks per axis. Units: output pixels.",
+    "samples": {
+      "12": {
+        "minBrightPixels": 12,
+        "identity": 34,
+        "selected": 23,
+        "selectionChange": 28,
+        "boxKind": 7,
+        "boxState": 17,
+        "hud": 35,
+        "growth": 33
+      },
+      "14": {
+        "minBrightPixels": 14,
+        "identity": 45,
+        "selected": 29,
+        "selectionChange": 36,
+        "boxKind": 18,
+        "boxState": 31,
+        "hud": 51,
+        "growth": 50
+      },
+      "16": {
+        "minBrightPixels": 27,
+        "identity": 64,
+        "selected": 37,
+        "selectionChange": 55,
+        "boxKind": 16,
+        "boxState": 33,
+        "hud": 68,
+        "growth": 64
+      },
+      "18": {
+        "minBrightPixels": 43,
+        "identity": 83,
+        "selected": 43,
+        "selectionChange": 72,
+        "boxKind": 19,
+        "boxState": 40,
+        "hud": 95,
+        "growth": 84
+      },
+      "20": {
+        "minBrightPixels": 48,
+        "identity": 98,
+        "selected": 61,
+        "selectionChange": 98,
+        "boxKind": 34,
+        "boxState": 55,
+        "hud": 121,
+        "growth": 100
+      },
+      "22": {
+        "minBrightPixels": 52,
+        "identity": 129,
+        "selected": 78,
+        "selectionChange": 108,
+        "boxKind": 43,
+        "boxState": 68,
+        "hud": 142,
+        "growth": 128
+      },
+      "32": {
+        "minBrightPixels": 108,
+        "identity": 268,
+        "selected": 159,
+        "selectionChange": 230,
+        "boxKind": 78,
+        "boxState": 142,
+        "hud": 292,
+        "growth": 269
+      }
+    }
+  },
+  "summary": {
+    "trials": 34,
+    "minimumRGBMatch": 0.9805,
+    "maxDeviationPerChannel": 13,
+    "note": "Compare opaque atlas texels against visible game pixels in their own slots. Allow the 0.96 disabled style, RGB tolerance 13. Nearest neighbour, 4 tie directions. This is not a user test."
+  },
+  "captures": [
+    {
+      "file": "design/ui-taste/live/234592/details.png",
+      "sha256": "72e75d954d675b9e1342faa73a568a92879501a832667f250949683c8b38f386",
+      "size": [
+        844,
+        390
+      ],
+      "checks": {
+        "assault": {
+          "share": 1,
+          "rect": [
+            332,
+            85,
+            16,
+            16
+          ],
+          "matched": 166,
+          "total": 166,
+          "limit": 2
+        },
+        "commander.selected": {
+          "share": 1,
+          "rect": [
+            491,
+            85,
+            16,
+            16
+          ],
+          "matched": 169,
+          "total": 169,
+          "limit": 2
+        },
+        "engineer": {
+          "share": 1,
+          "rect": [
+            651,
+            85,
+            16,
+            16
+          ],
+          "matched": 117,
+          "total": 117,
+          "limit": 2
+        },
+        "gunner": {
+          "share": 1,
+          "rect": [
+            332,
+            143,
+            16,
+            16
+          ],
+          "matched": 188,
+          "total": 188,
+          "limit": 2
+        },
+        "medic": {
+          "share": 1,
+          "rect": [
+            491,
+            143,
+            16,
+            16
+          ],
+          "matched": 146,
+          "total": 146,
+          "limit": 2
+        },
+        "sniper": {
+          "share": 1,
+          "rect": [
+            651,
+            143,
+            16,
+            16
+          ],
+          "matched": 151,
+          "total": 151,
+          "limit": 2
+        },
+        "commander_supply_crate": {
+          "share": 1,
+          "rect": [
+            332,
+            202,
+            24,
+            24
+          ],
+          "matched": 400,
+          "total": 400,
+          "limit": 2
+        }
+      }
+    },
+    {
+      "file": "design/ui-taste/live/234592/full.png",
+      "sha256": "6bdf8a65b0dfbbb0d12f020caf7067e3606d76c658f7f408c8c1aee6b8849c8f",
+      "size": [
+        844,
+        390
+      ],
+      "checks": {},
+      "note": "Room-full lobby, original cover and native controls. No marks expected."
+    },
+    {
+      "file": "design/ui-taste/live/234592/claimed.png",
+      "sha256": "9b06672207a995fa4f536a53c55ba2b10ab6389b290d60a902197dcd02586e26",
+      "size": [
+        844,
+        390
+      ],
+      "checks": {
+        "health": {
+          "share": 1,
+          "rect": [
+            90,
+            14,
+            14,
+            14
+          ],
+          "matched": 125,
+          "total": 125,
+          "limit": 2
+        },
+        "ammo": {
+          "share": 1,
+          "rect": [
+            209,
+            14,
+            14,
+            14
+          ],
+          "matched": 147,
+          "total": 147,
+          "limit": 2
+        },
+        "voucher": {
+          "share": 1,
+          "rect": [
+            18,
+            38,
+            14,
+            14
+          ],
+          "matched": 150,
+          "total": 150,
+          "limit": 2
+        },
+        "clock": {
+          "share": 1,
+          "rect": [
+            294,
+            18,
+            14,
+            14
+          ],
+          "matched": 172,
+          "total": 172,
+          "limit": 2
+        },
+        "ammo_crate.claimed": {
+          "share": 1,
+          "rect": [
+            463,
+            272,
+            16,
+            16
+          ],
+          "matched": 190,
+          "total": 190,
+          "limit": 13
+        },
+        "supply_crate.voucher_capacity": {
+          "share": 1,
+          "rect": [
+            463,
+            323,
+            16,
+            16
+          ],
+          "matched": 199,
+          "total": 199,
+          "limit": 13
+        },
+        "look": {
+          "share": 0.9805,
+          "rect": [
+            639,
+            323,
+            20,
+            20
+          ],
+          "matched": 201,
+          "total": 205,
+          "limit": 2
+        },
+        "hand": {
+          "share": 1,
+          "rect": [
+            707,
+            324,
+            18,
+            18
+          ],
+          "matched": 199,
+          "total": 199,
+          "limit": 2
+        },
+        "aim": {
+          "share": 1,
+          "rect": [
+            779,
+            316,
+            22,
+            22
+          ],
+          "matched": 246,
+          "total": 246,
+          "limit": 2
+        }
+      },
+      "support": [
+        {
+          "skillId": "commander_ammo_crate",
+          "boxState": "claimed"
+        },
+        {
+          "skillId": "commander_supply_crate",
+          "boxState": "waiting",
+          "waitingReason": "voucher_capacity"
+        }
+      ],
+      "voucher": "队伍补给券 2/2"
+    },
+    {
+      "file": "design/ui-taste/live/234592/voucher-cap.png",
+      "sha256": "a579cde55a51f60358b1e835c2c2c2e40e34ccb5690cc88055aabf65b87d31a0",
+      "size": [
+        844,
+        390
+      ],
+      "checks": {
+        "health": {
+          "share": 1,
+          "rect": [
+            90,
+            14,
+            14,
+            14
+          ],
+          "matched": 125,
+          "total": 125,
+          "limit": 2
+        },
+        "ammo": {
+          "share": 1,
+          "rect": [
+            209,
+            14,
+            14,
+            14
+          ],
+          "matched": 147,
+          "total": 147,
+          "limit": 2
+        },
+        "voucher": {
+          "share": 1,
+          "rect": [
+            18,
+            38,
+            14,
+            14
+          ],
+          "matched": 150,
+          "total": 150,
+          "limit": 2
+        },
+        "clock": {
+          "share": 1,
+          "rect": [
+            294,
+            18,
+            14,
+            14
+          ],
+          "matched": 172,
+          "total": 172,
+          "limit": 2
+        },
+        "ammo_crate.available": {
+          "share": 1,
+          "rect": [
+            463,
+            272,
+            16,
+            16
+          ],
+          "matched": 170,
+          "total": 170,
+          "limit": 13
+        },
+        "supply_crate.voucher_capacity": {
+          "share": 1,
+          "rect": [
+            463,
+            323,
+            16,
+            16
+          ],
+          "matched": 199,
+          "total": 199,
+          "limit": 13
+        },
+        "look": {
+          "share": 0.9807,
+          "rect": [
+            639,
+            323,
+            20,
+            20
+          ],
+          "matched": 203,
+          "total": 207,
+          "limit": 2
+        },
+        "ammo_crate": {
+          "share": 1,
+          "rect": [
+            705,
+            322,
+            22,
+            22
+          ],
+          "matched": 337,
+          "total": 337,
+          "limit": 2
+        },
+        "aim": {
+          "share": 1,
+          "rect": [
+            779,
+            316,
+            22,
+            22
+          ],
+          "matched": 246,
+          "total": 246,
+          "limit": 2
+        }
+      },
+      "support": [
+        {
+          "skillId": "commander_ammo_crate",
+          "boxState": "available"
+        },
+        {
+          "skillId": "commander_supply_crate",
+          "boxState": "waiting",
+          "waitingReason": "voucher_capacity"
+        }
+      ],
+      "voucher": "队伍补给券 2/2"
+    },
+    {
+      "file": "design/ui-taste/live/234592/claimed-1624.png",
+      "sha256": "bc7b58ef05c7abb61b31c86b66b203e42e94a90c9e36e494df27a6ce39c8b834",
+      "size": [
+        1624,
+        750
+      ],
+      "checks": {
+        "health": {
+          "share": 1,
+          "rect": [
+            159,
+            28,
+            16,
+            16
+          ],
+          "matched": 158,
+          "total": 158,
+          "limit": 2
+        },
+        "ammo": {
+          "share": 1,
+          "rect": [
+            273,
+            28,
+            16,
+            16
+          ],
+          "matched": 172,
+          "total": 172,
+          "limit": 2
+        },
+        "voucher": {
+          "share": 1,
+          "rect": [
+            100,
+            63,
+            18,
+            18
+          ],
+          "matched": 206,
+          "total": 206,
+          "limit": 2
+        },
+        "clock": {
+          "share": 1,
+          "rect": [
+            665,
+            34,
+            20,
+            20
+          ],
+          "matched": 306,
+          "total": 306,
+          "limit": 2
+        },
+        "ammo_crate.claimed": {
+          "share": 1,
+          "rect": [
+            1067,
+            593,
+            18,
+            18
+          ],
+          "matched": 234,
+          "total": 234,
+          "limit": 13
+        },
+        "supply_crate.voucher_capacity": {
+          "share": 1,
+          "rect": [
+            1067,
+            658,
+            18,
+            18
+          ],
+          "matched": 232,
+          "total": 232,
+          "limit": 13
+        },
+        "look": {
+          "share": 0.9899,
+          "rect": [
+            1299,
+            641,
+            28,
+            27
+          ],
+          "matched": 392,
+          "total": 396,
+          "limit": 2
+        },
+        "hand": {
+          "share": 1,
+          "rect": [
+            1392,
+            641,
+            27,
+            27
+          ],
+          "matched": 462,
+          "total": 462,
+          "limit": 2
+        },
+        "aim": {
+          "share": 1,
+          "rect": [
+            1492,
+            625,
+            36,
+            35
+          ],
+          "matched": 713,
+          "total": 713,
+          "limit": 2
+        }
+      },
+      "support": [
+        {
+          "skillId": "commander_ammo_crate",
+          "boxState": "claimed"
+        },
+        {
+          "skillId": "commander_supply_crate",
+          "boxState": "waiting",
+          "waitingReason": "voucher_capacity"
+        }
+      ],
+      "voucher": "队伍补给券 2/2"
+    }
+  ],
+  "roundtrip": {
+    "w": 844,
+    "h": 390,
+    "rgbaDifferentPixels": 0,
+    "digest": "ea5bdfa1937a3f2c5cc3b7abd05855bf8e6938d19d95d4352efa23d0724ddf2f"
+  }
+}

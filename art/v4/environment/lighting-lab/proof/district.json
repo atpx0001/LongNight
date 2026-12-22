@@ -1,0 +1,681 @@
+{
+  "map": "garage-district",
+  "grid": {
+    "columns": 300,
+    "rows": 300,
+    "tileSize": 96,
+    "chunkSize": 16
+  },
+  "world": [
+    28800,
+    28800
+  ],
+  "groups": 32,
+  "overrides": [
+    "garage-east-north",
+    "garage-east-south",
+    "garage-north",
+    "pharmacy-east",
+    "store-south",
+    "warehouse-south",
+    "west-shutter-closed"
+  ],
+  "passive": {
+    "repair-van-shadow": "contact shadow",
+    "wet-amber": "reflection",
+    "wet-mint": "reflection",
+    "wet-sky": "reflection"
+  },
+  "objects": [
+    {
+      "id": "commander-ammo",
+      "kind": "ammo_crate",
+      "frames": [
+        {
+          "key": "waiting",
+          "column": 0,
+          "covered": 822,
+          "symbol": 185,
+          "body": 272
+        },
+        {
+          "key": "available",
+          "column": 1,
+          "covered": 780,
+          "symbol": 130,
+          "body": 272
+        },
+        {
+          "key": "claimed",
+          "column": 2,
+          "covered": 911,
+          "symbol": 163,
+          "body": 270
+        }
+      ]
+    },
+    {
+      "id": "commander-supplies",
+      "kind": "supply_crate",
+      "frames": [
+        {
+          "key": "waiting",
+          "column": 0,
+          "covered": 759,
+          "symbol": 184,
+          "body": 249
+        },
+        {
+          "key": "available",
+          "column": 1,
+          "covered": 717,
+          "symbol": 128,
+          "body": 258
+        },
+        {
+          "key": "claimed",
+          "column": 2,
+          "covered": 829,
+          "symbol": 163,
+          "body": 232
+        }
+      ]
+    },
+    {
+      "id": "engineer-device",
+      "kind": "slow_field",
+      "frames": [
+        {
+          "key": "waiting",
+          "column": 0,
+          "covered": 672,
+          "symbol": 184,
+          "body": 139
+        },
+        {
+          "key": "available",
+          "column": 1,
+          "covered": 647,
+          "symbol": 36,
+          "body": 142
+        },
+        {
+          "key": "expired",
+          "column": 2,
+          "covered": 484,
+          "symbol": 18,
+          "body": 131
+        }
+      ]
+    }
+  ],
+  "footprints": [
+    {
+      "id": "garage-north",
+      "x": 14264,
+      "y": 14296,
+      "width": 400,
+      "height": 20,
+      "faces": {
+        "east": "metal-wall",
+        "south": "garage-north",
+        "roof": "metal-roof"
+      }
+    },
+    {
+      "id": "garage-south",
+      "x": 14264,
+      "y": 14576,
+      "width": 400,
+      "height": 20,
+      "faces": {
+        "east": "metal-wall",
+        "south": "garage-south",
+        "roof": "metal-roof"
+      }
+    },
+    {
+      "id": "garage-west-north",
+      "x": 14264,
+      "y": 14316,
+      "width": 20,
+      "height": 62,
+      "faces": {
+        "east": "metal-wall",
+        "south": "concrete",
+        "roof": "metal-roof"
+      }
+    },
+    {
+      "id": "garage-west-south",
+      "x": 14264,
+      "y": 14494,
+      "width": 20,
+      "height": 82,
+      "faces": {
+        "east": "metal-wall",
+        "south": "concrete",
+        "roof": "metal-roof"
+      }
+    },
+    {
+      "id": "garage-east-north",
+      "x": 14644,
+      "y": 14316,
+      "width": 20,
+      "height": 80,
+      "faces": {
+        "east": "garage-east-north",
+        "south": "concrete",
+        "roof": "metal-roof"
+      }
+    },
+    {
+      "id": "garage-east-south",
+      "x": 14644,
+      "y": 14500,
+      "width": 20,
+      "height": 76,
+      "faces": {
+        "east": "garage-east-south",
+        "south": "concrete",
+        "roof": "metal-roof"
+      }
+    },
+    {
+      "id": "store-block",
+      "x": 13899,
+      "y": 14716,
+      "width": 250,
+      "height": 255,
+      "faces": {
+        "east": "store-east",
+        "south": "store-south",
+        "roof": "store-roof"
+      }
+    },
+    {
+      "id": "pharmacy-block",
+      "x": 14534,
+      "y": 14836,
+      "width": 240,
+      "height": 210,
+      "faces": {
+        "east": "pharmacy-east",
+        "south": "pharmacy-south",
+        "roof": "pharmacy-roof"
+      }
+    },
+    {
+      "id": "warehouse",
+      "x": 14944,
+      "y": 14186,
+      "width": 270,
+      "height": 220,
+      "faces": {
+        "east": "warehouse-east",
+        "south": "warehouse-south",
+        "roof": "warehouse-roof"
+      }
+    },
+    {
+      "id": "north-block",
+      "x": 13554,
+      "y": 14061,
+      "width": 370,
+      "height": 235,
+      "faces": {
+        "east": "north-east",
+        "south": "north-south",
+        "roof": "north-roof"
+      }
+    },
+    {
+      "id": "landmark-north-depot",
+      "x": 16128,
+      "y": 6432,
+      "width": 288,
+      "height": 192,
+      "faces": {
+        "east": "metal-wall",
+        "south": "concrete",
+        "roof": "metal-roof"
+      }
+    },
+    {
+      "id": "landmark-northwest",
+      "x": 9984,
+      "y": 9696,
+      "width": 288,
+      "height": 192,
+      "faces": {
+        "east": "metal-wall",
+        "south": "concrete",
+        "roof": "metal-roof"
+      }
+    },
+    {
+      "id": "landmark-northeast",
+      "x": 21024,
+      "y": 9600,
+      "width": 288,
+      "height": 192,
+      "faces": {
+        "east": "metal-wall",
+        "south": "concrete",
+        "roof": "metal-roof"
+      }
+    },
+    {
+      "id": "landmark-west",
+      "x": 9504,
+      "y": 14400,
+      "width": 288,
+      "height": 192,
+      "faces": {
+        "east": "metal-wall",
+        "south": "concrete",
+        "roof": "metal-roof"
+      }
+    },
+    {
+      "id": "landmark-east",
+      "x": 21024,
+      "y": 14784,
+      "width": 288,
+      "height": 192,
+      "faces": {
+        "east": "metal-wall",
+        "south": "concrete",
+        "roof": "metal-roof"
+      }
+    },
+    {
+      "id": "landmark-southwest",
+      "x": 9024,
+      "y": 19872,
+      "width": 288,
+      "height": 192,
+      "faces": {
+        "east": "metal-wall",
+        "south": "concrete",
+        "roof": "metal-roof"
+      }
+    },
+    {
+      "id": "landmark-southeast",
+      "x": 21312,
+      "y": 20544,
+      "width": 288,
+      "height": 192,
+      "faces": {
+        "east": "metal-wall",
+        "south": "concrete",
+        "roof": "metal-roof"
+      }
+    },
+    {
+      "id": "landmark-south-depot",
+      "x": 16128,
+      "y": 22464,
+      "width": 288,
+      "height": 192,
+      "faces": {
+        "east": "metal-wall",
+        "south": "concrete",
+        "roof": "metal-roof"
+      }
+    },
+    {
+      "id": "garage-repair-van",
+      "x": 14344,
+      "y": 14316,
+      "width": 144,
+      "height": 64,
+      "faces": {
+        "sprite": "repair-van"
+      }
+    }
+  ],
+  "roads": [
+    {
+      "id": "garage-west-link",
+      "x": 9984,
+      "y": 14400,
+      "width": 4224,
+      "height": 96,
+      "image": "asphalt",
+      "phase": [
+        0,
+        192
+      ]
+    },
+    {
+      "id": "garage-east-link",
+      "x": 14688,
+      "y": 14400,
+      "width": 3840,
+      "height": 96,
+      "image": "asphalt",
+      "phase": [
+        96,
+        192
+      ]
+    },
+    {
+      "id": "supply-street",
+      "x": 13824,
+      "y": 14688,
+      "width": 2208,
+      "height": 96,
+      "image": "asphalt",
+      "phase": [
+        0,
+        96
+      ]
+    },
+    {
+      "id": "loading-link",
+      "x": 14976,
+      "y": 14496,
+      "width": 96,
+      "height": 288,
+      "image": "asphalt",
+      "phase": [
+        0,
+        288
+      ]
+    },
+    {
+      "id": "garage-south-link",
+      "x": 14208,
+      "y": 14496,
+      "width": 96,
+      "height": 288,
+      "image": "asphalt",
+      "phase": [
+        0,
+        288
+      ]
+    },
+    {
+      "id": "east-artery",
+      "x": 15360,
+      "y": 4608,
+      "width": 96,
+      "height": 18816,
+      "image": "asphalt",
+      "phase": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "west-artery",
+      "x": 9984,
+      "y": 7104,
+      "width": 96,
+      "height": 13632,
+      "image": "asphalt",
+      "phase": [
+        0,
+        192
+      ]
+    },
+    {
+      "id": "north-cross",
+      "x": 7680,
+      "y": 8928,
+      "width": 13056,
+      "height": 96,
+      "image": "asphalt",
+      "phase": [
+        0,
+        96
+      ]
+    },
+    {
+      "id": "south-cross",
+      "x": 7680,
+      "y": 20256,
+      "width": 13056,
+      "height": 96,
+      "image": "asphalt",
+      "phase": [
+        0,
+        288
+      ]
+    },
+    {
+      "id": "outer-east-link",
+      "x": 20448,
+      "y": 8928,
+      "width": 96,
+      "height": 11424,
+      "image": "asphalt",
+      "phase": [
+        96,
+        96
+      ]
+    },
+    {
+      "id": "outer-west-link",
+      "x": 8448,
+      "y": 8928,
+      "width": 96,
+      "height": 11424,
+      "image": "asphalt",
+      "phase": [
+        0,
+        96
+      ]
+    },
+    {
+      "id": "east-link-middle",
+      "x": 18432,
+      "y": 14400,
+      "width": 2112,
+      "height": 96,
+      "image": "asphalt",
+      "phase": [
+        0,
+        192
+      ]
+    },
+    {
+      "id": "south-courtyard-link",
+      "x": 14496,
+      "y": 14784,
+      "width": 96,
+      "height": 4512,
+      "image": "asphalt",
+      "phase": [
+        288,
+        192
+      ]
+    },
+    {
+      "id": "north-depot-link",
+      "x": 15360,
+      "y": 6144,
+      "width": 768,
+      "height": 96,
+      "image": "asphalt",
+      "phase": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "south-depot-link",
+      "x": 15360,
+      "y": 22176,
+      "width": 768,
+      "height": 96,
+      "image": "asphalt",
+      "phase": [
+        0,
+        288
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "east-passage",
+      "center": [
+        14654,
+        14448
+      ],
+      "checked": 24012,
+      "clear": true
+    },
+    {
+      "id": "west-shutter-open",
+      "center": [
+        14274,
+        14436
+      ],
+      "checked": 25872,
+      "clear": true
+    },
+    {
+      "id": "west-shutter-closed",
+      "center": [
+        14274,
+        14436
+      ],
+      "checked": 25872,
+      "clear": false
+    }
+  ],
+  "curbs": [
+    {
+      "id": "garage",
+      "row": 0,
+      "anchorWorld": [
+        14664,
+        14596
+      ],
+      "pixels": 37156,
+      "wet": 11612,
+      "drain": 764
+    },
+    {
+      "id": "pharmacy-block",
+      "row": 1,
+      "anchorWorld": [
+        14774,
+        15046
+      ],
+      "pixels": 28415,
+      "wet": 7214,
+      "drain": 579
+    },
+    {
+      "id": "store-block",
+      "row": 2,
+      "anchorWorld": [
+        14149,
+        14971
+      ],
+      "pixels": 27582,
+      "wet": 5932,
+      "drain": 166
+    },
+    {
+      "id": "warehouse",
+      "row": 3,
+      "anchorWorld": [
+        15214,
+        14406
+      ],
+      "pixels": 21272,
+      "wet": 4328,
+      "drain": 447
+    },
+    {
+      "id": "north-block",
+      "row": 4,
+      "anchorWorld": [
+        13924,
+        14296
+      ],
+      "pixels": 23578,
+      "wet": 1966,
+      "drain": 197
+    }
+  ],
+  "repeats": [
+    {
+      "id": "metal-wall",
+      "size": [
+        128,
+        128
+      ],
+      "period": [
+        96,
+        null
+      ]
+    },
+    {
+      "id": "metal-roof",
+      "size": [
+        96,
+        64
+      ],
+      "period": [
+        96,
+        64
+      ]
+    },
+    {
+      "id": "concrete",
+      "size": [
+        144,
+        126
+      ],
+      "period": [
+        96,
+        null
+      ]
+    }
+  ],
+  "floor": [
+    "pavement",
+    "asphalt",
+    "garage-floor"
+  ],
+  "supplies": [
+    {
+      "supplyId": "store-ammo",
+      "kind": "ammo",
+      "x": 13728,
+      "y": 14448,
+      "image": "ammo-crate"
+    },
+    {
+      "supplyId": "loading-ammo",
+      "kind": "ammo",
+      "x": 15408,
+      "y": 14736,
+      "image": "ammo-crate"
+    },
+    {
+      "supplyId": "pharmacy-medical",
+      "kind": "medical",
+      "x": 14544,
+      "y": 15312,
+      "image": "medical-crate"
+    }
+  ],
+  "runtime": [
+    "roadPaint",
+    "garageTracks",
+    "rooftop",
+    "buildingBase",
+    "drizzle",
+    "rainRipples",
+    "fog",
+    "actor and object visibility"
+  ]
+}

@@ -1,0 +1,435 @@
+{
+  "chrome": "159.0.8154.59",
+  "base": "http://127.0.0.1:18104/",
+  "served": {
+    "/dist/cover.js": "5cafab838d2946d3680c464169a826904f18f661002b6d16b2ac28fba1c702eb",
+    "/dist/gallery.js": "7d5b3d64db5ad7b0c100556c3dd1fd6c0fdefbf8503d2b809acd383173827295",
+    "/dist/lighting.js": "9d37b8e080f2f96a81f96c52ceec2394f3ffebe406583aecc1fa61710180f279",
+    "/dist/cover-rig.js": "ca610e72df8c91421314b1ea7f4d515ff4f36079cf04c823e4ce82b1fb45f31d",
+    "/dist/actor-light.js": "e7a550fa3fd7fb6fa42e1ac6f220f9e19d0b192c9212bf96a4619769550e3ac4",
+    "/dist/spine-actor.js": "d9bf2696c195780317b5777fdff1fc0bb74914885e4b91903efba9c5a358c33d",
+    "/dist/surface-light.js": "e7dec55058619ae0d52a3508346408a054743644f255919f1f37002e12b3caa3",
+    "/dist/surface-shaders.js": "73ec2ac384222ba7d7af98f7be3337b771a7e9735a42ba7bc963bbb65d1fa6fb",
+    "/dist/surface-model.js": "c69146396405ae80c08aa7082b7a5b976773714291523951ac6b96103ce27d57",
+    "/art/v4/lighting-lab/actors/assault-normal.png": "7d1851fa84ff258b6b4cf20b725e22966651ebc5e54e9239ea1da0f95948eff1",
+    "/art/v4/lighting-lab/actors/assault-material.png": "57bd056c627fe2cd4bb9177061f6109599c89c5573ca332ed45008da94dc4679",
+    "/art/v4/lighting-lab/actors/sniper-material.png": "740207b21b2e63b6cd1c410667fa487988789f30551a6a8bfa98ede14668ef02",
+    "/art/v4/lighting-lab/actors/gunner-normal.png": "556c10e3d448673ed139095a4142848d6696f9c28a1b7d0789067e35043669f1",
+    "/art/v4/lighting-lab/actors/sniper-normal.png": "181ac7fce7d495ecbe4bc951754c92b5013429902e7ebf289867b837b346e329",
+    "/art/v4/lighting-lab/actors/gunner-material.png": "c05e2d3d22e9385621d4444ff7319283fd4f6ae1d4a88e7742704d9b743e40e1",
+    "/art/v4/lighting-lab/actors/medic-material.png": "f0c2bf5a3f3196382bf51f1bf6f71665132bb9badc354eabb201f74d1279a5b3",
+    "/art/v4/lighting-lab/actors/medic-normal.png": "45c424a422a3bda3315904b050fda7b66f9d78c777abbe9f33a337555a6564e6",
+    "/art/v4/lighting-lab/actors/engineer-normal.png": "639f9ec5fed09e7ae2bec9ab1a5ea3f52b98545a734def5d57d574ccc8db81f0",
+    "/art/v4/lighting-lab/actors/engineer-material.png": "6047528ecdec36ac033dc4207793e59fb1d85fa1fd13b84b89e9cb1e0d2d4288",
+    "/art/v4/lighting-lab/actors/commander-normal.png": "ea138fe2086fe83f31d8ab7b23fb374c991913e49778d928b7b5ebbb1628728a",
+    "/art/v4/lighting-lab/actors/commander-material.png": "d2e532d43a55dc97a224120066725e1e5b3d7b8affd1fb6c61dd3021e3530e4b",
+    "/art/v4/lighting-lab/actors/zombie_common-normal.png": "1408a235935ae15e0ab10a43dcabdaf0d1068501d8437d9d9de079f79948bfc7",
+    "/art/v4/lighting-lab/actors/zombie_common-material.png": "8bbb8e4b1e8dd5d215560ea345ab8c56d35abcedf08145b50e9e8305b661b69c",
+    "/art/v4/lighting-lab/actors/zombie_brute-normal.png": "3d851c893942fca03071df83320404acc94592c7e314d2d9958d592cfe03d0db",
+    "/art/v4/lighting-lab/actors/zombie_runner-material.png": "cd3c3aee2a16083d7bcc56c9870a67b70344f572b0516f8efad451f69c5874cc",
+    "/art/v4/lighting-lab/actors/zombie_runner-normal.png": "1ed951cbbddb053163c4a9201b05c2e913f343aea50c97dc6a3af82ef0ec30e3",
+    "/art/v4/lighting-lab/actors/zombie_brute-material.png": "e7f1bf861ab48851fc9dfd468b817c3602c1864cd805eaf225bc0f0133d72fbd",
+    "/art/v4/lighting-lab/actors/garage-night-normal.png": "3231563115cca450b940130afed228272f12806b0d9c9d91376d55ca28037ecd",
+    "/art/v4/lighting-lab/actors/garage-night-material.png": "8cde516dc5bb99c082d21040dcd3731b281e1d38bb76471de0930072ebda6a2a"
+  },
+  "errors": [],
+  "failed": [],
+  "results": {
+    "assault": {
+      "poses": 542,
+      "gate": {
+        "pixels": 683110,
+        "alpha": 0,
+        "nearWhite": 0,
+        "clippedRGB": 0,
+        "redClip": 0,
+        "maxWhite": 0,
+        "maxPatch": 0,
+        "minResponse": 50.025,
+        "maxCase": ""
+      },
+      "pharmacy": {
+        "pixels": 683110,
+        "alpha": 0,
+        "nearWhite": 0,
+        "clippedRGB": 0,
+        "redClip": 0,
+        "maxWhite": 0,
+        "maxPatch": 0,
+        "minResponse": 31.41,
+        "maxCase": ""
+      },
+      "peak": {
+        "pixels": 683110,
+        "alpha": 0,
+        "nearWhite": 0,
+        "clippedRGB": 0,
+        "redClip": 6,
+        "maxWhite": 0,
+        "maxPatch": 0,
+        "minResponse": 15.314,
+        "maxCase": ""
+      }
+    },
+    "sniper": {
+      "poses": 542,
+      "gate": {
+        "pixels": 956480,
+        "alpha": 0,
+        "nearWhite": 0,
+        "clippedRGB": 0,
+        "redClip": 0,
+        "maxWhite": 0,
+        "maxPatch": 0,
+        "minResponse": 43.387,
+        "maxCase": ""
+      },
+      "pharmacy": {
+        "pixels": 956480,
+        "alpha": 0,
+        "nearWhite": 0,
+        "clippedRGB": 0,
+        "redClip": 0,
+        "maxWhite": 0,
+        "maxPatch": 0,
+        "minResponse": 29.293,
+        "maxCase": ""
+      },
+      "peak": {
+        "pixels": 956480,
+        "alpha": 0,
+        "nearWhite": 938,
+        "clippedRGB": 0,
+        "redClip": 9,
+        "maxWhite": 13,
+        "maxPatch": 5,
+        "minResponse": 14.642,
+        "maxCase": [
+          "walk_FL",
+          0.5,
+          true,
+          null,
+          1867
+        ]
+      }
+    },
+    "gunner": {
+      "poses": 542,
+      "gate": {
+        "pixels": 976694,
+        "alpha": 0,
+        "nearWhite": 0,
+        "clippedRGB": 0,
+        "redClip": 0,
+        "maxWhite": 0,
+        "maxPatch": 0,
+        "minResponse": 46.939,
+        "maxCase": ""
+      },
+      "pharmacy": {
+        "pixels": 976694,
+        "alpha": 0,
+        "nearWhite": 0,
+        "clippedRGB": 0,
+        "redClip": 0,
+        "maxWhite": 0,
+        "maxPatch": 0,
+        "minResponse": 28.141,
+        "maxCase": ""
+      },
+      "peak": {
+        "pixels": 976694,
+        "alpha": 0,
+        "nearWhite": 12,
+        "clippedRGB": 0,
+        "redClip": 84,
+        "maxWhite": 1,
+        "maxPatch": 1,
+        "minResponse": 15.779,
+        "maxCase": [
+          "fire_FL",
+          0.6666666666666666,
+          false,
+          null,
+          2130
+        ]
+      }
+    },
+    "medic": {
+      "poses": 642,
+      "gate": {
+        "pixels": 928210,
+        "alpha": 0,
+        "nearWhite": 0,
+        "clippedRGB": 0,
+        "redClip": 0,
+        "maxWhite": 0,
+        "maxPatch": 0,
+        "minResponse": 44.422,
+        "maxCase": ""
+      },
+      "pharmacy": {
+        "pixels": 928210,
+        "alpha": 0,
+        "nearWhite": 0,
+        "clippedRGB": 0,
+        "redClip": 0,
+        "maxWhite": 0,
+        "maxPatch": 0,
+        "minResponse": 29.518,
+        "maxCase": ""
+      },
+      "peak": {
+        "pixels": 928210,
+        "alpha": 0,
+        "nearWhite": 9982,
+        "clippedRGB": 0,
+        "redClip": 995,
+        "maxWhite": 38,
+        "maxPatch": 29,
+        "minResponse": 19.012,
+        "maxCase": [
+          "walk_BL",
+          0,
+          true,
+          true,
+          1284
+        ]
+      }
+    },
+    "engineer": {
+      "poses": 642,
+      "gate": {
+        "pixels": 1122596,
+        "alpha": 0,
+        "nearWhite": 0,
+        "clippedRGB": 0,
+        "redClip": 0,
+        "maxWhite": 0,
+        "maxPatch": 0,
+        "minResponse": 45.599,
+        "maxCase": ""
+      },
+      "pharmacy": {
+        "pixels": 1122596,
+        "alpha": 0,
+        "nearWhite": 0,
+        "clippedRGB": 0,
+        "redClip": 0,
+        "maxWhite": 0,
+        "maxPatch": 0,
+        "minResponse": 30.228,
+        "maxCase": ""
+      },
+      "peak": {
+        "pixels": 1122596,
+        "alpha": 0,
+        "nearWhite": 1030,
+        "clippedRGB": 0,
+        "redClip": 2699,
+        "maxWhite": 7,
+        "maxPatch": 4,
+        "minResponse": 16.519,
+        "maxCase": [
+          "walk_FL",
+          0.2916666666666667,
+          true,
+          true,
+          1776
+        ]
+      }
+    },
+    "commander": {
+      "poses": 642,
+      "gate": {
+        "pixels": 1064860,
+        "alpha": 0,
+        "nearWhite": 0,
+        "clippedRGB": 0,
+        "redClip": 0,
+        "maxWhite": 0,
+        "maxPatch": 0,
+        "minResponse": 43.741,
+        "maxCase": ""
+      },
+      "pharmacy": {
+        "pixels": 1064860,
+        "alpha": 0,
+        "nearWhite": 0,
+        "clippedRGB": 0,
+        "redClip": 0,
+        "maxWhite": 0,
+        "maxPatch": 0,
+        "minResponse": 27.392,
+        "maxCase": ""
+      },
+      "peak": {
+        "pixels": 1064860,
+        "alpha": 0,
+        "nearWhite": 171,
+        "clippedRGB": 0,
+        "redClip": 100,
+        "maxWhite": 3,
+        "maxPatch": 2,
+        "minResponse": 14.512,
+        "maxCase": [
+          "idle_FL",
+          0.125,
+          false,
+          null,
+          1913
+        ]
+      }
+    },
+    "zombie_common": {
+      "poses": 400,
+      "gate": {
+        "pixels": 608648,
+        "alpha": 0,
+        "nearWhite": 0,
+        "clippedRGB": 0,
+        "redClip": 0,
+        "maxWhite": 0,
+        "maxPatch": 0,
+        "minResponse": 46.448,
+        "maxCase": ""
+      },
+      "pharmacy": {
+        "pixels": 608648,
+        "alpha": 0,
+        "nearWhite": 0,
+        "clippedRGB": 0,
+        "redClip": 0,
+        "maxWhite": 0,
+        "maxPatch": 0,
+        "minResponse": 29.282,
+        "maxCase": ""
+      },
+      "peak": {
+        "pixels": 608648,
+        "alpha": 0,
+        "nearWhite": 90,
+        "clippedRGB": 0,
+        "redClip": 55,
+        "maxWhite": 3,
+        "maxPatch": 2,
+        "minResponse": 40.003,
+        "maxCase": [
+          "swipe_FL",
+          0.125,
+          true,
+          null,
+          1676
+        ]
+      }
+    },
+    "zombie_runner": {
+      "poses": 600,
+      "gate": {
+        "pixels": 764548,
+        "alpha": 0,
+        "nearWhite": 0,
+        "clippedRGB": 0,
+        "redClip": 0,
+        "maxWhite": 0,
+        "maxPatch": 0,
+        "minResponse": 41.297,
+        "maxCase": ""
+      },
+      "pharmacy": {
+        "pixels": 764548,
+        "alpha": 0,
+        "nearWhite": 0,
+        "clippedRGB": 0,
+        "redClip": 0,
+        "maxWhite": 0,
+        "maxPatch": 0,
+        "minResponse": 29.459,
+        "maxCase": ""
+      },
+      "peak": {
+        "pixels": 764548,
+        "alpha": 0,
+        "nearWhite": 12,
+        "clippedRGB": 0,
+        "redClip": 175,
+        "maxWhite": 1,
+        "maxPatch": 1,
+        "minResponse": 14.479,
+        "maxCase": [
+          "hit_FL",
+          0.08333333333333333,
+          false,
+          null,
+          1654
+        ]
+      }
+    },
+    "zombie_brute": {
+      "poses": 600,
+      "gate": {
+        "pixels": 1432174,
+        "alpha": 0,
+        "nearWhite": 0,
+        "clippedRGB": 0,
+        "redClip": 0,
+        "maxWhite": 0,
+        "maxPatch": 0,
+        "minResponse": 43.47,
+        "maxCase": ""
+      },
+      "pharmacy": {
+        "pixels": 1432174,
+        "alpha": 0,
+        "nearWhite": 0,
+        "clippedRGB": 0,
+        "redClip": 0,
+        "maxWhite": 0,
+        "maxPatch": 0,
+        "minResponse": 31.252,
+        "maxCase": ""
+      },
+      "peak": {
+        "pixels": 1432174,
+        "alpha": 0,
+        "nearWhite": 584,
+        "clippedRGB": 0,
+        "redClip": 185,
+        "maxWhite": 11,
+        "maxPatch": 5,
+        "minResponse": 15.728,
+        "maxCase": [
+          "slam_FL",
+          0.5,
+          true,
+          null,
+          2362
+        ]
+      }
+    }
+  },
+  "summary": {
+    "assault": 542,
+    "sniper": 542,
+    "gunner": 542,
+    "medic": 642,
+    "engineer": 642,
+    "commander": 642,
+    "zombie_common": 400,
+    "zombie_runner": 600,
+    "zombie_brute": 600
+  },
+  "street": {
+    "x": 14729,
+    "y": 14568
+  },
+  "gate": {
+    "x": 14618.41666,
+    "y": 14451.59618
+  },
+  "shop": {
+    "x": 14808.22089,
+    "y": 14916.19226
+  },
+  "error": 0
+}

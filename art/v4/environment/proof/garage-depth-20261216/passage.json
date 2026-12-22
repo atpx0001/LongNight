@@ -1,0 +1,194 @@
+{
+  "url": "http://127.0.0.1:18104/?demo=1",
+  "version": "Chrome/159.0.8154.59",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Version 26.6.2 (Build 25G83))",
+  "mode": "webgl2",
+  "role": "assault",
+  "viewport": [
+    1624,
+    750
+  ],
+  "clip": {
+    "x": 685,
+    "y": 247,
+    "width": 260,
+    "height": 185,
+    "scale": 1
+  },
+  "scripts": {
+    "/dist/scene.js": "9a40810e55f7868207c5e5bbc559dd9435441c5537a7afd5528a86c673b81be0",
+    "/dist/gate-frame.js": "bdb3a7fae573f610c6b0bc51bc866de1b5440aacd8f44081b6a69fbccd2fdf4a",
+    "/dist/actor-light.js": "867757d63b1f1c541665233ff5217cdbaf048f5776384aabab705146cea88a1e",
+    "/dist/scene-depth.js": "5a65b249f1b4e1debbc38246964e331b2ea6ffe1747e9a066564bf6016a2fa2f",
+    "/dist/spine-actor.js": "03128e89e0e4709c41fb2dd59d232fb9d1e0414d93d69d54aaf01f733f6c47cb",
+    "/dist/surface-shaders.js": "4afe629068488c522ceaa4a5c7af7fceabd5ab047f924706a9d9a01310d7551e"
+  },
+  "art": {
+    "/art/v4/lighting-lab/actors/assault-normal.png": "e317eac8f77a47a90cb7e530f1443ba47052323c562f6ad1a430d967defd69be",
+    "/art/v4/lighting-lab/actors/assault-material.png": "d62251d73c0a183e1ada688217211e343d7a48a98a25036811a28a4113cde715"
+  },
+  "errors": [],
+  "time": "ms from route start, [request, response, SHA256 of captured PNG]",
+  "enter": {
+    "input": [
+      {
+        "t": 2,
+        "press": "W",
+        "release": ""
+      },
+      {
+        "t": 677,
+        "press": "A",
+        "release": ""
+      },
+      {
+        "t": 1234,
+        "press": "",
+        "release": "AW"
+      }
+    ],
+    "frames": [
+      [
+        26,
+        76,
+        "ff5e6abcdfea8a0585e3713dd955c8dcf0905a25f3b643fb85da2491b2f4fae6"
+      ],
+      [
+        326,
+        378,
+        "9bed5c156b3a4bc9e065e77a487bc7d462d6f60d1ee67bd72c209861ba890ba8"
+      ],
+      [
+        491,
+        551,
+        "2097090feabff40e9132a77bafb2d714ad1997664004d61be0677e26d2a8e561"
+      ],
+      [
+        561,
+        628,
+        "142b8129111c4bff4567101f321d63ac86ae9f320b4fc10dde4fbacb9f9ad2fc"
+      ],
+      [
+        629,
+        674,
+        "4d32b5eb22d4b2fc423fbe5eab59aa6deee2ee8bd4a64ff125442955074bc756"
+      ],
+      [
+        704,
+        741,
+        "911d197b95bf7ac3a25ec701b5354c885125cdbfa80536074bcd68792f3fa5da"
+      ],
+      [
+        763,
+        809,
+        "a11d8262419965b8adbf85cf4b6d1b2caca60f0d244352df8b1f3bb6379483f9"
+      ],
+      [
+        828,
+        875,
+        "2b4ecb43b1ba32709f41b7988f5478982d48e8c51d7b1a29abad936f94d7918d"
+      ],
+      [
+        891,
+        943,
+        "f915b2c2a397be6d071e8ab7ddff4f20484a5757689630e58618dcaeedbf7163"
+      ],
+      [
+        966,
+        1008,
+        "9fc63924039119a868454de229d5402dbb8aa65640cca6e7e08ba1262f0441ba"
+      ],
+      [
+        1041,
+        1073,
+        "51e362cc16a70a8a3ce073a9ba0c1417b0ab6fc56920d32df0afbbc8d326c210"
+      ],
+      [
+        1311,
+        1343,
+        "d0d8ce77387cf93858e44a98960e18a5a1063dcb2cd2e82dc756ca99f902ebab"
+      ]
+    ]
+  },
+  "exit": {
+    "input": [
+      {
+        "t": 8,
+        "press": "SD",
+        "release": ""
+      },
+      {
+        "t": 566,
+        "press": "",
+        "release": "D"
+      },
+      {
+        "t": 1252,
+        "press": "",
+        "release": "S"
+      }
+    ],
+    "frames": [
+      [
+        30,
+        90,
+        "665fa6405a5bf44506a3e94dda6995e961525723cd379671d5c288df62c09fe9"
+      ],
+      [
+        132,
+        171,
+        "32a24d857b7979e0e3f8937e78b297343d7d6fd23232f039c8bbc1c5739a3ce9"
+      ],
+      [
+        205,
+        238,
+        "df94a37a8df8a33160eb59d334bf4a88a5287f116990ed12476efc7f1c1667d9"
+      ],
+      [
+        275,
+        307,
+        "834beeb9cb98ed91351f40749b2bcd6b1df870b31c10738f980bb0ce3e307975"
+      ],
+      [
+        342,
+        397,
+        "f2f840a0241dcb15b4cb2f7c14e7524c7e1244cd6edc492c0ba3a44bc8eaedc9"
+      ],
+      [
+        410,
+        472,
+        "df06e141662bbb7201b8e2f2ce5af483ff3afa33123c3d7cc92318d0c0db73d7"
+      ],
+      [
+        481,
+        565,
+        "4baaaffb181e89b89a4921ee0ddaf9f5e4d91ba44646b36e139e6a8a672ba187"
+      ],
+      [
+        566,
+        640,
+        "e1c118444f5b2d9d5d12ebc0aae0ecb70695471de11aed1f117be865c19ca7fb"
+      ],
+      [
+        640,
+        695,
+        "4642fc00757b1dc74768b9edfa9cbac6ac0c8758a0f753913cf54a617f56b4a2"
+      ],
+      [
+        713,
+        770,
+        "9e7c706171d551aadb43edba73f578b84a808d4bba1d34e31a59300a2d641247"
+      ],
+      [
+        867,
+        905,
+        "0c584049d90dda04b5099ebc2233f44d58b3652825ef522e1e82c803462e1ddd"
+      ],
+      [
+        1361,
+        1411,
+        "8ada99821af23f970dc3a82ace98e004f60eab072130f4232e77a91dc953f177"
+      ]
+    ]
+  }
+}

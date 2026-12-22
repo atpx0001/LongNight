@@ -1,0 +1,874 @@
+{
+  "chrome": "159.0.8154.59",
+  "errors": [],
+  "frames": 56,
+  "renderer": "ActorLighting + sampleLight, SpineActor",
+  "atlas": {
+    "commander": {
+      "regions": 136,
+      "unique": 130,
+      "changes": 31651,
+      "alphaChanges": 0,
+      "highBefore": 3819,
+      "highAfter": 163,
+      "bytes": 313858,
+      "oldRGBA": "a4c57c19c1cda02aa2a5dada5219f6252acb3551e248f5648c851284027549e0",
+      "publishedRGBA": "d5fdf378a4618edb9ff7902eb2aec463a32cf8878d0da587d05ac6ef0982c69e"
+    },
+    "medic": {
+      "regions": 129,
+      "unique": 124,
+      "changes": 37417,
+      "alphaChanges": 0,
+      "highBefore": 17307,
+      "highAfter": 11915,
+      "bytes": 277205,
+      "oldRGBA": "d04cb7e4a237af86fe03151ebf5572d7162981becde16b1d209d67ebb527ab09",
+      "publishedRGBA": "c0d958bbedbfce98e50080948c49a5211d74854a5eedba74f5f75a1bc07a8a93"
+    },
+    "engineer": {
+      "regions": 141,
+      "unique": 137,
+      "changes": 28268,
+      "alphaChanges": 0,
+      "highBefore": 1687,
+      "highAfter": 410,
+      "bytes": 355886,
+      "oldRGBA": "26d58a76d9c7af9479ea5df7750eab84f8ea3934c41ac2f28e49f574c77e4888",
+      "publishedRGBA": "80984c14a273b95d70b871099ba1dc623ad16a83768f0a2a719d11fbf5adc81e"
+    },
+    "assault": {
+      "regions": 89,
+      "unique": 88,
+      "changes": 13358,
+      "alphaChanges": 0,
+      "highBefore": 897,
+      "highAfter": 118,
+      "bytes": 164771,
+      "oldRGBA": "2d9b48862dd501a6bd9bb920ca729ef8af337bd27be331fa714fb10bd8881052",
+      "publishedRGBA": "4f24497a27330722c5a521497608cb98aa10d5fa798164ecdd6dcd7da8f8f3c1"
+    },
+    "sniper": {
+      "regions": 82,
+      "unique": 82,
+      "changes": 19861,
+      "alphaChanges": 0,
+      "highBefore": 4571,
+      "highAfter": 944,
+      "bytes": 227090,
+      "oldRGBA": "35df4c1e9add7cd81db3bf8e146c3744cdf96b6b87782dd42bd86f40e992e1bd",
+      "publishedRGBA": "41fc5d1bcb80ce01e1ce151e73feb20abce27433ddb18a0448bcf775d7924c8f"
+    },
+    "gunner": {
+      "regions": 85,
+      "unique": 83,
+      "changes": 19734,
+      "alphaChanges": 0,
+      "highBefore": 752,
+      "highAfter": 46,
+      "bytes": 209418,
+      "oldRGBA": "3995e6b825ce4880263ee9ada5111d966ce982e0039ecdb2c24d58e99a3c9eb4",
+      "publishedRGBA": "0d3fe53b240e9f3ed466724eb8b98e1864e96c1edb02b14593081f891525dacd"
+    },
+    "zombie_common": {
+      "regions": 108,
+      "unique": 107,
+      "changes": 31253,
+      "alphaChanges": 0,
+      "highBefore": 1823,
+      "highAfter": 83,
+      "bytes": 266605,
+      "oldRGBA": "dcb3bb66d1efa50d1d0b85824a9492a9ba02fbe6cec5d5787ae8d7c650a344a0",
+      "publishedRGBA": "318ba5167799fe1c6c1c3c787ed3002546f1121e22f5a78b81d500a12e768df1"
+    },
+    "zombie_runner": {
+      "regions": 196,
+      "unique": 196,
+      "changes": 49408,
+      "alphaChanges": 0,
+      "highBefore": 2355,
+      "highAfter": 0,
+      "bytes": 404129,
+      "oldRGBA": "be8d9cbd44642714d5553f8a4f061d3ba8c915c24c1b3137ed4e7b303b1f9acf",
+      "publishedRGBA": "3862b9fd7133e2289d68faa152d0d1f4fb948af67a40c2a7f9bb9b89106b0519"
+    },
+    "zombie_brute": {
+      "regions": 203,
+      "unique": 201,
+      "changes": 88087,
+      "alphaChanges": 0,
+      "highBefore": 3894,
+      "highAfter": 340,
+      "bytes": 678194,
+      "oldRGBA": "a734ffe09fd26bd22e285b0f2a4e2dc0d3dede2fe0c2322d9524ae9186d2ad9e",
+      "publishedRGBA": "ccc65ef67b1114cf993d04781dc4a09f538883f598f88414d6bd037b6fc2bf8c"
+    }
+  },
+  "animation": {
+    "commander": {
+      "poses": 321,
+      "alphaDiff": 0,
+      "clipped": 0
+    },
+    "medic": {
+      "poses": 321,
+      "alphaDiff": 0,
+      "clipped": 0
+    },
+    "engineer": {
+      "poses": 321,
+      "alphaDiff": 0,
+      "clipped": 0
+    },
+    "assault": {
+      "poses": 271,
+      "alphaDiff": 0,
+      "clipped": 0
+    },
+    "sniper": {
+      "poses": 271,
+      "alphaDiff": 0,
+      "clipped": 0
+    },
+    "gunner": {
+      "poses": 271,
+      "alphaDiff": 0,
+      "clipped": 0
+    },
+    "zombie_common": {
+      "poses": 200,
+      "alphaDiff": 0,
+      "clipped": 0
+    },
+    "zombie_runner": {
+      "poses": 300,
+      "alphaDiff": 0,
+      "clipped": 0
+    },
+    "zombie_brute": {
+      "poses": 300,
+      "alphaDiff": 0,
+      "clipped": 0
+    }
+  },
+  "mirrorChecks": [
+    {
+      "id": "commander",
+      "back": false,
+      "mirror": false,
+      "lamp": "garage",
+      "left": 8.61,
+      "right": 63.59,
+      "toward": true
+    },
+    {
+      "id": "commander",
+      "back": false,
+      "mirror": false,
+      "lamp": "pharmacy",
+      "left": 49.72,
+      "right": 13.6,
+      "toward": true
+    },
+    {
+      "id": "commander",
+      "back": false,
+      "mirror": true,
+      "lamp": "garage",
+      "left": 14.38,
+      "right": 45.07,
+      "toward": true
+    },
+    {
+      "id": "commander",
+      "back": false,
+      "mirror": true,
+      "lamp": "pharmacy",
+      "left": 50.38,
+      "right": 11.4,
+      "toward": true
+    },
+    {
+      "id": "commander",
+      "back": true,
+      "mirror": false,
+      "lamp": "garage",
+      "left": 8.9,
+      "right": 59.21,
+      "toward": true
+    },
+    {
+      "id": "commander",
+      "back": true,
+      "mirror": false,
+      "lamp": "pharmacy",
+      "left": 51.05,
+      "right": 13.59,
+      "toward": true
+    },
+    {
+      "id": "commander",
+      "back": true,
+      "mirror": true,
+      "lamp": "garage",
+      "left": 13.7,
+      "right": 48.19,
+      "toward": true
+    },
+    {
+      "id": "commander",
+      "back": true,
+      "mirror": true,
+      "lamp": "pharmacy",
+      "left": 49.65,
+      "right": 11.34,
+      "toward": true
+    },
+    {
+      "id": "medic",
+      "back": false,
+      "mirror": false,
+      "lamp": "garage",
+      "left": 7.04,
+      "right": 44.56,
+      "toward": true
+    },
+    {
+      "id": "medic",
+      "back": false,
+      "mirror": false,
+      "lamp": "pharmacy",
+      "left": 44.65,
+      "right": 11.45,
+      "toward": true
+    },
+    {
+      "id": "medic",
+      "back": false,
+      "mirror": true,
+      "lamp": "garage",
+      "left": 8.64,
+      "right": 40.15,
+      "toward": true
+    },
+    {
+      "id": "medic",
+      "back": false,
+      "mirror": true,
+      "lamp": "pharmacy",
+      "left": 47.92,
+      "right": 10.1,
+      "toward": true
+    },
+    {
+      "id": "medic",
+      "back": true,
+      "mirror": false,
+      "lamp": "garage",
+      "left": 6.97,
+      "right": 42.47,
+      "toward": true
+    },
+    {
+      "id": "medic",
+      "back": true,
+      "mirror": false,
+      "lamp": "pharmacy",
+      "left": 46.91,
+      "right": 11.64,
+      "toward": true
+    },
+    {
+      "id": "medic",
+      "back": true,
+      "mirror": true,
+      "lamp": "garage",
+      "left": 8.75,
+      "right": 43.01,
+      "toward": true
+    },
+    {
+      "id": "medic",
+      "back": true,
+      "mirror": true,
+      "lamp": "pharmacy",
+      "left": 46.01,
+      "right": 10.06,
+      "toward": true
+    },
+    {
+      "id": "engineer",
+      "back": false,
+      "mirror": false,
+      "lamp": "garage",
+      "left": 6.83,
+      "right": 42.27,
+      "toward": true
+    },
+    {
+      "id": "engineer",
+      "back": false,
+      "mirror": false,
+      "lamp": "pharmacy",
+      "left": 45.66,
+      "right": 13.08,
+      "toward": true
+    },
+    {
+      "id": "engineer",
+      "back": false,
+      "mirror": true,
+      "lamp": "garage",
+      "left": 9.35,
+      "right": 36.17,
+      "toward": true
+    },
+    {
+      "id": "engineer",
+      "back": false,
+      "mirror": true,
+      "lamp": "pharmacy",
+      "left": 52.24,
+      "right": 10.98,
+      "toward": true
+    },
+    {
+      "id": "engineer",
+      "back": true,
+      "mirror": false,
+      "lamp": "garage",
+      "left": 7.37,
+      "right": 37.65,
+      "toward": true
+    },
+    {
+      "id": "engineer",
+      "back": true,
+      "mirror": false,
+      "lamp": "pharmacy",
+      "left": 48.16,
+      "right": 12.63,
+      "toward": true
+    },
+    {
+      "id": "engineer",
+      "back": true,
+      "mirror": true,
+      "lamp": "garage",
+      "left": 8.24,
+      "right": 39.78,
+      "toward": true
+    },
+    {
+      "id": "engineer",
+      "back": true,
+      "mirror": true,
+      "lamp": "pharmacy",
+      "left": 48.71,
+      "right": 11.4,
+      "toward": true
+    },
+    {
+      "id": "assault",
+      "back": false,
+      "mirror": false,
+      "lamp": "garage",
+      "left": 9.19,
+      "right": 42.07,
+      "toward": true
+    },
+    {
+      "id": "assault",
+      "back": false,
+      "mirror": false,
+      "lamp": "pharmacy",
+      "left": 49.62,
+      "right": 12.09,
+      "toward": true
+    },
+    {
+      "id": "assault",
+      "back": false,
+      "mirror": true,
+      "lamp": "garage",
+      "left": 8.84,
+      "right": 46.22,
+      "toward": true
+    },
+    {
+      "id": "assault",
+      "back": false,
+      "mirror": true,
+      "lamp": "pharmacy",
+      "left": 46.94,
+      "right": 12.16,
+      "toward": true
+    },
+    {
+      "id": "assault",
+      "back": true,
+      "mirror": false,
+      "lamp": "garage",
+      "left": 9.35,
+      "right": 46.71,
+      "toward": true
+    },
+    {
+      "id": "assault",
+      "back": true,
+      "mirror": false,
+      "lamp": "pharmacy",
+      "left": 48.23,
+      "right": 12.98,
+      "toward": true
+    },
+    {
+      "id": "assault",
+      "back": true,
+      "mirror": true,
+      "lamp": "garage",
+      "left": 10.34,
+      "right": 43.89,
+      "toward": true
+    },
+    {
+      "id": "assault",
+      "back": true,
+      "mirror": true,
+      "lamp": "pharmacy",
+      "left": 49.35,
+      "right": 12.51,
+      "toward": true
+    },
+    {
+      "id": "sniper",
+      "back": false,
+      "mirror": false,
+      "lamp": "garage",
+      "left": 10.69,
+      "right": 47.49,
+      "toward": true
+    },
+    {
+      "id": "sniper",
+      "back": false,
+      "mirror": false,
+      "lamp": "pharmacy",
+      "left": 54.46,
+      "right": 10.29,
+      "toward": true
+    },
+    {
+      "id": "sniper",
+      "back": false,
+      "mirror": true,
+      "lamp": "garage",
+      "left": 8.07,
+      "right": 52.55,
+      "toward": true
+    },
+    {
+      "id": "sniper",
+      "back": false,
+      "mirror": true,
+      "lamp": "pharmacy",
+      "left": 47.68,
+      "right": 12.89,
+      "toward": true
+    },
+    {
+      "id": "sniper",
+      "back": true,
+      "mirror": false,
+      "lamp": "garage",
+      "left": 12.69,
+      "right": 50.2,
+      "toward": true
+    },
+    {
+      "id": "sniper",
+      "back": true,
+      "mirror": false,
+      "lamp": "pharmacy",
+      "left": 51.82,
+      "right": 9.75,
+      "toward": true
+    },
+    {
+      "id": "sniper",
+      "back": true,
+      "mirror": true,
+      "lamp": "garage",
+      "left": 7.57,
+      "right": 49.28,
+      "toward": true
+    },
+    {
+      "id": "sniper",
+      "back": true,
+      "mirror": true,
+      "lamp": "pharmacy",
+      "left": 49.76,
+      "right": 14.89,
+      "toward": true
+    },
+    {
+      "id": "gunner",
+      "back": false,
+      "mirror": false,
+      "lamp": "garage",
+      "left": 9.28,
+      "right": 48.1,
+      "toward": true
+    },
+    {
+      "id": "gunner",
+      "back": false,
+      "mirror": false,
+      "lamp": "pharmacy",
+      "left": 52.45,
+      "right": 11.95,
+      "toward": true
+    },
+    {
+      "id": "gunner",
+      "back": false,
+      "mirror": true,
+      "lamp": "garage",
+      "left": 9.7,
+      "right": 46.12,
+      "toward": true
+    },
+    {
+      "id": "gunner",
+      "back": false,
+      "mirror": true,
+      "lamp": "pharmacy",
+      "left": 50.31,
+      "right": 12.5,
+      "toward": true
+    },
+    {
+      "id": "gunner",
+      "back": true,
+      "mirror": false,
+      "lamp": "garage",
+      "left": 10.36,
+      "right": 46.76,
+      "toward": true
+    },
+    {
+      "id": "gunner",
+      "back": true,
+      "mirror": false,
+      "lamp": "pharmacy",
+      "left": 51.55,
+      "right": 11.44,
+      "toward": true
+    },
+    {
+      "id": "gunner",
+      "back": true,
+      "mirror": true,
+      "lamp": "garage",
+      "left": 8.69,
+      "right": 45.53,
+      "toward": true
+    },
+    {
+      "id": "gunner",
+      "back": true,
+      "mirror": true,
+      "lamp": "pharmacy",
+      "left": 51.99,
+      "right": 13.61,
+      "toward": true
+    },
+    {
+      "id": "zombie_common",
+      "back": false,
+      "mirror": false,
+      "lamp": "garage",
+      "left": 6,
+      "right": 46.75,
+      "toward": true
+    },
+    {
+      "id": "zombie_common",
+      "back": false,
+      "mirror": false,
+      "lamp": "pharmacy",
+      "left": 51.44,
+      "right": 12.86,
+      "toward": true
+    },
+    {
+      "id": "zombie_common",
+      "back": false,
+      "mirror": true,
+      "lamp": "garage",
+      "left": 8.71,
+      "right": 43.87,
+      "toward": true
+    },
+    {
+      "id": "zombie_common",
+      "back": false,
+      "mirror": true,
+      "lamp": "pharmacy",
+      "left": 56.27,
+      "right": 9.42,
+      "toward": true
+    },
+    {
+      "id": "zombie_common",
+      "back": true,
+      "mirror": false,
+      "lamp": "garage",
+      "left": 6.33,
+      "right": 43.55,
+      "toward": true
+    },
+    {
+      "id": "zombie_common",
+      "back": true,
+      "mirror": false,
+      "lamp": "pharmacy",
+      "left": 47.56,
+      "right": 13.01,
+      "toward": true
+    },
+    {
+      "id": "zombie_common",
+      "back": true,
+      "mirror": true,
+      "lamp": "garage",
+      "left": 8.16,
+      "right": 39.9,
+      "toward": true
+    },
+    {
+      "id": "zombie_common",
+      "back": true,
+      "mirror": true,
+      "lamp": "pharmacy",
+      "left": 54.71,
+      "right": 10.08,
+      "toward": true
+    },
+    {
+      "id": "zombie_runner",
+      "back": false,
+      "mirror": false,
+      "lamp": "garage",
+      "left": 4.92,
+      "right": 48.76,
+      "toward": true
+    },
+    {
+      "id": "zombie_runner",
+      "back": false,
+      "mirror": false,
+      "lamp": "pharmacy",
+      "left": 57.03,
+      "right": 16.91,
+      "toward": true
+    },
+    {
+      "id": "zombie_runner",
+      "back": false,
+      "mirror": true,
+      "lamp": "garage",
+      "left": 10.88,
+      "right": 49.79,
+      "toward": true
+    },
+    {
+      "id": "zombie_runner",
+      "back": false,
+      "mirror": true,
+      "lamp": "pharmacy",
+      "left": 61.6,
+      "right": 8.16,
+      "toward": true
+    },
+    {
+      "id": "zombie_runner",
+      "back": true,
+      "mirror": false,
+      "lamp": "garage",
+      "left": 6.05,
+      "right": 42.98,
+      "toward": true
+    },
+    {
+      "id": "zombie_runner",
+      "back": true,
+      "mirror": false,
+      "lamp": "pharmacy",
+      "left": 53.24,
+      "right": 15.39,
+      "toward": true
+    },
+    {
+      "id": "zombie_runner",
+      "back": true,
+      "mirror": true,
+      "lamp": "garage",
+      "left": 9.67,
+      "right": 45.05,
+      "toward": true
+    },
+    {
+      "id": "zombie_runner",
+      "back": true,
+      "mirror": true,
+      "lamp": "pharmacy",
+      "left": 57.49,
+      "right": 9.38,
+      "toward": true
+    },
+    {
+      "id": "zombie_brute",
+      "back": false,
+      "mirror": false,
+      "lamp": "garage",
+      "left": 5.69,
+      "right": 43.96,
+      "toward": true
+    },
+    {
+      "id": "zombie_brute",
+      "back": false,
+      "mirror": false,
+      "lamp": "pharmacy",
+      "left": 49.69,
+      "right": 9.47,
+      "toward": true
+    },
+    {
+      "id": "zombie_brute",
+      "back": false,
+      "mirror": true,
+      "lamp": "garage",
+      "left": 7.17,
+      "right": 43.15,
+      "toward": true
+    },
+    {
+      "id": "zombie_brute",
+      "back": false,
+      "mirror": true,
+      "lamp": "pharmacy",
+      "left": 49.11,
+      "right": 8.54,
+      "toward": true
+    },
+    {
+      "id": "zombie_brute",
+      "back": true,
+      "mirror": false,
+      "lamp": "garage",
+      "left": 6.97,
+      "right": 42.8,
+      "toward": true
+    },
+    {
+      "id": "zombie_brute",
+      "back": true,
+      "mirror": false,
+      "lamp": "pharmacy",
+      "left": 50.68,
+      "right": 9.86,
+      "toward": true
+    },
+    {
+      "id": "zombie_brute",
+      "back": true,
+      "mirror": true,
+      "lamp": "garage",
+      "left": 6.88,
+      "right": 45.77,
+      "toward": true
+    },
+    {
+      "id": "zombie_brute",
+      "back": true,
+      "mirror": true,
+      "lamp": "pharmacy",
+      "left": 49.76,
+      "right": 9.3,
+      "toward": true
+    }
+  ],
+  "study": {
+    "cardLamps": [
+      {
+        "at": {
+          "x": 14845,
+          "y": 14485
+        },
+        "color": "#8aafd7",
+        "k": 0.23120231407064096,
+        "side": 0.00507795956491312,
+        "sx": 4.852147464226136,
+        "sy": 4.627043248716622
+      },
+      {
+        "at": {
+          "x": 14627,
+          "y": 14480
+        },
+        "color": "#ffb86b",
+        "k": 0.8570035292775526,
+        "side": 0.7701462075911306,
+        "sx": -18.048203362109245,
+        "sy": 1.295164885097662
+      },
+      {
+        "at": {
+          "x": 14836,
+          "y": 14904
+        },
+        "color": "#62e7bf",
+        "k": 0.9770106849505724,
+        "side": -0.8566722759194086,
+        "sx": 21.723453438418545,
+        "sy": 7.870814076688419
+      },
+      {
+        "at": {
+          "x": 15075.5,
+          "y": 14456
+        },
+        "color": "#ffaf59",
+        "k": 1,
+        "side": 0.34504044048329796,
+        "sx": -10.657962740647557,
+        "sy": 8.199379832632141
+      }
+    ],
+    "x": [
+      15035,
+      15116
+    ],
+    "y": 14456,
+    "maxStep": 0.16124904549478733,
+    "midpoint": [
+      {
+        "x": 15075,
+        "k": 1,
+        "side": 0.34747155076360486,
+        "sx": -10.678871346538276,
+        "sy": 8.196430881685005
+      },
+      {
+        "x": 15076,
+        "k": 1,
+        "side": 0.34266064404177066,
+        "sx": -10.637670094702754,
+        "sy": 8.20237198151295
+      }
+    ]
+  }
+}

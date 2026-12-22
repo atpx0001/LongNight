@@ -1,0 +1,148 @@
+{
+  "width": 1624,
+  "stage": "final",
+  "points": {
+    "threshold": {
+      "x": 14605.915143891221,
+      "y": 14445.388900163085,
+      "facing": {
+        "x": -0.9855985596534889,
+        "y": -0.16910197872576277
+      },
+      "role": "assault",
+      "ms": 11520
+    },
+    "stride-2632": {
+      "x": 14582.260778459537,
+      "y": 14441.330452673667,
+      "facing": {
+        "x": -0.9855985596534889,
+        "y": -0.16910197872576277
+      },
+      "role": "assault",
+      "ms": 11936
+    },
+    "under": {
+      "x": 14632,
+      "y": 14448,
+      "facing": {
+        "x": -0.9855985596534889,
+        "y": -0.16910197872576277
+      },
+      "role": "assault",
+      "ms": 12640
+    },
+    "outside": {
+      "x": 14693,
+      "y": 14525,
+      "facing": {
+        "x": -0.9855985596534889,
+        "y": -0.16910197872576277
+      },
+      "role": "assault",
+      "ms": 13344
+    }
+  },
+  "meta": [
+    {
+      "version": "before-exact",
+      "maps": {
+        "normal": "7d1851fa84ff258b6b4cf20b725e22966651ebc5e54e9239ea1da0f95948eff1",
+        "material": "57bd056c627fe2cd4bb9177061f6109599c89c5573ca332ed45008da94dc4679"
+      },
+      "records": [
+        {
+          "file": "before-exact/webgl2-1624-threshold.png",
+          "sha256": "6b0a01d64834d9a15a5d3643c6271e44fa3e36266110d8115989a29db1e3b34c"
+        },
+        {
+          "file": "before-exact/webgl2-1624-stride-2632.png",
+          "sha256": "b191ac2108654db568b48cc06baf289c44e144fa7147209ec4f0f05baca07f67"
+        },
+        {
+          "file": "before-exact/webgl2-1624-under.png",
+          "sha256": "566cd38a3c7a4b6ce4dc52cc0abea6a0b87680f332b07d8b1646f95d64eba952"
+        },
+        {
+          "file": "before-exact/webgl2-1624-outside.png",
+          "sha256": "bb85d08c54b9d41d8743ee76f7d31d8ec51f97d312a9cd05fe7022d49ac1a554"
+        }
+      ]
+    },
+    {
+      "version": "contact",
+      "maps": {
+        "normal": "7d1851fa84ff258b6b4cf20b725e22966651ebc5e54e9239ea1da0f95948eff1",
+        "material": "57bd056c627fe2cd4bb9177061f6109599c89c5573ca332ed45008da94dc4679"
+      },
+      "records": [
+        {
+          "file": "contact/webgl2-1624-threshold.png",
+          "sha256": "6539e9edf8f782df5aa08d0d606c00796adeeae3f86297b19b813b6a5e579a38"
+        },
+        {
+          "file": "contact/webgl2-1624-stride-2632.png",
+          "sha256": "6a969d1faf275b61c7a241167cecce8e35389878fe2e8f7bb18a3ddc336f9ea3"
+        },
+        {
+          "file": "contact/webgl2-1624-under.png",
+          "sha256": "940572d8a35e1a3f8da121a65953a1a64c064a989014393b7cff5ffab6fe18d4"
+        },
+        {
+          "file": "contact/webgl2-1624-outside.png",
+          "sha256": "59114f07c28e141294c81316b59c1fa754fa4062b63abf2eed616748077380d8"
+        }
+      ]
+    },
+    {
+      "version": "height",
+      "maps": {
+        "normal": "7d1851fa84ff258b6b4cf20b725e22966651ebc5e54e9239ea1da0f95948eff1",
+        "material": "57bd056c627fe2cd4bb9177061f6109599c89c5573ca332ed45008da94dc4679"
+      },
+      "records": [
+        {
+          "file": "height/webgl2-1624-threshold.png",
+          "sha256": "1ec5fe54cf139b019a90bfcf8da5181a8ac19cb2ff0e55f31992775c572d8192"
+        },
+        {
+          "file": "height/webgl2-1624-stride-2632.png",
+          "sha256": "897432bbffc33787e7bcf96d6d580a5688bd5b7d0388a31ea5059c76f18bf2f2"
+        },
+        {
+          "file": "height/webgl2-1624-under.png",
+          "sha256": "4bd85234b05ba4d87afe4214a5d64ec349eadfe593584cc0e52ecc4b3f2405b3"
+        },
+        {
+          "file": "height/webgl2-1624-outside.png",
+          "sha256": "118f17239fbad046a7e6374ebfe6a1d66e2519a350b850cbe60a0c5602d6e352"
+        }
+      ]
+    },
+    {
+      "version": "final",
+      "maps": {
+        "normal": "e317eac8f77a47a90cb7e530f1443ba47052323c562f6ad1a430d967defd69be",
+        "material": "d62251d73c0a183e1ada688217211e343d7a48a98a25036811a28a4113cde715"
+      },
+      "records": [
+        {
+          "file": "final/webgl2-1624-threshold.png",
+          "sha256": "14072ff2ecbad1ddbb4c80e27ed9fb548508961a9c5639fa9e86c7b50edc792a"
+        },
+        {
+          "file": "final/webgl2-1624-stride-2632.png",
+          "sha256": "67a6c93298485439131e0cf8d7bf33d36f29525f04a970cf3b8da5608acdda32"
+        },
+        {
+          "file": "final/webgl2-1624-under.png",
+          "sha256": "450208d36a04684d8af6a27e8b8df44acae64e08361f54bdef8ca20c62c9fe6b"
+        },
+        {
+          "file": "final/webgl2-1624-outside.png",
+          "sha256": "88038726bdb2554b5972959bdf65881fefe1e8a4c955fba2fe362bb2e93bd7bb"
+        }
+      ]
+    }
+  ]
+}

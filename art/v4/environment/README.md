@@ -1,10 +1,18 @@
 # LongNight v4 · 车库街口
 
+**默认 WebGL2 光照**　[32 组全量材质](lighting-lab/README.md) · [灯位与接入](lighting-lab/FULL.md) · [同机位实机](lighting-lab/REVIEW.md)
+
+**当前雨夜像素版**　[场景接入说明](EMBER.md) · [28 张贴图索引](ember/index.json) · [维修车与车影](VAN.md) · [灯位与光色](LIGHTING.md)
+
+[原工位与独立车对照](proof/van/bay-comparison.png) · [实际东口](proof/van/threshold.png) · [车影三稿](proof/van/shadow-comparison.png) · [车侧与车尾](proof/van/depth.png) · [转身走出车库](proof/van/motion.png)
+
+## 首轮 v4 环境与回退资源
+
 [调整前后](proof/compare.png) · [桌面原图](proof/junction.png) · [812 × 375](proof/junction-phone.png) · [原地转向](proof/junction-west.png) · [六职业同站位](proof/junction-roles.png) · [风格标准与核对记录](STYLE.md)
 
 ![同一机位两次 Chrome 试玩的 1× 局部](proof/compare.png)
 
-## 运行时资源
+## 首轮回退资源
 
 客户端使用 `./art/v4/environment/<名称>.png`。本目录根下共 **12 张**，其中十张 RGB、两张带透明度的 RGBA。均为每通道 8 位 sRGB。原图、脚本、预览与文档不参与加载。地图及碰撞沿用[正式街区](../../../shared/config/maps/garage-district.json)。
 

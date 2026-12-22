@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 34" shape-rendering="crispEdges">
+  <title>车库街区夜线</title>
+  <!-- A low city silhouette inside the UI. All coordinates are on the pixel grid. -->
+  <path fill="#3b5a6c" d="M4 16h9v1H4zm21-8h14v1H25zm4-1h6v1h-6zm26 4h8v1h-8zm8-8h6v1h-6zm31 6h20v1H94zm5-1h9v1h-9z"/>
+  <path fill="#7795a3" d="M13 7h1v1h-1zm35-2h1v1h-1zm-2 8h1v1h-1zm62-10h1v1h-1zm-45 12h1v1h-1z"/>
+  <path fill="#d3763f" d="M78 2h9v1h3v2h2v2h1v3h1v8h-1v2h-2v2h-2v2H76v-1h-2v-2h-2v-3h-1v-8h1V7h1V5h2V3h3z"/>
+  <path fill="#ffbb5e" d="M78 2h9v1h2v2h2v2h1v3h1v7h-1v3h-2v2H76v-1h-2v-2h-2V9h1V7h1V5h2V3h2z"/>
+  <path fill="#ffe49a" d="M78 3h8v1h2v1h2v2h1v2h1v7h-1v2h-3v-3h-2v-1h-4v2h-3v2h-4v-1h-2V9h1V7h1V5h3z"/>
+  <path fill="#fdb65c" d="M76 9h2V7h4v1h2v2h-3v1h-2v2h-3zm9-3h2v2h-2zm2 5h4v2h-2v1h-2z"/>
+  <path fill="#a86f50" d="M67 14h12v1H67zm0 3h17v1H67zm20-2h13v1H87z"/>
+  <path fill="#355262" d="M0 32h6v-5h3v-2h7v5h6V17h5v-2h5v2h2v10h4v-5h6v2h3v6h5V19h7v-2h4v13h4v-8h4v-2h5v-2h3v8h9v-3h4v-2h10v6h4V14h6v6h4v14H0z"/>
+  <path fill="#678494" d="M26 19h3v1h-3zm0 3h3v1h-3zm13 2h2v2h-2zm15-3h1v3h-1zm5-2h2v1h-2zm10 5h2v1h-2zm30-1h1v2h-1zm9-7h2v2h-2z"/>
+  <path fill="#13283b" d="M4 32h7v-4h6v-2h5v3h5v-5h6v-3h5v8h5v-3h6v4h8v-4h6v-3h2v-1h12v2h4v5h7V18h2v-2h5v2h2v10h3v-4h5v-3h7v5h4v8H4z"/>
+  <path fill="#081626" d="M0 33h14v-1h4v-3h6v3h7v-5h4v3h2v1h7v-1h4v-2h6v2h6v1h9v-4h8v3h5v-2h4v-3h5v1h4v4h10v-2h11v6H0z"/>
+  <path fill="#ffb95e" d="M13 26h2v1h-2zm11-7h1v1h-1zm1 7h1v1h-1zm11-3h1v2h-1zm10 4h2v1h-2zm4 3h2v1h-2zm15-6h2v2h-2zm3 0h2v2h-2zm3 0h2v1h-2zm21-4h1v1h-1zm0 2h1v1h-1zm13 1h3v1h-3zm5 0h1v1h-1z"/>
+  <path fill="#6fe8cb" d="M22 27h1v1h-1zm9-1h1v1h-1zm23-1h1v1h-1zm18 4h4v1h-4zm23-9h1v2h-1zm9 7h1v1h-1z"/>
+  <path fill="#091422" d="M18 18h1v16h-1zm-2 1h5v1h-5zm0 2h5v1h-5zm34-9h1v22h-1zm-3 2h7v1h-7zm0 2h7v1h-7zm42-5h1v23h-1zm-2 1h6v1h-6zm0 2h6v1h-6z"/>
+  <path fill="none" stroke="#091422" stroke-width=".75" d="M2 20Q9 24 18 20Q33 26 50 14Q68 25 90 12Q104 20 116 15M17 22Q30 29 50 16Q73 26 90 14"/>
+</svg>

@@ -1,0 +1,261 @@
+{
+  "chrome": "Chrome/159.0.8154.59",
+  "entry": "/?demo=1",
+  "clientArea": [
+    1624,
+    750
+  ],
+  "environment": [
+    "asphalt.png",
+    "curbs.png",
+    "east-passage.png",
+    "garage-east-north.png",
+    "garage-east-south.png",
+    "garage-floor.png",
+    "garage-north.png",
+    "garage-south.png",
+    "north-east.png",
+    "north-roof.png",
+    "north-south.png",
+    "pavement.png",
+    "pharmacy-east.png",
+    "pharmacy-roof.png",
+    "pharmacy-south.png",
+    "store-east.png",
+    "store-roof.png",
+    "store-south.png",
+    "warehouse-east.png",
+    "warehouse-roof.png",
+    "warehouse-south.png",
+    "west-shutter-closed.png",
+    "west-shutter-open.png",
+    "wet-amber.png",
+    "wet-mint.png",
+    "wet-sky.png"
+  ],
+  "spine": [
+    "assault.atlas",
+    "assault.json",
+    "assault.png",
+    "commander.atlas",
+    "commander.json",
+    "commander.png",
+    "engineer.atlas",
+    "engineer.json",
+    "engineer.png",
+    "gunner.atlas",
+    "gunner.json",
+    "gunner.png",
+    "medic.atlas",
+    "medic.json",
+    "medic.png",
+    "sniper.atlas",
+    "sniper.json",
+    "sniper.png",
+    "zombie_brute.atlas",
+    "zombie_brute.json",
+    "zombie_brute.png",
+    "zombie_common.atlas",
+    "zombie_common.json",
+    "zombie_common.png",
+    "zombie_runner.atlas",
+    "zombie_runner.json",
+    "zombie_runner.png"
+  ],
+  "errors": [],
+  "log": [
+    {
+      "frame": "east",
+      "look": null
+    },
+    {
+      "frame": "west",
+      "look": [
+        575,
+        162
+      ]
+    },
+    {
+      "frame": "pharmacy",
+      "look": [
+        495,
+        552
+      ]
+    },
+    {
+      "keys": "W",
+      "ms": 650
+    },
+    {
+      "frame": "threshold",
+      "look": [
+        687,
+        236
+      ]
+    },
+    {
+      "keys": "WA",
+      "ms": 805
+    },
+    {
+      "frame": "garage",
+      "look": [
+        877,
+        112
+      ]
+    },
+    {
+      "keys": "S",
+      "ms": 355
+    },
+    {
+      "frame": "workshop",
+      "look": [
+        882,
+        164
+      ]
+    },
+    {
+      "keys": "W",
+      "ms": 355
+    },
+    {
+      "keys": "SD",
+      "ms": 1220
+    },
+    {
+      "frame": "street",
+      "look": [
+        1055,
+        510
+      ]
+    },
+    {
+      "keys": "S",
+      "ms": 1020
+    },
+    {
+      "frame": "dispensary",
+      "look": [
+        465,
+        423
+      ]
+    }
+  ],
+  "visualChecks": {
+    "fog": {
+      "pharmacyRoof": {
+        "rect": [
+          450,
+          367,
+          54,
+          42
+        ],
+        "count": 2267,
+        "medianRatio": 0.4957,
+        "within3": 0.9921
+      },
+      "pharmacyCurb": {
+        "rect": [
+          636,
+          549,
+          32,
+          25
+        ],
+        "count": 800,
+        "medianRatio": 0.4964,
+        "within3": 0.9663
+      },
+      "mintReflection": {
+        "rect": [
+          599,
+          607,
+          51,
+          54
+        ],
+        "count": 2754,
+        "medianRatio": 0.4972,
+        "within3": 0.9898
+      },
+      "storeSide": {
+        "rect": [
+          143,
+          175,
+          61,
+          40
+        ],
+        "count": 2440,
+        "medianRatio": 0.4957,
+        "within3": 0.9918
+      },
+      "warehouseDoor": {
+        "rect": [
+          1131,
+          387,
+          68,
+          45
+        ],
+        "count": 3060,
+        "medianRatio": 0.4973,
+        "within3": 1
+      },
+      "warehouseRoof": {
+        "rect": [
+          1226,
+          208,
+          51,
+          40
+        ],
+        "count": 2040,
+        "medianRatio": 0.4961,
+        "within3": 0.9912
+      },
+      "crossing": {
+        "rect": [
+          1000,
+          506,
+          48,
+          50
+        ],
+        "count": 2400,
+        "medianRatio": 0.4968,
+        "within3": 0.9917
+      }
+    },
+    "crossings": {
+      "threshold": {
+        "screenOffset": [
+          -32,
+          90
+        ],
+        "meanGreenError": 5,
+        "estimatedWorld": [
+          14662,
+          14455
+        ]
+      },
+      "garage": {
+        "screenOffset": [
+          83,
+          206
+        ],
+        "meanGreenError": 4.24,
+        "estimatedWorld": [
+          14464,
+          14421
+        ]
+      },
+      "street": {
+        "screenOffset": [
+          -87,
+          35
+        ],
+        "meanGreenError": 5.55,
+        "estimatedWorld": [
+          14756,
+          14471
+        ]
+      }
+    }
+  }
+}

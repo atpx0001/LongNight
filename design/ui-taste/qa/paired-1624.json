@@ -1,0 +1,6456 @@
+{
+  "browser": "159.0.8154.59",
+  "url": "http://127.0.0.1:18106/",
+  "source": "914225 / 18099, recorded personal websocket updates, desktop Chrome clock held between styles",
+  "events": {
+    "lobby": {
+      "world": "0679526f97df2cebbc31d7f7f5396243a279f82a864aed8b8a16edb5f4869b8f",
+      "matching": true,
+      "classic": {
+        "zones": {
+          "#status": [
+            97,
+            603,
+            455,
+            20
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v3/ui/demo-hud-icons.png\")",
+          "#look-button svg": "none",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "cover-toggle",
+            5
+          ],
+          [
+            "create-button",
+            5
+          ],
+          [
+            "demo-button",
+            5
+          ],
+          [
+            "join-button",
+            5
+          ],
+          [
+            "guide-button",
+            5
+          ]
+        ],
+        "skin": "classic",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "cover-toggle",
+            "box": [
+              1562,
+              689,
+              38,
+              34
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "SUMMARY",
+            "box": [
+              1562,
+              27,
+              38,
+              38
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "player-name",
+            "box": [
+              97,
+              316,
+              455,
+              47
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "create-button",
+            "box": [
+              97,
+              379,
+              238,
+              54
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "demo-button",
+            "box": [
+              349,
+              379,
+              203,
+              54
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "room-code",
+            "box": [
+              97,
+              494,
+              340,
+              47
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "join-button",
+            "box": [
+              447,
+              494,
+              105,
+              47
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "guide-button",
+            "box": [
+              97,
+              556,
+              101,
+              32
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [],
+        "status": "",
+        "wave": "",
+        "role": "",
+        "points": "",
+        "team": "",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "not all"
+          ]
+        ]
+      },
+      "taste": {
+        "zones": {
+          "#status": [
+            84,
+            601,
+            443,
+            21
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/demo-hud-icons.png\")",
+          "#look-button svg": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/action-icons.png\")",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "cover-toggle",
+            5
+          ],
+          [
+            "create-button",
+            5
+          ],
+          [
+            "demo-button",
+            5
+          ],
+          [
+            "join-button",
+            5
+          ],
+          [
+            "guide-button",
+            5
+          ]
+        ],
+        "skin": "taste",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "cover-toggle",
+            "box": [
+              1548,
+              684,
+              44,
+              44
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "SUMMARY",
+            "box": [
+              1548,
+              23,
+              44,
+              44
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "player-name",
+            "box": [
+              163,
+              289,
+              365,
+              50
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "create-button",
+            "box": [
+              84,
+              355,
+              443,
+              67
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "demo-button",
+            "box": [
+              84,
+              543,
+              216,
+              46
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "room-code",
+            "box": [
+              84,
+              476,
+              275,
+              50
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "join-button",
+            "box": [
+              359,
+              476,
+              168,
+              50
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "guide-button",
+            "box": [
+              312,
+              543,
+              216,
+              46
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [],
+        "status": "",
+        "wave": "",
+        "role": "",
+        "points": "",
+        "team": "",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "all"
+          ]
+        ]
+      }
+    },
+    "network": {
+      "world": "1d873cb805093be941fa47f37ed59a43218bcdfc14ac64ffab2dc573ecb564d2",
+      "matching": true,
+      "classic": {
+        "zones": {
+          "#status": [
+            97,
+            603,
+            455,
+            20
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v3/ui/demo-hud-icons.png\")",
+          "#look-button svg": "none",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "cover-toggle",
+            5
+          ],
+          [
+            "connection-button",
+            5
+          ],
+          [
+            "create-button",
+            5
+          ],
+          [
+            "demo-button",
+            5
+          ],
+          [
+            "join-button",
+            5
+          ],
+          [
+            "guide-button",
+            5
+          ]
+        ],
+        "skin": "classic",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "cover-toggle",
+            "box": [
+              1562,
+              689,
+              38,
+              34
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "SUMMARY",
+            "box": [
+              1447,
+              27,
+              128,
+              38
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "server-address",
+            "box": [
+              1222,
+              119,
+              270,
+              44
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "connection-button",
+            "box": [
+              1502,
+              119,
+              56,
+              44
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "player-name",
+            "box": [
+              97,
+              316,
+              455,
+              47
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "create-button",
+            "box": [
+              97,
+              379,
+              238,
+              54
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "demo-button",
+            "box": [
+              349,
+              379,
+              203,
+              54
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "room-code",
+            "box": [
+              97,
+              494,
+              340,
+              47
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "join-button",
+            "box": [
+              447,
+              494,
+              105,
+              47
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "guide-button",
+            "box": [
+              97,
+              556,
+              101,
+              32
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [],
+        "status": "",
+        "wave": "",
+        "role": "",
+        "points": "",
+        "team": "",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "not all"
+          ]
+        ]
+      },
+      "taste": {
+        "zones": {
+          "#status": [
+            84,
+            601,
+            443,
+            21
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/demo-hud-icons.png\")",
+          "#look-button svg": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/action-icons.png\")",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "cover-toggle",
+            5
+          ],
+          [
+            "connection-button",
+            5
+          ],
+          [
+            "create-button",
+            5
+          ],
+          [
+            "demo-button",
+            5
+          ],
+          [
+            "join-button",
+            5
+          ],
+          [
+            "guide-button",
+            5
+          ]
+        ],
+        "skin": "taste",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "cover-toggle",
+            "box": [
+              1548,
+              684,
+              44,
+              44
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "SUMMARY",
+            "box": [
+              1464,
+              23,
+              128,
+              44
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "server-address",
+            "box": [
+              1239,
+              121,
+              270,
+              44
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "connection-button",
+            "box": [
+              1519,
+              121,
+              56,
+              44
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "player-name",
+            "box": [
+              163,
+              289,
+              365,
+              50
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "create-button",
+            "box": [
+              84,
+              355,
+              443,
+              67
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "demo-button",
+            "box": [
+              84,
+              543,
+              216,
+              46
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "room-code",
+            "box": [
+              84,
+              476,
+              275,
+              50
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "join-button",
+            "box": [
+              359,
+              476,
+              168,
+              50
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "guide-button",
+            "box": [
+              312,
+              543,
+              216,
+              46
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [],
+        "status": "",
+        "wave": "",
+        "role": "",
+        "points": "",
+        "team": "",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "all"
+          ]
+        ]
+      }
+    },
+    "guide": {
+      "world": "b108990bafff12e6c6a8ad8b34a0394b5ef17f93aae39f2453d39a57e07a6baa",
+      "matching": true,
+      "classic": {
+        "zones": {
+          "#status": [
+            97,
+            603,
+            455,
+            20
+          ],
+          "#guide-close": [
+            1202,
+            99,
+            34,
+            34
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v3/ui/demo-hud-icons.png\")",
+          "#look-button svg": "none",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "guide-play",
+            5
+          ],
+          [
+            "guide-close",
+            5
+          ],
+          [
+            "BUTTON",
+            5
+          ],
+          [
+            "BUTTON",
+            5
+          ],
+          [
+            "BUTTON",
+            5
+          ],
+          [
+            "BUTTON",
+            5
+          ],
+          [
+            "BUTTON",
+            5
+          ],
+          [
+            "BUTTON",
+            5
+          ],
+          [
+            "BUTTON",
+            5
+          ],
+          [
+            "BUTTON",
+            5
+          ],
+          [
+            "BUTTON",
+            5
+          ]
+        ],
+        "skin": "classic",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "guide-play",
+            "box": [
+              734,
+              97,
+              67,
+              30
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "guide-close",
+            "box": [
+              1202,
+              99,
+              34,
+              34
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "BUTTON",
+            "box": [
+              866,
+              150,
+              118,
+              140
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "BUTTON",
+            "box": [
+              992,
+              150,
+              118,
+              140
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "BUTTON",
+            "box": [
+              1118,
+              150,
+              118,
+              140
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "BUTTON",
+            "box": [
+              866,
+              299,
+              118,
+              140
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "BUTTON",
+            "box": [
+              992,
+              299,
+              118,
+              140
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "BUTTON",
+            "box": [
+              1118,
+              299,
+              118,
+              140
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "BUTTON",
+            "box": [
+              866,
+              447,
+              118,
+              140
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "BUTTON",
+            "box": [
+              992,
+              447,
+              118,
+              140
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "BUTTON",
+            "box": [
+              1118,
+              447,
+              118,
+              140
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [],
+        "status": "",
+        "wave": "",
+        "role": "",
+        "points": "",
+        "team": "",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "not all"
+          ]
+        ]
+      },
+      "taste": {
+        "zones": {
+          "#status": [
+            84,
+            601,
+            443,
+            21
+          ],
+          "#guide-close": [
+            1202,
+            99,
+            34,
+            34
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/demo-hud-icons.png\")",
+          "#look-button svg": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/action-icons.png\")",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "guide-play",
+            5
+          ],
+          [
+            "guide-close",
+            5
+          ],
+          [
+            "BUTTON",
+            5
+          ],
+          [
+            "BUTTON",
+            5
+          ],
+          [
+            "BUTTON",
+            5
+          ],
+          [
+            "BUTTON",
+            5
+          ],
+          [
+            "BUTTON",
+            5
+          ],
+          [
+            "BUTTON",
+            5
+          ],
+          [
+            "BUTTON",
+            5
+          ],
+          [
+            "BUTTON",
+            5
+          ],
+          [
+            "BUTTON",
+            5
+          ]
+        ],
+        "skin": "taste",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "guide-play",
+            "box": [
+              734,
+              97,
+              67,
+              30
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "guide-close",
+            "box": [
+              1202,
+              99,
+              34,
+              34
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "BUTTON",
+            "box": [
+              866,
+              150,
+              118,
+              140
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "BUTTON",
+            "box": [
+              992,
+              150,
+              118,
+              140
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "BUTTON",
+            "box": [
+              1118,
+              150,
+              118,
+              140
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "BUTTON",
+            "box": [
+              866,
+              299,
+              118,
+              140
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "BUTTON",
+            "box": [
+              992,
+              299,
+              118,
+              140
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "BUTTON",
+            "box": [
+              1118,
+              299,
+              118,
+              140
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "BUTTON",
+            "box": [
+              866,
+              447,
+              118,
+              140
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "BUTTON",
+            "box": [
+              992,
+              447,
+              118,
+              140
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "BUTTON",
+            "box": [
+              1118,
+              447,
+              118,
+              140
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [],
+        "status": "",
+        "wave": "",
+        "role": "",
+        "points": "",
+        "team": "",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "all"
+          ]
+        ]
+      }
+    },
+    "connecting": {
+      "world": "0e3de12bc2d4dc55bfa2c1ca09c46691384defddaaf8f87e2253348987512b87",
+      "matching": true,
+      "classic": {
+        "zones": {
+          "#status": [
+            97,
+            603,
+            455,
+            20
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v3/ui/demo-hud-icons.png\")",
+          "#look-button svg": "none",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "cover-toggle",
+            5
+          ],
+          [
+            "guide-button",
+            5
+          ]
+        ],
+        "skin": "classic",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "cover-toggle",
+            "box": [
+              1562,
+              689,
+              38,
+              34
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "SUMMARY",
+            "box": [
+              1460,
+              27,
+              115,
+              38
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "player-name",
+            "box": [
+              97,
+              316,
+              455,
+              47
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "create-button",
+            "box": [
+              97,
+              379,
+              238,
+              54
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "demo-button",
+            "box": [
+              349,
+              379,
+              203,
+              54
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "room-code",
+            "box": [
+              97,
+              494,
+              340,
+              47
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "join-button",
+            "box": [
+              447,
+              494,
+              105,
+              47
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "guide-button",
+            "box": [
+              97,
+              556,
+              101,
+              32
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [],
+        "status": "等待服务器响应…",
+        "wave": "",
+        "role": "",
+        "points": "",
+        "team": "",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "not all"
+          ]
+        ]
+      },
+      "taste": {
+        "zones": {
+          "#status": [
+            84,
+            601,
+            443,
+            21
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/demo-hud-icons.png\")",
+          "#look-button svg": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/action-icons.png\")",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "cover-toggle",
+            5
+          ],
+          [
+            "guide-button",
+            5
+          ]
+        ],
+        "skin": "taste",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "cover-toggle",
+            "box": [
+              1548,
+              684,
+              44,
+              44
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "SUMMARY",
+            "box": [
+              1477,
+              23,
+              115,
+              44
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "player-name",
+            "box": [
+              163,
+              289,
+              365,
+              50
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "create-button",
+            "box": [
+              84,
+              355,
+              443,
+              67
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "demo-button",
+            "box": [
+              84,
+              543,
+              216,
+              46
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "room-code",
+            "box": [
+              84,
+              476,
+              275,
+              50
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "join-button",
+            "box": [
+              359,
+              476,
+              168,
+              50
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "guide-button",
+            "box": [
+              312,
+              543,
+              216,
+              46
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [],
+        "status": "等待服务器响应…",
+        "wave": "",
+        "role": "",
+        "points": "",
+        "team": "",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "all"
+          ]
+        ]
+      }
+    },
+    "choosing": {
+      "world": "b108990bafff12e6c6a8ad8b34a0394b5ef17f93aae39f2453d39a57e07a6baa",
+      "matching": true,
+      "classic": {
+        "zones": {
+          "#status": [
+            272,
+            628,
+            1080,
+            20
+          ],
+          "#start-button": [
+            303,
+            496,
+            398,
+            54
+          ],
+          "#build-info": [
+            303,
+            566,
+            398,
+            16
+          ],
+          "#room-view": [
+            272,
+            168,
+            1080,
+            445
+          ],
+          ".launch": [
+            303,
+            496,
+            398,
+            54
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v3/ui/demo-hud-icons.png\")",
+          "#look-button svg": "none",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "leave-button",
+            5
+          ],
+          [
+            "assault",
+            5
+          ],
+          [
+            "commander",
+            5
+          ],
+          [
+            "engineer",
+            5
+          ],
+          [
+            "gunner",
+            5
+          ],
+          [
+            "medic",
+            5
+          ],
+          [
+            "sniper",
+            5
+          ]
+        ],
+        "skin": "classic",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "leave-button",
+            "box": [
+              627,
+              199,
+              74,
+              32
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "assault",
+            "box": [
+              750,
+              227,
+              185,
+              116
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander",
+            "box": [
+              943,
+              227,
+              185,
+              116
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "engineer",
+            "box": [
+              1136,
+              227,
+              185,
+              116
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "gunner",
+            "box": [
+              750,
+              351,
+              185,
+              116
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "medic",
+            "box": [
+              943,
+              351,
+              185,
+              116
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "sniper",
+            "box": [
+              1136,
+              351,
+              185,
+              116
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "start-button",
+            "box": [
+              303,
+              496,
+              398,
+              54
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "SUMMARY",
+            "box": [
+              303,
+              566,
+              398,
+              16
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [],
+        "status": "至少需要 2 名玩家。",
+        "wave": "",
+        "role": "",
+        "points": "",
+        "team": "",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "not all"
+          ]
+        ]
+      },
+      "taste": {
+        "zones": {
+          "#status": [
+            232,
+            700,
+            1160,
+            21
+          ],
+          "#start-button": [
+            258,
+            578,
+            368,
+            59
+          ],
+          "#build-info": [
+            258,
+            648,
+            368,
+            18
+          ],
+          "#room-view": [
+            232,
+            86,
+            1160,
+            606
+          ],
+          ".launch": [
+            258,
+            578,
+            368,
+            59
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/demo-hud-icons.png\")",
+          "#look-button svg": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/action-icons.png\")",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "leave-button",
+            5
+          ],
+          [
+            "assault",
+            5
+          ],
+          [
+            "commander",
+            5
+          ],
+          [
+            "engineer",
+            5
+          ],
+          [
+            "gunner",
+            5
+          ],
+          [
+            "medic",
+            5
+          ],
+          [
+            "sniper",
+            5
+          ]
+        ],
+        "skin": "taste",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "leave-button",
+            "box": [
+              548,
+              112,
+              78,
+              34
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "assault",
+            "box": [
+              679,
+              148,
+              224,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander",
+            "box": [
+              911,
+              148,
+              224,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "engineer",
+            "box": [
+              1142,
+              148,
+              224,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "gunner",
+            "box": [
+              679,
+              258,
+              224,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "medic",
+            "box": [
+              911,
+              258,
+              224,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "sniper",
+            "box": [
+              1142,
+              258,
+              224,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "start-button",
+            "box": [
+              258,
+              578,
+              368,
+              59
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "SUMMARY",
+            "box": [
+              258,
+              648,
+              368,
+              18
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [],
+        "status": "至少需要 2 名玩家。",
+        "wave": "",
+        "role": "",
+        "points": "",
+        "team": "",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "all"
+          ]
+        ]
+      }
+    },
+    "squad": {
+      "world": "b108990bafff12e6c6a8ad8b34a0394b5ef17f93aae39f2453d39a57e07a6baa",
+      "matching": true,
+      "classic": {
+        "zones": {
+          "#status": [
+            272,
+            680,
+            1080,
+            20
+          ],
+          "#class-info": [
+            750,
+            431,
+            571,
+            203
+          ],
+          "#start-button": [
+            303,
+            548,
+            398,
+            54
+          ],
+          "#build-info": [
+            303,
+            618,
+            398,
+            16
+          ],
+          "#room-view": [
+            272,
+            115,
+            1080,
+            550
+          ],
+          ".launch": [
+            303,
+            548,
+            398,
+            54
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v3/ui/demo-hud-icons.png\")",
+          ".roles label.selected": "none",
+          ".skill-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/skill-icons.png\")",
+          "#look-button svg": "none",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "leave-button",
+            5
+          ],
+          [
+            "assault",
+            5
+          ],
+          [
+            "commander",
+            5
+          ],
+          [
+            "engineer",
+            5
+          ],
+          [
+            "gunner",
+            5
+          ],
+          [
+            "medic",
+            5
+          ],
+          [
+            "sniper",
+            5
+          ],
+          [
+            "start-button",
+            5
+          ]
+        ],
+        "skin": "classic",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "leave-button",
+            "box": [
+              627,
+              146,
+              74,
+              32
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "assault",
+            "box": [
+              750,
+              174,
+              185,
+              116
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander",
+            "box": [
+              943,
+              174,
+              185,
+              116
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "engineer",
+            "box": [
+              1136,
+              174,
+              185,
+              116
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "gunner",
+            "box": [
+              750,
+              298,
+              185,
+              116
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "medic",
+            "box": [
+              943,
+              298,
+              185,
+              116
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "sniper",
+            "box": [
+              1136,
+              298,
+              185,
+              116
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "start-button",
+            "box": [
+              303,
+              548,
+              398,
+              54
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "SUMMARY",
+            "box": [
+              303,
+              618,
+              398,
+              16
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [],
+        "status": "",
+        "wave": "",
+        "role": "",
+        "points": "",
+        "team": "",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "not all"
+          ]
+        ]
+      },
+      "taste": {
+        "zones": {
+          "#status": [
+            232,
+            700,
+            1160,
+            21
+          ],
+          "#class-info": [
+            679,
+            377,
+            687,
+            290
+          ],
+          "#start-button": [
+            258,
+            578,
+            368,
+            59
+          ],
+          "#build-info": [
+            258,
+            648,
+            368,
+            18
+          ],
+          "#room-view": [
+            232,
+            86,
+            1160,
+            606
+          ],
+          ".launch": [
+            258,
+            578,
+            368,
+            59
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/demo-hud-icons.png\")",
+          ".roles label.selected": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/roles.png\")",
+          ".skill-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/skill-icons.png\")",
+          "#look-button svg": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/action-icons.png\")",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "leave-button",
+            5
+          ],
+          [
+            "assault",
+            5
+          ],
+          [
+            "commander",
+            5
+          ],
+          [
+            "engineer",
+            5
+          ],
+          [
+            "gunner",
+            5
+          ],
+          [
+            "medic",
+            5
+          ],
+          [
+            "sniper",
+            5
+          ],
+          [
+            "start-button",
+            5
+          ]
+        ],
+        "skin": "taste",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "leave-button",
+            "box": [
+              548,
+              112,
+              78,
+              34
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "assault",
+            "box": [
+              679,
+              148,
+              224,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander",
+            "box": [
+              911,
+              148,
+              224,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "engineer",
+            "box": [
+              1142,
+              148,
+              224,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "gunner",
+            "box": [
+              679,
+              258,
+              224,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "medic",
+            "box": [
+              911,
+              258,
+              224,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "sniper",
+            "box": [
+              1142,
+              258,
+              224,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "start-button",
+            "box": [
+              258,
+              578,
+              368,
+              59
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "SUMMARY",
+            "box": [
+              258,
+              648,
+              368,
+              18
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [],
+        "status": "",
+        "wave": "",
+        "role": "",
+        "points": "",
+        "team": "",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "all"
+          ]
+        ]
+      }
+    },
+    "battle": {
+      "tick": 12,
+      "elapsedMs": 600,
+      "world": "fdde42ec8b60a9f72f99841641bacfeed46fd2ef16180dfaf8771a0c7661d3da",
+      "matching": true,
+      "classic": {
+        "zones": {
+          ".actions": [
+            996,
+            603,
+            565,
+            102
+          ],
+          ".support-actions": [
+            996,
+            632,
+            266,
+            73
+          ],
+          "#joystick": [
+            78,
+            561,
+            144,
+            144
+          ],
+          "#progression-panel": [
+            1275,
+            72,
+            320,
+            126
+          ],
+          ".game-info": [
+            29,
+            21,
+            320,
+            188
+          ],
+          ".round-info": [
+            652,
+            21,
+            320,
+            116
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v3/ui/demo-hud-icons.png\")",
+          ".roles label.selected": "none",
+          ".skill-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/skill-icons.png\")",
+          "#look-button svg": "none",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "back-button",
+            5
+          ],
+          [
+            "joystick",
+            5
+          ],
+          [
+            "commander_ammo_crate",
+            5
+          ],
+          [
+            "commander_supply_crate",
+            5
+          ],
+          [
+            "look-button",
+            5
+          ],
+          [
+            "interact-button",
+            5
+          ],
+          [
+            "fire-button",
+            5
+          ]
+        ],
+        "skin": "classic",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "back-button",
+            "box": [
+              1497,
+              21,
+              97,
+              42
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-firepower",
+            "box": [
+              1360,
+              156,
+              72,
+              30
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "attribute-vitality",
+            "box": [
+              1436,
+              156,
+              72,
+              30
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "attribute-mobility",
+            "box": [
+              1511,
+              156,
+              72,
+              30
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "joystick",
+            "box": [
+              78,
+              561,
+              144,
+              144
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander_ammo_crate",
+            "box": [
+              996,
+              632,
+              116,
+              73
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander_supply_crate",
+            "box": [
+              1119,
+              632,
+              143,
+              73
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "look-button",
+            "box": [
+              1275,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "interact-button",
+            "box": [
+              1367,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "fire-button",
+            "box": [
+              1459,
+              603,
+              102,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [
+          {
+            "skillId": "commander_ammo_crate",
+            "state": "ready",
+            "label": "呼叫弹药箱Q可用 · 余 4",
+            "icon": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")"
+          },
+          {
+            "skillId": "commander_supply_crate",
+            "state": "ready",
+            "label": "呼叫战地物资箱R可用 · 余 3",
+            "icon": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")"
+          }
+        ],
+        "status": "正在进入对局…",
+        "wave": "",
+        "role": "指挥官",
+        "points": "可分配 0 点",
+        "team": "队伍补给券 0/2",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "not all"
+          ]
+        ]
+      },
+      "taste": {
+        "zones": {
+          ".actions": [
+            1054,
+            580,
+            507,
+            125
+          ],
+          ".support-actions": [
+            1054,
+            580,
+            206,
+            125
+          ],
+          "#joystick": [
+            78,
+            561,
+            144,
+            144
+          ],
+          "#progression-panel": [
+            1289,
+            66,
+            306,
+            67
+          ],
+          ".game-info": [
+            29,
+            20,
+            320,
+            172
+          ],
+          ".round-info": [
+            655,
+            20,
+            314,
+            112
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/demo-hud-icons.png\")",
+          ".roles label.selected": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/roles.png\")",
+          ".skill-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/skill-icons.png\")",
+          "#look-button svg": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/action-icons.png\")",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "back-button",
+            5
+          ],
+          [
+            "toggle-stats",
+            5
+          ],
+          [
+            "joystick",
+            5
+          ],
+          [
+            "commander_ammo_crate",
+            5
+          ],
+          [
+            "commander_supply_crate",
+            5
+          ],
+          [
+            "look-button",
+            5
+          ],
+          [
+            "interact-button",
+            5
+          ],
+          [
+            "fire-button",
+            5
+          ]
+        ],
+        "skin": "taste",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "back-button",
+            "box": [
+              1492,
+              20,
+              102,
+              38
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "toggle-stats",
+            "box": [
+              1530,
+              73,
+              55,
+              30
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "joystick",
+            "box": [
+              78,
+              561,
+              144,
+              144
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander_ammo_crate",
+            "box": [
+              1054,
+              580,
+              206,
+              60
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander_supply_crate",
+            "box": [
+              1054,
+              645,
+              206,
+              60
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "look-button",
+            "box": [
+              1274,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "interact-button",
+            "box": [
+              1366,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "fire-button",
+            "box": [
+              1459,
+              603,
+              102,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [
+          {
+            "skillId": "commander_ammo_crate",
+            "state": "ready",
+            "label": "呼叫弹药箱Q可用 · 余 4",
+            "icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")"
+          },
+          {
+            "skillId": "commander_supply_crate",
+            "state": "ready",
+            "label": "呼叫战地物资箱R可用 · 余 3",
+            "icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")"
+          }
+        ],
+        "status": "正在进入对局…",
+        "wave": "",
+        "role": "指挥官",
+        "points": "可分配 0 点",
+        "team": "队伍补给券 0/2",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "all"
+          ]
+        ]
+      }
+    },
+    "stats": {
+      "tick": 12,
+      "elapsedMs": 600,
+      "world": "4379fc40736403b7fee96c342dc030433f047ec03680f7b106bf08a07787d88e",
+      "matching": true,
+      "classic": {
+        "zones": {
+          ".actions": [
+            996,
+            603,
+            565,
+            102
+          ],
+          ".support-actions": [
+            996,
+            632,
+            266,
+            73
+          ],
+          "#joystick": [
+            78,
+            561,
+            144,
+            144
+          ],
+          "#progression-panel": [
+            1275,
+            72,
+            320,
+            126
+          ],
+          ".game-info": [
+            29,
+            21,
+            320,
+            188
+          ],
+          ".round-info": [
+            652,
+            21,
+            320,
+            116
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v3/ui/demo-hud-icons.png\")",
+          ".roles label.selected": "none",
+          ".skill-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/skill-icons.png\")",
+          "#look-button svg": "none",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "back-button",
+            5
+          ],
+          [
+            "joystick",
+            5
+          ],
+          [
+            "commander_ammo_crate",
+            5
+          ],
+          [
+            "commander_supply_crate",
+            5
+          ],
+          [
+            "look-button",
+            5
+          ],
+          [
+            "interact-button",
+            5
+          ],
+          [
+            "fire-button",
+            5
+          ]
+        ],
+        "skin": "classic",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "back-button",
+            "box": [
+              1497,
+              21,
+              97,
+              42
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-firepower",
+            "box": [
+              1360,
+              156,
+              72,
+              30
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "attribute-vitality",
+            "box": [
+              1436,
+              156,
+              72,
+              30
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "attribute-mobility",
+            "box": [
+              1511,
+              156,
+              72,
+              30
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "joystick",
+            "box": [
+              78,
+              561,
+              144,
+              144
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander_ammo_crate",
+            "box": [
+              996,
+              632,
+              116,
+              73
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander_supply_crate",
+            "box": [
+              1119,
+              632,
+              143,
+              73
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "look-button",
+            "box": [
+              1275,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "interact-button",
+            "box": [
+              1367,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "fire-button",
+            "box": [
+              1459,
+              603,
+              102,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [
+          {
+            "skillId": "commander_ammo_crate",
+            "state": "ready",
+            "label": "呼叫弹药箱Q可用 · 余 4",
+            "icon": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")"
+          },
+          {
+            "skillId": "commander_supply_crate",
+            "state": "ready",
+            "label": "呼叫战地物资箱R可用 · 余 3",
+            "icon": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")"
+          }
+        ],
+        "status": "正在进入对局…",
+        "wave": "",
+        "role": "指挥官",
+        "points": "可分配 0 点",
+        "team": "队伍补给券 0/2",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "not all"
+          ]
+        ]
+      },
+      "taste": {
+        "zones": {
+          ".actions": [
+            1054,
+            580,
+            507,
+            125
+          ],
+          ".support-actions": [
+            1054,
+            580,
+            206,
+            125
+          ],
+          "#joystick": [
+            78,
+            561,
+            144,
+            144
+          ],
+          "#progression-panel": [
+            1289,
+            66,
+            306,
+            128
+          ],
+          ".game-info": [
+            29,
+            20,
+            320,
+            172
+          ],
+          ".round-info": [
+            655,
+            20,
+            314,
+            112
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/demo-hud-icons.png\")",
+          ".roles label.selected": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/roles.png\")",
+          ".skill-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/skill-icons.png\")",
+          "#look-button svg": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/action-icons.png\")",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "back-button",
+            5
+          ],
+          [
+            "toggle-stats",
+            5
+          ],
+          [
+            "joystick",
+            5
+          ],
+          [
+            "commander_ammo_crate",
+            5
+          ],
+          [
+            "commander_supply_crate",
+            5
+          ],
+          [
+            "look-button",
+            5
+          ],
+          [
+            "interact-button",
+            5
+          ],
+          [
+            "fire-button",
+            5
+          ]
+        ],
+        "skin": "taste",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "back-button",
+            "box": [
+              1492,
+              20,
+              102,
+              38
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "toggle-stats",
+            "box": [
+              1530,
+              73,
+              55,
+              30
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-firepower",
+            "box": [
+              1374,
+              155,
+              67,
+              32
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "attribute-vitality",
+            "box": [
+              1446,
+              155,
+              67,
+              32
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "attribute-mobility",
+            "box": [
+              1518,
+              155,
+              67,
+              32
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "joystick",
+            "box": [
+              78,
+              561,
+              144,
+              144
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander_ammo_crate",
+            "box": [
+              1054,
+              580,
+              206,
+              60
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander_supply_crate",
+            "box": [
+              1054,
+              645,
+              206,
+              60
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "look-button",
+            "box": [
+              1274,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "interact-button",
+            "box": [
+              1366,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "fire-button",
+            "box": [
+              1459,
+              603,
+              102,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [
+          {
+            "skillId": "commander_ammo_crate",
+            "state": "ready",
+            "label": "呼叫弹药箱Q可用 · 余 4",
+            "icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")"
+          },
+          {
+            "skillId": "commander_supply_crate",
+            "state": "ready",
+            "label": "呼叫战地物资箱R可用 · 余 3",
+            "icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")"
+          }
+        ],
+        "status": "正在进入对局…",
+        "wave": "",
+        "role": "指挥官",
+        "points": "可分配 0 点",
+        "team": "队伍补给券 0/2",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "all"
+          ]
+        ]
+      }
+    },
+    "waiting": {
+      "tick": 60,
+      "elapsedMs": 3000,
+      "world": "9392dadcdbb0da5d44715a2c932dce055a0569a0f0e2cc5e789cf64ba2646a24",
+      "matching": true,
+      "classic": {
+        "zones": {
+          ".actions": [
+            917,
+            603,
+            644,
+            102
+          ],
+          ".support-actions": [
+            917,
+            632,
+            344,
+            73
+          ],
+          "#joystick": [
+            78,
+            561,
+            144,
+            144
+          ],
+          "#progression-panel": [
+            1275,
+            72,
+            320,
+            126
+          ],
+          "#match-feedback": [
+            751,
+            611,
+            122,
+            34
+          ],
+          ".game-info": [
+            29,
+            21,
+            320,
+            188
+          ],
+          ".round-info": [
+            652,
+            21,
+            320,
+            116
+          ]
+        },
+        "overlaps": [],
+        "feedback": "呼叫弹药箱成功",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v3/ui/demo-hud-icons.png\")",
+          ".roles label.selected": "none",
+          ".skill-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/skill-icons.png\")",
+          "#look-button svg": "none",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "back-button",
+            5
+          ],
+          [
+            "joystick",
+            5
+          ],
+          [
+            "commander_supply_crate",
+            5
+          ],
+          [
+            "look-button",
+            5
+          ],
+          [
+            "interact-button",
+            5
+          ],
+          [
+            "fire-button",
+            5
+          ]
+        ],
+        "skin": "classic",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "back-button",
+            "box": [
+              1497,
+              21,
+              97,
+              42
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-firepower",
+            "box": [
+              1360,
+              156,
+              72,
+              30
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "attribute-vitality",
+            "box": [
+              1436,
+              156,
+              72,
+              30
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "attribute-mobility",
+            "box": [
+              1511,
+              156,
+              72,
+              30
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "joystick",
+            "box": [
+              78,
+              561,
+              144,
+              144
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander_ammo_crate",
+            "box": [
+              917,
+              632,
+              195,
+              73
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "commander_supply_crate",
+            "box": [
+              1119,
+              632,
+              143,
+              73
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "look-button",
+            "box": [
+              1275,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "interact-button",
+            "box": [
+              1367,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "fire-button",
+            "box": [
+              1459,
+              603,
+              102,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [
+          {
+            "skillId": "commander_ammo_crate",
+            "state": "deployed",
+            "label": "呼叫弹药箱Q等待落地 0.5 秒 · 冷却 65 秒 · 余 3",
+            "icon": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")"
+          },
+          {
+            "skillId": "commander_supply_crate",
+            "state": "ready",
+            "label": "呼叫战地物资箱R可用 · 余 3",
+            "icon": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")"
+          }
+        ],
+        "status": "正在进入对局…",
+        "wave": "",
+        "role": "指挥官",
+        "points": "可分配 0 点",
+        "team": "队伍补给券 0/2",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "not all"
+          ]
+        ]
+      },
+      "taste": {
+        "zones": {
+          ".actions": [
+            1054,
+            580,
+            507,
+            125
+          ],
+          ".support-actions": [
+            1054,
+            580,
+            206,
+            125
+          ],
+          "#joystick": [
+            78,
+            561,
+            144,
+            144
+          ],
+          "#progression-panel": [
+            1289,
+            66,
+            306,
+            67
+          ],
+          "#match-feedback": [
+            750,
+            598,
+            124,
+            32
+          ],
+          ".game-info": [
+            29,
+            20,
+            320,
+            172
+          ],
+          ".round-info": [
+            655,
+            20,
+            314,
+            112
+          ]
+        },
+        "overlaps": [],
+        "feedback": "呼叫弹药箱成功",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/demo-hud-icons.png\")",
+          ".roles label.selected": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/roles.png\")",
+          ".skill-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/skill-icons.png\")",
+          "#look-button svg": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/action-icons.png\")",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "back-button",
+            5
+          ],
+          [
+            "toggle-stats",
+            5
+          ],
+          [
+            "joystick",
+            5
+          ],
+          [
+            "commander_supply_crate",
+            5
+          ],
+          [
+            "look-button",
+            5
+          ],
+          [
+            "interact-button",
+            5
+          ],
+          [
+            "fire-button",
+            5
+          ]
+        ],
+        "skin": "taste",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "back-button",
+            "box": [
+              1492,
+              20,
+              102,
+              38
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "toggle-stats",
+            "box": [
+              1530,
+              73,
+              55,
+              30
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "joystick",
+            "box": [
+              78,
+              561,
+              144,
+              144
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander_ammo_crate",
+            "box": [
+              1054,
+              580,
+              206,
+              60
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "commander_supply_crate",
+            "box": [
+              1054,
+              645,
+              206,
+              60
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "look-button",
+            "box": [
+              1274,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "interact-button",
+            "box": [
+              1366,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "fire-button",
+            "box": [
+              1459,
+              603,
+              102,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [
+          {
+            "skillId": "commander_ammo_crate",
+            "state": "deployed",
+            "boxState": "waiting",
+            "label": "呼叫弹药箱Q等待落地 0.5 秒 · 冷却 65 秒 · 余 3",
+            "icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/crate-states.png\")"
+          },
+          {
+            "skillId": "commander_supply_crate",
+            "state": "ready",
+            "label": "呼叫战地物资箱R可用 · 余 3",
+            "icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")"
+          }
+        ],
+        "status": "正在进入对局…",
+        "wave": "",
+        "role": "指挥官",
+        "points": "可分配 0 点",
+        "team": "队伍补给券 0/2",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "all"
+          ]
+        ]
+      }
+    },
+    "growth": {
+      "tick": 101,
+      "elapsedMs": 5050,
+      "world": "012be9003d1ebde02cf011f652ca0e10ea7cdaca61cd1c6e6791e53734c6ad3b",
+      "matching": true,
+      "classic": {
+        "zones": {
+          ".actions": [
+            904,
+            603,
+            656,
+            102
+          ],
+          ".support-actions": [
+            904,
+            632,
+            357,
+            73
+          ],
+          "#joystick": [
+            78,
+            561,
+            144,
+            144
+          ],
+          "#progression-panel": [
+            1275,
+            72,
+            320,
+            147
+          ],
+          "#rescue-panel": [
+            1356,
+            552,
+            205,
+            44
+          ],
+          ".game-info": [
+            29,
+            21,
+            320,
+            188
+          ],
+          ".round-info": [
+            652,
+            21,
+            320,
+            116
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v3/ui/demo-hud-icons.png\")",
+          ".roles label.selected": "none",
+          ".skill-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/skill-icons.png\")",
+          "#look-button svg": "none",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "back-button",
+            5
+          ],
+          [
+            "attribute-firepower",
+            5
+          ],
+          [
+            "attribute-vitality",
+            5
+          ],
+          [
+            "attribute-mobility",
+            5
+          ],
+          [
+            "joystick",
+            5
+          ],
+          [
+            "look-button",
+            5
+          ],
+          [
+            "interact-button",
+            5
+          ],
+          [
+            "fire-button",
+            5
+          ]
+        ],
+        "skin": "classic",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "back-button",
+            "box": [
+              1497,
+              21,
+              97,
+              42
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-firepower",
+            "box": [
+              1287,
+              177,
+              96,
+              30
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-vitality",
+            "box": [
+              1387,
+              177,
+              96,
+              30
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-mobility",
+            "box": [
+              1487,
+              177,
+              96,
+              30
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "joystick",
+            "box": [
+              78,
+              561,
+              144,
+              144
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander_ammo_crate",
+            "box": [
+              904,
+              632,
+              155,
+              73
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "commander_supply_crate",
+            "box": [
+              1066,
+              632,
+              195,
+              73
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "look-button",
+            "box": [
+              1275,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "interact-button",
+            "box": [
+              1367,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "fire-button",
+            "box": [
+              1459,
+              603,
+              102,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [
+          {
+            "skillId": "commander_ammo_crate",
+            "state": "deployed",
+            "label": "呼叫弹药箱Q可领取 · 冷却 63 秒 · 余 3",
+            "icon": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")"
+          },
+          {
+            "skillId": "commander_supply_crate",
+            "state": "deployed",
+            "label": "呼叫战地物资箱R等待落地 0.8 秒 · 冷却 105 秒 · 余 2",
+            "icon": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")"
+          }
+        ],
+        "status": "正在进入对局…",
+        "wave": "",
+        "role": "指挥官",
+        "points": "可分配 1 点",
+        "team": "队伍补给券 0/2",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "not all"
+          ]
+        ]
+      },
+      "taste": {
+        "zones": {
+          ".actions": [
+            1054,
+            580,
+            507,
+            125
+          ],
+          ".support-actions": [
+            1054,
+            580,
+            206,
+            125
+          ],
+          "#joystick": [
+            78,
+            561,
+            144,
+            144
+          ],
+          "#progression-panel": [
+            1289,
+            66,
+            306,
+            147
+          ],
+          "#rescue-panel": [
+            1360,
+            555,
+            201,
+            36
+          ],
+          ".game-info": [
+            29,
+            20,
+            320,
+            172
+          ],
+          ".round-info": [
+            655,
+            20,
+            314,
+            112
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/demo-hud-icons.png\")",
+          ".roles label.selected": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/roles.png\")",
+          ".skill-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/skill-icons.png\")",
+          "#look-button svg": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/action-icons.png\")",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "back-button",
+            5
+          ],
+          [
+            "attribute-firepower",
+            5
+          ],
+          [
+            "attribute-vitality",
+            5
+          ],
+          [
+            "attribute-mobility",
+            5
+          ],
+          [
+            "joystick",
+            5
+          ],
+          [
+            "look-button",
+            5
+          ],
+          [
+            "interact-button",
+            5
+          ],
+          [
+            "fire-button",
+            5
+          ]
+        ],
+        "skin": "taste",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "back-button",
+            "box": [
+              1492,
+              20,
+              102,
+              38
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-firepower",
+            "box": [
+              1299,
+              170,
+              92,
+              36
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-vitality",
+            "box": [
+              1396,
+              170,
+              92,
+              36
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-mobility",
+            "box": [
+              1493,
+              170,
+              92,
+              36
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "joystick",
+            "box": [
+              78,
+              561,
+              144,
+              144
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander_ammo_crate",
+            "box": [
+              1054,
+              580,
+              206,
+              60
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "commander_supply_crate",
+            "box": [
+              1054,
+              645,
+              206,
+              60
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "look-button",
+            "box": [
+              1274,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "interact-button",
+            "box": [
+              1366,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "fire-button",
+            "box": [
+              1459,
+              603,
+              102,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [
+          {
+            "skillId": "commander_ammo_crate",
+            "state": "deployed",
+            "boxState": "available",
+            "label": "呼叫弹药箱Q可领取 · 冷却 63 秒 · 余 3",
+            "icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/crate-states.png\")"
+          },
+          {
+            "skillId": "commander_supply_crate",
+            "state": "deployed",
+            "boxState": "waiting",
+            "label": "呼叫战地物资箱R等待落地 0.8 秒 · 冷却 105 秒 · 余 2",
+            "icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/crate-states.png\")"
+          }
+        ],
+        "status": "正在进入对局…",
+        "wave": "",
+        "role": "指挥官",
+        "points": "可分配 1 点",
+        "team": "队伍补给券 0/2",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "all"
+          ]
+        ]
+      }
+    },
+    "deployed": {
+      "tick": 125,
+      "elapsedMs": 6250,
+      "world": "349d7021b80f53900d10770d8fbba507707f21317a548cfac4ca9bb51eceb31a",
+      "matching": true,
+      "classic": {
+        "zones": {
+          ".actions": [
+            937,
+            603,
+            624,
+            102
+          ],
+          ".support-actions": [
+            937,
+            632,
+            325,
+            73
+          ],
+          "#joystick": [
+            78,
+            561,
+            144,
+            144
+          ],
+          "#progression-panel": [
+            1275,
+            72,
+            320,
+            147
+          ],
+          "#rescue-panel": [
+            1356,
+            552,
+            205,
+            44
+          ],
+          ".game-info": [
+            29,
+            21,
+            320,
+            188
+          ],
+          ".round-info": [
+            652,
+            21,
+            320,
+            116
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v3/ui/demo-hud-icons.png\")",
+          ".roles label.selected": "none",
+          ".skill-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/skill-icons.png\")",
+          "#look-button svg": "none",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "back-button",
+            5
+          ],
+          [
+            "attribute-firepower",
+            5
+          ],
+          [
+            "attribute-vitality",
+            5
+          ],
+          [
+            "attribute-mobility",
+            5
+          ],
+          [
+            "joystick",
+            5
+          ],
+          [
+            "look-button",
+            5
+          ],
+          [
+            "interact-button",
+            5
+          ],
+          [
+            "fire-button",
+            5
+          ]
+        ],
+        "skin": "classic",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "back-button",
+            "box": [
+              1497,
+              21,
+              97,
+              42
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-firepower",
+            "box": [
+              1287,
+              177,
+              96,
+              30
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-vitality",
+            "box": [
+              1387,
+              177,
+              96,
+              30
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-mobility",
+            "box": [
+              1487,
+              177,
+              96,
+              30
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "joystick",
+            "box": [
+              78,
+              561,
+              144,
+              144
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander_ammo_crate",
+            "box": [
+              937,
+              632,
+              155,
+              73
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "commander_supply_crate",
+            "box": [
+              1099,
+              632,
+              163,
+              73
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "look-button",
+            "box": [
+              1275,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "interact-button",
+            "box": [
+              1367,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "fire-button",
+            "box": [
+              1459,
+              603,
+              102,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [
+          {
+            "skillId": "commander_ammo_crate",
+            "state": "deployed",
+            "label": "呼叫弹药箱Q可领取 · 冷却 62 秒 · 余 3",
+            "icon": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")"
+          },
+          {
+            "skillId": "commander_supply_crate",
+            "state": "deployed",
+            "label": "呼叫战地物资箱R可领取 · 冷却 104 秒 · 余 2",
+            "icon": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")"
+          }
+        ],
+        "status": "正在进入对局…",
+        "wave": "",
+        "role": "指挥官",
+        "points": "可分配 1 点",
+        "team": "队伍补给券 0/2",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "not all"
+          ]
+        ]
+      },
+      "taste": {
+        "zones": {
+          ".actions": [
+            1054,
+            580,
+            507,
+            125
+          ],
+          ".support-actions": [
+            1054,
+            580,
+            206,
+            125
+          ],
+          "#joystick": [
+            78,
+            561,
+            144,
+            144
+          ],
+          "#progression-panel": [
+            1289,
+            66,
+            306,
+            147
+          ],
+          "#rescue-panel": [
+            1360,
+            555,
+            201,
+            36
+          ],
+          ".game-info": [
+            29,
+            20,
+            320,
+            172
+          ],
+          ".round-info": [
+            655,
+            20,
+            314,
+            112
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/demo-hud-icons.png\")",
+          ".roles label.selected": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/roles.png\")",
+          ".skill-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/skill-icons.png\")",
+          "#look-button svg": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/action-icons.png\")",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "back-button",
+            5
+          ],
+          [
+            "attribute-firepower",
+            5
+          ],
+          [
+            "attribute-vitality",
+            5
+          ],
+          [
+            "attribute-mobility",
+            5
+          ],
+          [
+            "joystick",
+            5
+          ],
+          [
+            "look-button",
+            5
+          ],
+          [
+            "interact-button",
+            5
+          ],
+          [
+            "fire-button",
+            5
+          ]
+        ],
+        "skin": "taste",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "back-button",
+            "box": [
+              1492,
+              20,
+              102,
+              38
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-firepower",
+            "box": [
+              1299,
+              170,
+              92,
+              36
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-vitality",
+            "box": [
+              1396,
+              170,
+              92,
+              36
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-mobility",
+            "box": [
+              1493,
+              170,
+              92,
+              36
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "joystick",
+            "box": [
+              78,
+              561,
+              144,
+              144
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander_ammo_crate",
+            "box": [
+              1054,
+              580,
+              206,
+              60
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "commander_supply_crate",
+            "box": [
+              1054,
+              645,
+              206,
+              60
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "look-button",
+            "box": [
+              1274,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "interact-button",
+            "box": [
+              1366,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "fire-button",
+            "box": [
+              1459,
+              603,
+              102,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [
+          {
+            "skillId": "commander_ammo_crate",
+            "state": "deployed",
+            "boxState": "available",
+            "label": "呼叫弹药箱Q可领取 · 冷却 62 秒 · 余 3",
+            "icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/crate-states.png\")"
+          },
+          {
+            "skillId": "commander_supply_crate",
+            "state": "deployed",
+            "boxState": "available",
+            "label": "呼叫战地物资箱R可领取 · 冷却 104 秒 · 余 2",
+            "icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/crate-states.png\")"
+          }
+        ],
+        "status": "正在进入对局…",
+        "wave": "",
+        "role": "指挥官",
+        "points": "可分配 1 点",
+        "team": "队伍补给券 0/2",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "all"
+          ]
+        ]
+      }
+    },
+    "contact": {
+      "tick": 585,
+      "elapsedMs": 29250,
+      "world": "63719ce5b4fadd76059f9e0a47e30ad63b6a7ea7b4f32ce6ee068a75f5ea0be5",
+      "matching": true,
+      "classic": {
+        "zones": {
+          ".actions": [
+            996,
+            603,
+            565,
+            102
+          ],
+          ".support-actions": [
+            996,
+            632,
+            266,
+            73
+          ],
+          "#joystick": [
+            78,
+            561,
+            144,
+            144
+          ],
+          "#progression-panel": [
+            1275,
+            72,
+            320,
+            147
+          ],
+          ".game-info": [
+            29,
+            21,
+            320,
+            188
+          ],
+          ".round-info": [
+            652,
+            21,
+            320,
+            116
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v3/ui/demo-hud-icons.png\")",
+          ".roles label.selected": "none",
+          ".skill-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/skill-icons.png\")",
+          "#look-button svg": "none",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "back-button",
+            5
+          ],
+          [
+            "attribute-firepower",
+            5
+          ],
+          [
+            "attribute-vitality",
+            5
+          ],
+          [
+            "attribute-mobility",
+            5
+          ],
+          [
+            "joystick",
+            5
+          ],
+          [
+            "look-button",
+            5
+          ],
+          [
+            "interact-button",
+            5
+          ],
+          [
+            "fire-button",
+            5
+          ]
+        ],
+        "skin": "classic",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "back-button",
+            "box": [
+              1497,
+              21,
+              97,
+              42
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-firepower",
+            "box": [
+              1287,
+              177,
+              96,
+              30
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-vitality",
+            "box": [
+              1387,
+              177,
+              96,
+              30
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-mobility",
+            "box": [
+              1487,
+              177,
+              96,
+              30
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "joystick",
+            "box": [
+              78,
+              561,
+              144,
+              144
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander_ammo_crate",
+            "box": [
+              996,
+              632,
+              116,
+              73
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "commander_supply_crate",
+            "box": [
+              1119,
+              632,
+              143,
+              73
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "look-button",
+            "box": [
+              1275,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "interact-button",
+            "box": [
+              1367,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "fire-button",
+            "box": [
+              1459,
+              603,
+              102,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [
+          {
+            "skillId": "commander_ammo_crate",
+            "state": "cooldown",
+            "label": "呼叫弹药箱Q冷却 39 秒 · 余 3",
+            "icon": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")"
+          },
+          {
+            "skillId": "commander_supply_crate",
+            "state": "cooldown",
+            "label": "呼叫战地物资箱R冷却 81 秒 · 余 2",
+            "icon": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")"
+          }
+        ],
+        "status": "正在进入对局…",
+        "wave": "",
+        "role": "指挥官",
+        "points": "可分配 2 点",
+        "team": "队伍补给券 0/2",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "not all"
+          ]
+        ]
+      },
+      "taste": {
+        "zones": {
+          ".actions": [
+            1054,
+            580,
+            507,
+            125
+          ],
+          ".support-actions": [
+            1054,
+            580,
+            206,
+            125
+          ],
+          "#joystick": [
+            78,
+            561,
+            144,
+            144
+          ],
+          "#progression-panel": [
+            1289,
+            66,
+            306,
+            147
+          ],
+          ".game-info": [
+            29,
+            20,
+            320,
+            172
+          ],
+          ".round-info": [
+            655,
+            20,
+            314,
+            112
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/demo-hud-icons.png\")",
+          ".roles label.selected": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/roles.png\")",
+          ".skill-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/skill-icons.png\")",
+          "#look-button svg": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/action-icons.png\")",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "back-button",
+            5
+          ],
+          [
+            "attribute-firepower",
+            5
+          ],
+          [
+            "attribute-vitality",
+            5
+          ],
+          [
+            "attribute-mobility",
+            5
+          ],
+          [
+            "joystick",
+            5
+          ],
+          [
+            "look-button",
+            5
+          ],
+          [
+            "interact-button",
+            5
+          ],
+          [
+            "fire-button",
+            5
+          ]
+        ],
+        "skin": "taste",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "back-button",
+            "box": [
+              1492,
+              20,
+              102,
+              38
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-firepower",
+            "box": [
+              1299,
+              170,
+              92,
+              36
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-vitality",
+            "box": [
+              1396,
+              170,
+              92,
+              36
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-mobility",
+            "box": [
+              1493,
+              170,
+              92,
+              36
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "joystick",
+            "box": [
+              78,
+              561,
+              144,
+              144
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander_ammo_crate",
+            "box": [
+              1054,
+              580,
+              206,
+              60
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "commander_supply_crate",
+            "box": [
+              1054,
+              645,
+              206,
+              60
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "look-button",
+            "box": [
+              1274,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "interact-button",
+            "box": [
+              1366,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "fire-button",
+            "box": [
+              1459,
+              603,
+              102,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [
+          {
+            "skillId": "commander_ammo_crate",
+            "state": "cooldown",
+            "label": "呼叫弹药箱Q冷却 39 秒 · 余 3",
+            "icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")"
+          },
+          {
+            "skillId": "commander_supply_crate",
+            "state": "cooldown",
+            "label": "呼叫战地物资箱R冷却 81 秒 · 余 2",
+            "icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")"
+          }
+        ],
+        "status": "正在进入对局…",
+        "wave": "",
+        "role": "指挥官",
+        "points": "可分配 2 点",
+        "team": "队伍补给券 0/2",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "all"
+          ]
+        ]
+      }
+    },
+    "down": {
+      "tick": 705,
+      "elapsedMs": 35250,
+      "world": "537bcac7833627025d82ce15eb372868e45c1d0aace33702917591341277c4ec",
+      "matching": true,
+      "classic": {
+        "zones": {
+          ".actions": [
+            996,
+            603,
+            565,
+            102
+          ],
+          ".support-actions": [
+            996,
+            632,
+            266,
+            73
+          ],
+          "#joystick": [
+            78,
+            561,
+            144,
+            144
+          ],
+          "#wave-warning": [
+            726,
+            143,
+            171,
+            32
+          ],
+          "#progression-panel": [
+            1275,
+            72,
+            320,
+            147
+          ],
+          ".game-info": [
+            29,
+            21,
+            320,
+            188
+          ],
+          ".round-info": [
+            652,
+            21,
+            320,
+            116
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v3/ui/demo-hud-icons.png\")",
+          ".roles label.selected": "none",
+          ".skill-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/skill-icons.png\")",
+          "#look-button svg": "none",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "back-button",
+            5
+          ],
+          [
+            "joystick",
+            5
+          ]
+        ],
+        "skin": "classic",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "back-button",
+            "box": [
+              1497,
+              21,
+              97,
+              42
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-firepower",
+            "box": [
+              1287,
+              177,
+              96,
+              30
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "attribute-vitality",
+            "box": [
+              1387,
+              177,
+              96,
+              30
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "attribute-mobility",
+            "box": [
+              1487,
+              177,
+              96,
+              30
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "joystick",
+            "box": [
+              78,
+              561,
+              144,
+              144
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander_ammo_crate",
+            "box": [
+              996,
+              632,
+              116,
+              73
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "commander_supply_crate",
+            "box": [
+              1119,
+              632,
+              143,
+              73
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "look-button",
+            "box": [
+              1275,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "interact-button",
+            "box": [
+              1367,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "fire-button",
+            "box": [
+              1459,
+              603,
+              102,
+              102
+            ],
+            "center": true,
+            "disabled": true
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [
+          {
+            "skillId": "commander_ammo_crate",
+            "state": "cooldown",
+            "label": "呼叫弹药箱Q冷却 33 秒 · 余 3",
+            "icon": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")"
+          },
+          {
+            "skillId": "commander_supply_crate",
+            "state": "cooldown",
+            "label": "呼叫战地物资箱R冷却 75 秒 · 余 2",
+            "icon": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")"
+          }
+        ],
+        "status": "正在进入对局…",
+        "wave": "← 西街口 · 第1波 · 10秒",
+        "role": "指挥官",
+        "points": "可分配 3 点",
+        "team": "队伍补给券 0/2",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "not all"
+          ]
+        ]
+      },
+      "taste": {
+        "zones": {
+          ".actions": [
+            1054,
+            580,
+            507,
+            125
+          ],
+          ".support-actions": [
+            1054,
+            580,
+            206,
+            125
+          ],
+          "#joystick": [
+            78,
+            561,
+            144,
+            144
+          ],
+          "#wave-warning": [
+            713,
+            139,
+            198,
+            31
+          ],
+          "#progression-panel": [
+            1289,
+            66,
+            306,
+            147
+          ],
+          ".game-info": [
+            29,
+            20,
+            320,
+            172
+          ],
+          ".round-info": [
+            655,
+            20,
+            314,
+            112
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/demo-hud-icons.png\")",
+          ".roles label.selected": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/roles.png\")",
+          ".skill-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/skill-icons.png\")",
+          "#look-button svg": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/action-icons.png\")",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "back-button",
+            5
+          ],
+          [
+            "joystick",
+            5
+          ]
+        ],
+        "skin": "taste",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "back-button",
+            "box": [
+              1492,
+              20,
+              102,
+              38
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-firepower",
+            "box": [
+              1299,
+              170,
+              92,
+              36
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "attribute-vitality",
+            "box": [
+              1396,
+              170,
+              92,
+              36
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "attribute-mobility",
+            "box": [
+              1493,
+              170,
+              92,
+              36
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "joystick",
+            "box": [
+              78,
+              561,
+              144,
+              144
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander_ammo_crate",
+            "box": [
+              1054,
+              580,
+              206,
+              60
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "commander_supply_crate",
+            "box": [
+              1054,
+              645,
+              206,
+              60
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "look-button",
+            "box": [
+              1274,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "interact-button",
+            "box": [
+              1366,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "fire-button",
+            "box": [
+              1459,
+              603,
+              102,
+              102
+            ],
+            "center": true,
+            "disabled": true
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [
+          {
+            "skillId": "commander_ammo_crate",
+            "state": "cooldown",
+            "label": "呼叫弹药箱Q冷却 33 秒 · 余 3",
+            "icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")"
+          },
+          {
+            "skillId": "commander_supply_crate",
+            "state": "cooldown",
+            "label": "呼叫战地物资箱R冷却 75 秒 · 余 2",
+            "icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")"
+          }
+        ],
+        "status": "正在进入对局…",
+        "wave": "← 西街口 · 第1波 · 10秒",
+        "role": "指挥官",
+        "points": "可分配 3 点",
+        "team": "队伍补给券 0/2",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "all"
+          ]
+        ]
+      }
+    },
+    "warning": {
+      "tick": 831,
+      "elapsedMs": 41550,
+      "world": "4c20addcfc8b55aa6e764a61b816b7eee4c7d1b25cc8537c01b85d26bc905763",
+      "matching": true,
+      "classic": {
+        "zones": {
+          ".actions": [
+            996,
+            603,
+            565,
+            102
+          ],
+          ".support-actions": [
+            996,
+            632,
+            266,
+            73
+          ],
+          "#joystick": [
+            78,
+            561,
+            144,
+            144
+          ],
+          "#wave-warning": [
+            731,
+            143,
+            162,
+            32
+          ],
+          "#progression-panel": [
+            1275,
+            72,
+            320,
+            147
+          ],
+          ".game-info": [
+            29,
+            21,
+            320,
+            188
+          ],
+          ".round-info": [
+            652,
+            21,
+            320,
+            116
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v3/ui/demo-hud-icons.png\")",
+          ".roles label.selected": "none",
+          ".skill-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/skill-icons.png\")",
+          "#look-button svg": "none",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "back-button",
+            5
+          ],
+          [
+            "attribute-firepower",
+            5
+          ],
+          [
+            "attribute-vitality",
+            5
+          ],
+          [
+            "attribute-mobility",
+            5
+          ],
+          [
+            "joystick",
+            5
+          ],
+          [
+            "look-button",
+            5
+          ],
+          [
+            "interact-button",
+            5
+          ],
+          [
+            "fire-button",
+            5
+          ]
+        ],
+        "skin": "classic",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "back-button",
+            "box": [
+              1497,
+              21,
+              97,
+              42
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-firepower",
+            "box": [
+              1287,
+              177,
+              96,
+              30
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-vitality",
+            "box": [
+              1387,
+              177,
+              96,
+              30
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-mobility",
+            "box": [
+              1487,
+              177,
+              96,
+              30
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "joystick",
+            "box": [
+              78,
+              561,
+              144,
+              144
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander_ammo_crate",
+            "box": [
+              996,
+              632,
+              116,
+              73
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "commander_supply_crate",
+            "box": [
+              1119,
+              632,
+              143,
+              73
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "look-button",
+            "box": [
+              1275,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "interact-button",
+            "box": [
+              1367,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "fire-button",
+            "box": [
+              1459,
+              603,
+              102,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [
+          {
+            "skillId": "commander_ammo_crate",
+            "state": "cooldown",
+            "label": "呼叫弹药箱Q冷却 27 秒 · 余 3",
+            "icon": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")"
+          },
+          {
+            "skillId": "commander_supply_crate",
+            "state": "cooldown",
+            "label": "呼叫战地物资箱R冷却 69 秒 · 余 2",
+            "icon": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")"
+          }
+        ],
+        "status": "正在进入对局…",
+        "wave": "← 西街口 · 第1波 · 4秒",
+        "role": "指挥官",
+        "points": "可分配 3 点",
+        "team": "队伍补给券 0/2",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "not all"
+          ]
+        ]
+      },
+      "taste": {
+        "zones": {
+          ".actions": [
+            1054,
+            580,
+            507,
+            125
+          ],
+          ".support-actions": [
+            1054,
+            580,
+            206,
+            125
+          ],
+          "#joystick": [
+            78,
+            561,
+            144,
+            144
+          ],
+          "#wave-warning": [
+            717,
+            139,
+            191,
+            31
+          ],
+          "#progression-panel": [
+            1289,
+            66,
+            306,
+            147
+          ],
+          ".game-info": [
+            29,
+            20,
+            320,
+            172
+          ],
+          ".round-info": [
+            655,
+            20,
+            314,
+            112
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/demo-hud-icons.png\")",
+          ".roles label.selected": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/roles.png\")",
+          ".skill-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/skill-icons.png\")",
+          "#look-button svg": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/action-icons.png\")",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "back-button",
+            5
+          ],
+          [
+            "attribute-firepower",
+            5
+          ],
+          [
+            "attribute-vitality",
+            5
+          ],
+          [
+            "attribute-mobility",
+            5
+          ],
+          [
+            "joystick",
+            5
+          ],
+          [
+            "look-button",
+            5
+          ],
+          [
+            "interact-button",
+            5
+          ],
+          [
+            "fire-button",
+            5
+          ]
+        ],
+        "skin": "taste",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "back-button",
+            "box": [
+              1492,
+              20,
+              102,
+              38
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-firepower",
+            "box": [
+              1299,
+              170,
+              92,
+              36
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-vitality",
+            "box": [
+              1396,
+              170,
+              92,
+              36
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "attribute-mobility",
+            "box": [
+              1493,
+              170,
+              92,
+              36
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "joystick",
+            "box": [
+              78,
+              561,
+              144,
+              144
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "commander_ammo_crate",
+            "box": [
+              1054,
+              580,
+              206,
+              60
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "commander_supply_crate",
+            "box": [
+              1054,
+              645,
+              206,
+              60
+            ],
+            "center": true,
+            "disabled": true
+          },
+          {
+            "id": "look-button",
+            "box": [
+              1274,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "interact-button",
+            "box": [
+              1366,
+              627,
+              78,
+              78
+            ],
+            "center": true,
+            "disabled": false
+          },
+          {
+            "id": "fire-button",
+            "box": [
+              1459,
+              603,
+              102,
+              102
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [
+          {
+            "skillId": "commander_ammo_crate",
+            "state": "cooldown",
+            "label": "呼叫弹药箱Q冷却 27 秒 · 余 3",
+            "icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")"
+          },
+          {
+            "skillId": "commander_supply_crate",
+            "state": "cooldown",
+            "label": "呼叫战地物资箱R冷却 69 秒 · 余 2",
+            "icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")"
+          }
+        ],
+        "status": "正在进入对局…",
+        "wave": "← 西街口 · 第1波 · 4秒",
+        "role": "指挥官",
+        "points": "可分配 3 点",
+        "team": "队伍补给券 0/2",
+        "settled": "",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "all"
+          ]
+        ]
+      }
+    },
+    "settlement": {
+      "tick": 975,
+      "elapsedMs": 48750,
+      "world": "613a6475e4d93ab8d8bf6fa511b9d9b91fbecf1823ed3425fbc6918a17f88783",
+      "matching": true,
+      "classic": {
+        "zones": {
+          "#result-panel": [
+            600,
+            207,
+            425,
+            337
+          ],
+          ".game-info": [
+            29,
+            21,
+            320,
+            188
+          ],
+          ".round-info": [
+            652,
+            21,
+            320,
+            114
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v3/ui/demo-hud-icons.png\")",
+          ".roles label.selected": "none",
+          ".skill-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/skill-icons.png\")",
+          "#look-button svg": "none",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v3/ui/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v3/ui/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "back-button",
+            5
+          ]
+        ],
+        "skin": "classic",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "back-button",
+            "box": [
+              1497,
+              21,
+              97,
+              42
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [],
+        "status": "正在进入对局…",
+        "wave": "← 西街口 · 第1波 · 4秒",
+        "role": "指挥官",
+        "points": "可分配 3 点",
+        "team": "队伍补给券 0/2",
+        "settled": "生存失败",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "not all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "not all"
+          ]
+        ]
+      },
+      "taste": {
+        "zones": {
+          "#result-panel": [
+            487,
+            161,
+            650,
+            429
+          ]
+        },
+        "overlaps": [],
+        "feedback": "",
+        "icons": {
+          ".hud-icon[data-icon=health]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/demo-hud-icons.png\")",
+          ".roles label.selected": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/roles.png\")",
+          ".skill-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/skill-icons.png\")",
+          "#look-button svg": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/action-icons.png\")",
+          ".support-icon[data-support-icon=voucher]": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png\")",
+          "#attribute-firepower .battle-icon": "url(\"http://127.0.0.1:18106/art/v4/ui-taste/marks/wave-survival-icons.png\")"
+        },
+        "clickTests": [
+          [
+            "back-button",
+            5
+          ]
+        ],
+        "skin": "taste",
+        "lighting": "webgl2",
+        "screen": [
+          1624,
+          750
+        ],
+        "targets": [
+          {
+            "id": "back-button",
+            "box": [
+              1470,
+              20,
+              124,
+              44
+            ],
+            "center": true,
+            "disabled": false
+          }
+        ],
+        "over": [],
+        "blocked": [],
+        "outside": [],
+        "skills": [],
+        "status": "正在进入对局…",
+        "wave": "← 西街口 · 第1波 · 4秒",
+        "role": "指挥官",
+        "points": "可分配 3 点",
+        "team": "队伍补给券 0/2",
+        "settled": "生存失败",
+        "sheets": [
+          [
+            "http://127.0.0.1:18106/styles.css",
+            ""
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css",
+            "all"
+          ],
+          [
+            "http://127.0.0.1:18106/__taste/preview.css",
+            "all"
+          ]
+        ]
+      }
+    }
+  },
+  "errors": [],
+  "assets": {
+    "http://127.0.0.1:18106/art/v4/ui-taste/marks/marks.css": [
+      200,
+      "00a0621e0e9853c600c0c680818ffe28d20aceecb20e3d1528b9417d4c260a31"
+    ],
+    "http://127.0.0.1:18106/art/v4/ui-taste/direction/ui.css": [
+      200,
+      "12b646552361741657127f935100fdeb3d78e8b5245e23182295a4406ff62581"
+    ],
+    "http://127.0.0.1:18106/art/v4/ui-taste/marks/roles.png": [
+      200,
+      "4b44379fc2155474637757c6fd431aef52d75a35a4c193f830baae4fa66278e2"
+    ],
+    "http://127.0.0.1:18106/art/v4/ui-taste/marks/skill-icons.png": [
+      200,
+      "2d89a6d72a322c85c7795a30a79e1988fb406b3505efb70eedd050fb2590e806"
+    ],
+    "http://127.0.0.1:18106/art/v4/ui-taste/marks/demo-hud-icons.png": [
+      200,
+      "62edb0eaf8f44d753ed873e2e66e3136519bed2932d9f28e9134a2bdc340736a"
+    ],
+    "http://127.0.0.1:18106/art/v4/ui-taste/marks/support-class-icons.png": [
+      200,
+      "4f85960878f591648ff4c75c3a9b51e69760bf68eadccd9d288d5d2e5b169043"
+    ],
+    "http://127.0.0.1:18106/art/v4/ui-taste/direction/skyline.svg": [
+      200,
+      "423bb6394828ea8ccb9474983ff51ad371018f21e5fb47bdb56732db205c425f"
+    ],
+    "http://127.0.0.1:18106/art/v4/ui-taste/marks/action-icons.png": [
+      200,
+      "25fc011bc56a70adbceb2ef4e965ef8ba2267716c2c9aca7cef96dee5b3586fe"
+    ],
+    "http://127.0.0.1:18106/art/v4/ui-taste/marks/wave-survival-icons.png": [
+      200,
+      "1ee6cfc5a8317f0f26d9c1406780001a576493406688da46d600c35d92d41251"
+    ],
+    "http://127.0.0.1:18106/art/v4/ui-taste/marks/crate-states.png": [
+      200,
+      "bf23c582478e59c85f34a36beb06727b3e11069edcb3bcf61d847eea03d06de2"
+    ]
+  }
+}

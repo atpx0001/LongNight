@@ -1,0 +1,222 @@
+[
+  {
+    "size": 844,
+    "skin": "taste",
+    "height": 349,
+    "overflow": 0,
+    "contentHeight": 349,
+    "art": 349,
+    "playing": true,
+    "name": "突击手",
+    "clipped": []
+  },
+  {
+    "size": 844,
+    "skin": "taste",
+    "height": 349,
+    "overflow": 0,
+    "contentHeight": 349,
+    "art": 349,
+    "playing": true,
+    "name": "狙击手",
+    "clipped": []
+  },
+  {
+    "size": 844,
+    "skin": "taste",
+    "height": 349,
+    "overflow": 0,
+    "contentHeight": 349,
+    "art": 349,
+    "playing": true,
+    "name": "火力手",
+    "clipped": []
+  },
+  {
+    "size": 844,
+    "skin": "taste",
+    "height": 349,
+    "overflow": 0,
+    "contentHeight": 349,
+    "art": 349,
+    "playing": true,
+    "name": "医疗兵",
+    "clipped": []
+  },
+  {
+    "size": 844,
+    "skin": "taste",
+    "height": 349,
+    "overflow": 0,
+    "contentHeight": 349,
+    "art": 349,
+    "playing": true,
+    "name": "工程兵",
+    "clipped": []
+  },
+  {
+    "size": 844,
+    "skin": "taste",
+    "height": 349,
+    "overflow": 0,
+    "contentHeight": 349,
+    "art": 349,
+    "playing": true,
+    "name": "指挥官",
+    "clipped": []
+  },
+  {
+    "size": 844,
+    "skin": "taste",
+    "height": 349,
+    "overflow": 0,
+    "contentHeight": 349,
+    "art": 349,
+    "playing": true,
+    "name": "普通丧尸",
+    "clipped": []
+  },
+  {
+    "size": 844,
+    "skin": "taste",
+    "height": 349,
+    "overflow": 0,
+    "contentHeight": 349,
+    "art": 349,
+    "playing": true,
+    "name": "疾行感染者",
+    "clipped": []
+  },
+  {
+    "size": 844,
+    "skin": "taste",
+    "height": 349,
+    "overflow": 0,
+    "contentHeight": 349,
+    "art": 349,
+    "playing": true,
+    "name": "重击感染者",
+    "clipped": []
+  },
+  {
+    "size": 844,
+    "skin": "taste",
+    "height": 349,
+    "overflow": 0,
+    "contentHeight": 349,
+    "art": 349,
+    "playing": false,
+    "name": "重击感染者",
+    "clipped": []
+  },
+  {
+    "size": 1624,
+    "skin": "taste",
+    "height": 604,
+    "overflow": 0,
+    "contentHeight": 604,
+    "art": 604,
+    "playing": true,
+    "name": "突击手",
+    "clipped": []
+  },
+  {
+    "size": 1624,
+    "skin": "taste",
+    "height": 604,
+    "overflow": 0,
+    "contentHeight": 604,
+    "art": 604,
+    "playing": true,
+    "name": "狙击手",
+    "clipped": []
+  },
+  {
+    "size": 1624,
+    "skin": "taste",
+    "height": 604,
+    "overflow": 0,
+    "contentHeight": 604,
+    "art": 604,
+    "playing": true,
+    "name": "火力手",
+    "clipped": []
+  },
+  {
+    "size": 1624,
+    "skin": "taste",
+    "height": 604,
+    "overflow": 0,
+    "contentHeight": 604,
+    "art": 604,
+    "playing": true,
+    "name": "医疗兵",
+    "clipped": []
+  },
+  {
+    "size": 1624,
+    "skin": "taste",
+    "height": 604,
+    "overflow": 0,
+    "contentHeight": 604,
+    "art": 604,
+    "playing": true,
+    "name": "工程兵",
+    "clipped": []
+  },
+  {
+    "size": 1624,
+    "skin": "taste",
+    "height": 604,
+    "overflow": 0,
+    "contentHeight": 604,
+    "art": 604,
+    "playing": true,
+    "name": "指挥官",
+    "clipped": []
+  },
+  {
+    "size": 1624,
+    "skin": "taste",
+    "height": 604,
+    "overflow": 0,
+    "contentHeight": 604,
+    "art": 604,
+    "playing": true,
+    "name": "普通丧尸",
+    "clipped": []
+  },
+  {
+    "size": 1624,
+    "skin": "taste",
+    "height": 604,
+    "overflow": 0,
+    "contentHeight": 604,
+    "art": 604,
+    "playing": true,
+    "name": "疾行感染者",
+    "clipped": []
+  },
+  {
+    "size": 1624,
+    "skin": "taste",
+    "height": 604,
+    "overflow": 0,
+    "contentHeight": 604,
+    "art": 604,
+    "playing": true,
+    "name": "重击感染者",
+    "clipped": []
+  },
+  {
+    "size": 1624,
+    "skin": "taste",
+    "height": 604,
+    "overflow": 0,
+    "contentHeight": 604,
+    "art": 604,
+    "playing": false,
+    "name": "重击感染者",
+    "clipped": []
+  }
+]

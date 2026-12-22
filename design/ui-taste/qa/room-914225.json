@@ -1,0 +1,203 @@
+{
+  "version": "159.0.8154.59",
+  "url": "http://127.0.0.1:18104/",
+  "names": [
+    [
+      "夜巡",
+      "commander"
+    ],
+    [
+      "白露",
+      "medic"
+    ],
+    [
+      "砾石",
+      "engineer"
+    ],
+    [
+      "灰鸦",
+      "gunner"
+    ]
+  ],
+  "actual": [
+    {
+      "name": "lobby"
+    },
+    {
+      "name": "lobby-844"
+    },
+    {
+      "name": "squad"
+    },
+    {
+      "name": "squad-844"
+    },
+    {
+      "name": "battle",
+      "tick": 12,
+      "at": 2100,
+      "stage": "match.state"
+    },
+    {
+      "name": "support",
+      "tick": 62,
+      "at": 4650,
+      "stage": "match.state"
+    },
+    {
+      "name": "growth",
+      "tick": 102,
+      "at": 5850,
+      "stage": "match.state"
+    },
+    {
+      "name": "attributes",
+      "tick": 381,
+      "at": 20150,
+      "stage": "match.state"
+    },
+    {
+      "name": "gate",
+      "tick": 433,
+      "at": 23600,
+      "stage": "match.state"
+    },
+    {
+      "name": "contact",
+      "tick": 557,
+      "at": 29500,
+      "stage": "match.state"
+    },
+    {
+      "name": "down",
+      "tick": 628,
+      "at": 32650,
+      "stage": "match.state"
+    },
+    {
+      "name": "warning",
+      "tick": 701,
+      "at": 36050,
+      "stage": "match.state"
+    },
+    {
+      "name": "settlement",
+      "tick": 975,
+      "at": 48750,
+      "stage": "match.ended"
+    },
+    {
+      "name": "settlement-844",
+      "tick": 975,
+      "at": 48750,
+      "stage": "match.ended"
+    }
+  ],
+  "counts": {
+    "room.state": 10,
+    "match.started": 1,
+    "match.state": 944,
+    "player.skillUsed": 2,
+    "player.allocated": 1,
+    "match.ended": 1
+  },
+  "ws": "ws://127.0.0.1:18099/ws",
+  "room": {
+    "code": "914225",
+    "config": "66d13c5402ababd2ea89007e26756a88386d261f6ef730b8289e0160d50d117f",
+    "players": [
+      [
+        "夜巡",
+        "commander"
+      ],
+      [
+        "白露",
+        "medic"
+      ],
+      [
+        "砾石",
+        "engineer"
+      ],
+      [
+        "灰鸦",
+        "gunner"
+      ]
+    ]
+  },
+  "result": {
+    "outcome": "loss",
+    "players": [
+      {
+        "playerId": "p5",
+        "progression": {
+          "kills": 0,
+          "level": 5,
+          "nextLevelXp": 320,
+          "stats": {
+            "firepower": 1,
+            "mobility": 0,
+            "vitality": 0
+          },
+          "unspentPoints": 3,
+          "xp": 268
+        }
+      },
+      {
+        "playerId": "p6",
+        "progression": {
+          "kills": 0,
+          "level": 5,
+          "nextLevelXp": 320,
+          "stats": {
+            "firepower": 0,
+            "mobility": 0,
+            "vitality": 0
+          },
+          "unspentPoints": 4,
+          "xp": 268
+        }
+      },
+      {
+        "playerId": "p7",
+        "progression": {
+          "kills": 10,
+          "level": 5,
+          "nextLevelXp": 320,
+          "stats": {
+            "firepower": 1,
+            "mobility": 2,
+            "vitality": 1
+          },
+          "unspentPoints": 0,
+          "xp": 268
+        }
+      },
+      {
+        "playerId": "p8",
+        "progression": {
+          "kills": 13,
+          "level": 5,
+          "nextLevelXp": 320,
+          "stats": {
+            "firepower": 3,
+            "mobility": 1,
+            "vitality": 0
+          },
+          "unspentPoints": 0,
+          "xp": 268
+        }
+      }
+    ],
+    "pressure": {
+      "firstNearbyAtMs": 900,
+      "longestNearbyEmptyMs": 2450,
+      "nearbyEmptyMs": 5900,
+      "noActiveEnemiesMs": 3500,
+      "uniqueNearbyEnemies": 41
+    },
+    "reason": "team_down",
+    "searchesCompleted": 1,
+    "teamKills": 23,
+    "wavesCleared": 0
+  }
+}

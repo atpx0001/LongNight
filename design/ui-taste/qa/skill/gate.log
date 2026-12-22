@@ -1,0 +1,38 @@
+gate: checking http://127.0.0.1:18106/ (gaming); this takes a few minutes on a CPU Chrome
+gate: 11 FAIL open
+  FAIL button-shape     button#create-button "创建房间"  [1440, 390]
+       cut by clip-path button
+       fix: square the button up: no skew, rotation or clip-path
+  FAIL cta              section#stage  [1440, 390]
+       the hero has no button (the nav's does not count)
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  FAIL copy-headline    (the page)  [1440]
+       the page has no visible h1
+       fix: put the category noun in the h1 (and who it is for, or where), in 2 to 8 words
+  FAIL copy-fact        (the page)  [1440]
+       the first screen holds no number, price, date, place, platform or genre
+       fix: put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim
+  FAIL moment-none      (the page)  [1440]
+       a gaming page (--type) deals no moment: every kind carries one, two on a long page (moments.md)
+       fix: deal one (moments.mjs pick --page gaming) and mount it in its own section
+  FAIL hero-screen      section#stage "联机设置 服务器地址 连接 车库长夜2–4 人合作生存 玩家名 创建房间 本地试"  [1440]
+       the hero ends at 783px on a 900px screen, 118px above the fold: it ends at the fold, 1px either way (SR-1)
+       fix: make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter
+  FAIL section-height   section#stage "联机设置 服务器地址 连接 车库长夜2–4 人合作生存 玩家名 创建房间 本地试"  [1440]
+       the section starts at 117px, 117px below the screen grid (0 x 900px): sections start on whole screens (SR-2)
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL container-edges  section#stage "联机设置 服务器地址 连接 车库长夜2–4 人合作生存 玩家名 创建房间 本地试"  [1440]
+       the section needs exactly one in-flow child .wrap (it has 0 in-flow children, 0 .wrap) (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  canvas#scene "45 度俯瞰街区"  [1440]
+       a child of section 1 beside its .wrap is no valid background layer: z-index auto, not 0; a hero layer with neither alt nor aria-hidden="true" (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  div#menu "联机设置 服务器地址 连接 车库长夜2–4 人合作生存 玩家名 创建房间 本地试"  [1440]
+       a child of section 1 beside its .wrap is no valid background layer: not img, picture, video or canvas; position fixed, not absolute; runs outside the section box; z-index 1, not 0 (and 1 more like it: "联机设置 服务器地址 连接 车库长夜
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container        page  [1440, 390]
+       no .wrap
+       fix: put the content in one .wrap
+  5 WARN (not blocking), first: heading-scale (the page); effect-kind canvas#scene; skip-link button#cover-toggle "暂停封面动画"; page-meta head "LongNight"; share-meta head
+A FAIL you judge false: add {"check": "<id>", "target": "<its where, enough to name that one finding>", "reason": "<why, 12+ characters>"} to .taste-skill/waivers.json (one finding each, 5 at most, never for kit-edited or checker-gaming); it goes in your report. Never edit the kit's files or hide the page from the checker.
+GATE: FAIL 11 (round 1 of 3)

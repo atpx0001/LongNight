@@ -1,0 +1,803 @@
+{
+  "notes": "Desktop Google Chrome, CSS pixels, DPR 1",
+  "cases": [
+    {
+      "w": 844,
+      "old": {
+        "root": "classic",
+        "lighting": "webgl2",
+        "shift": [
+          [
+            0.0016903710882044142,
+            [
+              [
+                "network",
+                14.03125,
+                14.03125
+              ]
+            ]
+          ]
+        ],
+        "loopback": "ws://127.0.0.1:18099/ws",
+        "targets": [
+          [
+            ".title",
+            [
+              51,
+              35,
+              287,
+              75
+            ]
+          ],
+          [
+            "#player-name",
+            [
+              51,
+              143,
+              287,
+              35
+            ]
+          ],
+          [
+            "#create-button",
+            [
+              51,
+              188,
+              147,
+              39
+            ]
+          ],
+          [
+            "#join-button",
+            [
+              238,
+              266,
+              99,
+              35
+            ]
+          ],
+          [
+            "#demo-button",
+            [
+              212,
+              188,
+              126,
+              39
+            ]
+          ],
+          [
+            "#guide-button",
+            [
+              51,
+              306,
+              90,
+              24
+            ]
+          ],
+          [
+            "#cover-toggle",
+            [
+              793,
+              342,
+              38,
+              34
+            ]
+          ]
+        ],
+        "uiResources": [],
+        "viewport": [
+          844,
+          390
+        ],
+        "scroll": [
+          0,
+          0
+        ]
+      },
+      "trial": {
+        "root": "taste",
+        "lighting": "webgl2",
+        "shift": [],
+        "loopback": "ws://127.0.0.1:18099/ws",
+        "targets": [
+          [
+            ".title",
+            [
+              30,
+              23,
+              262,
+              71
+            ]
+          ],
+          [
+            "#player-name",
+            [
+              91,
+              111,
+              201,
+              44
+            ]
+          ],
+          [
+            "#create-button",
+            [
+              30,
+              166,
+              262,
+              46
+            ]
+          ],
+          [
+            "#join-button",
+            [
+              193,
+              246,
+              99,
+              44
+            ]
+          ],
+          [
+            "#demo-button",
+            [
+              30,
+              299,
+              127,
+              44
+            ]
+          ],
+          [
+            "#guide-button",
+            [
+              165,
+              299,
+              127,
+              44
+            ]
+          ],
+          [
+            "#cover-toggle",
+            [
+              783,
+              334,
+              44,
+              44
+            ]
+          ]
+        ],
+        "uiResources": [
+          [
+            "/art/v4/ui-taste/marks/marks.css",
+            3773
+          ],
+          [
+            "/art/v4/ui-taste/direction/ui.css",
+            39291
+          ],
+          [
+            "/__taste/preview.css",
+            2841
+          ],
+          [
+            "/__taste/preview.mjs",
+            2607
+          ]
+        ],
+        "viewport": [
+          844,
+          390
+        ],
+        "scroll": [
+          0,
+          0
+        ]
+      },
+      "guide": [
+        "突击手",
+        "狙击手",
+        "火力手",
+        "医疗兵",
+        "工程兵",
+        "指挥官",
+        "普通丧尸",
+        "疾行感染者",
+        "重击感染者"
+      ],
+      "f8": [
+        [
+          ".title",
+          [
+            51,
+            35,
+            287,
+            75
+          ]
+        ],
+        [
+          "#player-name",
+          [
+            51,
+            143,
+            287,
+            35
+          ]
+        ],
+        [
+          "#create-button",
+          [
+            51,
+            188,
+            147,
+            39
+          ]
+        ],
+        [
+          "#join-button",
+          [
+            238,
+            266,
+            99,
+            35
+          ]
+        ],
+        [
+          "#demo-button",
+          [
+            212,
+            188,
+            126,
+            39
+          ]
+        ],
+        [
+          "#guide-button",
+          [
+            51,
+            306,
+            90,
+            24
+          ]
+        ],
+        [
+          "#cover-toggle",
+          [
+            793,
+            342,
+            38,
+            34
+          ]
+        ]
+      ],
+      "back": [
+        [
+          ".title",
+          [
+            30,
+            23,
+            262,
+            71
+          ]
+        ],
+        [
+          "#player-name",
+          [
+            91,
+            111,
+            201,
+            44
+          ]
+        ],
+        [
+          "#create-button",
+          [
+            30,
+            166,
+            262,
+            46
+          ]
+        ],
+        [
+          "#join-button",
+          [
+            193,
+            244,
+            99,
+            44
+          ]
+        ],
+        [
+          "#demo-button",
+          [
+            30,
+            299,
+            127,
+            44
+          ]
+        ],
+        [
+          "#guide-button",
+          [
+            165,
+            299,
+            127,
+            44
+          ]
+        ],
+        [
+          "#cover-toggle",
+          [
+            783,
+            334,
+            44,
+            44
+          ]
+        ]
+      ],
+      "demo": {
+        "look": false,
+        "role": "",
+        "members": "指挥官 · 你\n视距 730",
+        "mode": "webgl2"
+      },
+      "backToMenu": true,
+      "classicSame": true,
+      "reduced": "none"
+    },
+    {
+      "w": 1624,
+      "old": {
+        "root": "classic",
+        "lighting": "webgl2",
+        "shift": [
+          [
+            0.0003626717663693004,
+            [
+              [
+                "network",
+                27,
+                27
+              ]
+            ]
+          ]
+        ],
+        "loopback": "ws://127.0.0.1:18099/ws",
+        "targets": [
+          [
+            ".title",
+            [
+              97,
+              127,
+              455,
+              123
+            ]
+          ],
+          [
+            "#player-name",
+            [
+              97,
+              316,
+              455,
+              47
+            ]
+          ],
+          [
+            "#create-button",
+            [
+              97,
+              379,
+              238,
+              54
+            ]
+          ],
+          [
+            "#join-button",
+            [
+              447,
+              494,
+              105,
+              47
+            ]
+          ],
+          [
+            "#demo-button",
+            [
+              349,
+              379,
+              203,
+              54
+            ]
+          ],
+          [
+            "#guide-button",
+            [
+              97,
+              556,
+              101,
+              32
+            ]
+          ],
+          [
+            "#cover-toggle",
+            [
+              1562,
+              689,
+              38,
+              34
+            ]
+          ]
+        ],
+        "uiResources": [],
+        "viewport": [
+          1624,
+          750
+        ],
+        "scroll": [
+          0,
+          0
+        ]
+      },
+      "trial": {
+        "root": "taste",
+        "lighting": "webgl2",
+        "shift": [],
+        "loopback": "ws://127.0.0.1:18099/ws",
+        "targets": [
+          [
+            ".title",
+            [
+              84,
+              128,
+              443,
+              121
+            ]
+          ],
+          [
+            "#player-name",
+            [
+              163,
+              289,
+              365,
+              50
+            ]
+          ],
+          [
+            "#create-button",
+            [
+              84,
+              355,
+              443,
+              67
+            ]
+          ],
+          [
+            "#join-button",
+            [
+              359,
+              476,
+              168,
+              50
+            ]
+          ],
+          [
+            "#demo-button",
+            [
+              84,
+              543,
+              216,
+              46
+            ]
+          ],
+          [
+            "#guide-button",
+            [
+              312,
+              543,
+              216,
+              46
+            ]
+          ],
+          [
+            "#cover-toggle",
+            [
+              1548,
+              684,
+              44,
+              44
+            ]
+          ]
+        ],
+        "uiResources": [
+          [
+            "/art/v4/ui-taste/direction/ui.css",
+            39291
+          ],
+          [
+            "/__taste/preview.css",
+            2841
+          ],
+          [
+            "/art/v4/ui-taste/marks/marks.css",
+            3773
+          ],
+          [
+            "/__taste/preview.mjs",
+            2607
+          ]
+        ],
+        "viewport": [
+          1624,
+          750
+        ],
+        "scroll": [
+          0,
+          0
+        ]
+      },
+      "guide": [
+        "突击手",
+        "狙击手",
+        "火力手",
+        "医疗兵",
+        "工程兵",
+        "指挥官",
+        "普通丧尸",
+        "疾行感染者",
+        "重击感染者"
+      ],
+      "f8": [
+        [
+          ".title",
+          [
+            97,
+            127,
+            455,
+            123
+          ]
+        ],
+        [
+          "#player-name",
+          [
+            97,
+            316,
+            455,
+            47
+          ]
+        ],
+        [
+          "#create-button",
+          [
+            97,
+            379,
+            238,
+            54
+          ]
+        ],
+        [
+          "#join-button",
+          [
+            447,
+            494,
+            105,
+            47
+          ]
+        ],
+        [
+          "#demo-button",
+          [
+            349,
+            379,
+            203,
+            54
+          ]
+        ],
+        [
+          "#guide-button",
+          [
+            97,
+            556,
+            101,
+            32
+          ]
+        ],
+        [
+          "#cover-toggle",
+          [
+            1562,
+            689,
+            38,
+            34
+          ]
+        ]
+      ],
+      "back": [
+        [
+          ".title",
+          [
+            84,
+            128,
+            443,
+            121
+          ]
+        ],
+        [
+          "#player-name",
+          [
+            163,
+            289,
+            365,
+            50
+          ]
+        ],
+        [
+          "#create-button",
+          [
+            84,
+            355,
+            443,
+            67
+          ]
+        ],
+        [
+          "#join-button",
+          [
+            359,
+            474,
+            168,
+            50
+          ]
+        ],
+        [
+          "#demo-button",
+          [
+            84,
+            543,
+            216,
+            46
+          ]
+        ],
+        [
+          "#guide-button",
+          [
+            312,
+            543,
+            216,
+            46
+          ]
+        ],
+        [
+          "#cover-toggle",
+          [
+            1548,
+            684,
+            44,
+            44
+          ]
+        ]
+      ],
+      "demo": {
+        "look": false,
+        "role": "",
+        "members": "指挥官 · 你\n视距 730",
+        "mode": "webgl2"
+      },
+      "backToMenu": true,
+      "classicSame": true,
+      "reduced": "none"
+    }
+  ],
+  "compare": [
+    {
+      "src": "http://127.0.0.1:18106/compare",
+      "w": 1624,
+      "images": [
+        "final/1624/lobby.png",
+        "baseline/1624/lobby.png",
+        "final/1624/squad.png",
+        "baseline/1624/squad.png",
+        "final/1624/battle.png",
+        "baseline/1624/battle.png",
+        "final/1624/growth.png",
+        "baseline/1624/growth.png",
+        "final/1624/warning.png",
+        "baseline/1624/warning.png",
+        "final/1624/settlement.png",
+        "baseline/1624/settlement.png",
+        "final/844/lobby.png",
+        "baseline/844/lobby.png",
+        "final/844/squad.png",
+        "baseline/844/squad.png",
+        "final/844/battle.png",
+        "baseline/844/battle.png",
+        "final/844/growth.png",
+        "baseline/844/growth.png",
+        "final/844/warning.png",
+        "baseline/844/warning.png",
+        "final/844/settlement.png",
+        "baseline/844/settlement.png"
+      ],
+      "bounds": [
+        [
+          1624,
+          750,
+          0,
+          57,
+          1624,
+          693,
+          0,
+          0
+        ],
+        [
+          844,
+          390,
+          390,
+          57,
+          844,
+          693,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "src": "file:///Users/workspace/LongNight/design/ui-taste/compare.html",
+      "w": 844,
+      "images": [
+        "final/1624/lobby.png",
+        "baseline/1624/lobby.png",
+        "final/1624/squad.png",
+        "baseline/1624/squad.png",
+        "final/1624/battle.png",
+        "baseline/1624/battle.png",
+        "final/1624/growth.png",
+        "baseline/1624/growth.png",
+        "final/1624/warning.png",
+        "baseline/1624/warning.png",
+        "final/1624/settlement.png",
+        "baseline/1624/settlement.png",
+        "final/844/lobby.png",
+        "baseline/844/lobby.png",
+        "final/844/squad.png",
+        "baseline/844/squad.png",
+        "final/844/battle.png",
+        "baseline/844/battle.png",
+        "final/844/growth.png",
+        "baseline/844/growth.png",
+        "final/844/warning.png",
+        "baseline/844/warning.png",
+        "final/844/settlement.png",
+        "baseline/844/settlement.png"
+      ],
+      "bounds": [
+        [
+          1624,
+          750,
+          0,
+          53,
+          844,
+          337,
+          0,
+          0
+        ],
+        [
+          844,
+          390,
+          0,
+          53,
+          844,
+          337,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "hashes": {
+    "styles.css": "bf1f06af6cb4d38792a69abe2a9c86d4f35601ee9fbdf7e7fb5f34fd477b18ab",
+    "dist/main.js": "c8e05bad5536e46a269e09c04680ae448a80ee504b2677bbc3c31fae49081f7f",
+    "dist/scene.js": "7c4c4f5d2ca423437334044f584f94854b4eb43e3912e5ec6c6c6ffab9aa8ce2",
+    "street-preview.json": "c84c6d3ea1445a81a1e015f18fa7cbbc96e7b1d8f0806232265c2e21b8dd3db4",
+    "dist/match-view.js": "842c8eb955258a2714f84352d91c356fbd4af4762cb5f775fb5708efd0e8127d",
+    "dist/support-hud.js": "a6072ef983ae3ca8b2348a34741d9c7ddc3a16c00098f9ae27dbcdda107640ea"
+  },
+  "errors": [],
+  "chrome": "159.0.8154.59"
+}

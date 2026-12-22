@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LongNight · UI 重设计样板</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="room">
+  <div id="stage">
+
+    <!-- 大厅 -->
+    <section class="screen lobby" data-screen="lobby" aria-label="大厅">
+      <img class="cover" src="../../art/v3/menu/garage-night.png" alt="">
+      <div class="lobby-top">
+        <label class="chip name-chip">
+          <span class="face" data-face="commander"></span>
+          <input id="nick" value="夜巡" maxlength="12" aria-label="玩家名">
+          <svg viewBox="0 0 16 16"><path d="M11 1h2v1h1v1h1v2h-2V4h-1V3h-2V2h1zM9 4h2v1h1v2h-1v1h-1v1H9v1H8v1H7v1H6v1H5v-2H4v-1H3V9h1V8h1V7h1V6h1V5h2zM2 11h1v1h1v2H1v-3z"/></svg>
+        </label>
+        <button class="chip icon-only" aria-label="联机设置">
+          <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M6 0h4v2h2V1h2v1h1v2h-1v2h2v4h-2v2h1v2h-1v1h-2v-1h-2v2H6v-2H4v1H2v-1H1v-2h1v-2H0V6h2V4H1V2h1V1h2v1h2zm0 5v1H5v4h1v1h4v-1h1V6h-1V5z"/></svg>
+        </button>
+      </div>
+      <div class="lobby-main">
+        <h1><img src="../../art/v3/menu/longnight.svg" alt="LongNight"></h1>
+        <p class="tagline"><b>车库长夜</b>2–4 人，守到天亮</p>
+        <button class="btn primary big" data-go="squad">创建房间</button>
+        <p class="join-label">有房号？加入队友的房间</p>
+        <form class="join" id="join">
+          <label class="code" aria-label="6 位房号">
+            <input id="code" inputmode="numeric" maxlength="6" autocomplete="off">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </label>
+          <button class="btn" id="join-go" disabled>加入</button>
+        </form>
+        <div class="lobby-links">
+          <button class="link" data-go="battle">本地试玩</button>
+          <button class="link">角色图鉴</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 组队 -->
+    <section class="screen squad" data-screen="squad" aria-label="组队" hidden>
+      <div class="hangar"></div>
+      <header class="squad-head">
+        <span>房间</span><b>914225</b>
+        <button class="link" id="copy">复制房号</button>
+      </header>
+      <ol class="lineup" id="lineup"></ol>
+      <div class="roles" id="roles" role="radiogroup" aria-label="选择职业"></div>
+      <aside class="dossier">
+        <button class="link leave" data-go="lobby">离开房间</button>
+        <h2><i class="ic" id="d-icon"></i><span id="d-name"></span></h2>
+        <p id="d-desc"></p>
+        <dl id="d-stats"></dl>
+        <ul id="d-skills"></ul>
+        <button class="btn primary big" data-go="battle">开始游戏</button>
+      </aside>
+    </section>
+
+    <!-- 战斗 -->
+    <section class="screen battle" data-screen="battle" aria-label="战斗" hidden>
+      <video class="world" id="world" src="./assets/battle.mp4" poster="./assets/battle.png" muted loop playsinline></video>
+      <div class="edge left"></div><div class="edge right"></div>
+      <div class="hurt"></div>
+
+      <ul class="mates" id="mates" aria-label="队友"></ul>
+
+      <div class="night-hud">
+        <time id="clock"></time>
+        <div class="night" id="night"></div>
+        <p id="wave"></p>
+      </div>
+
+      <div class="top-right">
+        <span class="tally" title="队伍补给券"><i class="ic s" style="--sheet:var(--support);--n:8;--c:4"></i><b id="tickets"></b></span>
+        <span class="tally" title="队伍击杀">击杀 <b id="kills"></b></span>
+        <button class="chip icon-only" aria-label="菜单，可返回大厅" data-go="lobby">
+          <svg viewBox="0 0 16 16"><path d="M1 2h14v3H1zM1 7h14v3H1zM1 12h14v3H1z"/></svg>
+        </button>
+      </div>
+
+      <div class="alarm left" id="alarm-west"></div>
+      <div class="alarm right" id="alarm-east"></div>
+
+      <div class="stick" id="stick"><canvas></canvas><canvas class="thumb"></canvas></div>
+
+      <div class="perks" id="perks" role="group" aria-label="分配属性点"></div>
+      <p class="toast" id="toast" role="status"></p>
+      <div class="self" id="self">
+        <span class="face" data-face="commander"></span>
+        <div class="vitals">
+          <p><b id="hp"></b><span id="hpmax"></span><button class="lv" id="lv"></button></p>
+          <div class="hpbar"><i></i></div>
+          <div class="xpbar"><i></i></div>
+        </div>
+      </div>
+
+      <p class="prompt" id="prompt"></p>
+      <div class="pad" id="pad"></div>
+    </section>
+
+    <!-- 结算 -->
+    <section class="screen result" data-screen="result" aria-label="结算" hidden>
+      <div class="sky"></div>
+      <header>
+        <h2 id="r-title"></h2>
+        <p id="r-why"></p>
+      </header>
+      <div class="night wide" id="r-night"></div>
+      <ol class="lineup" id="r-team"></ol>
+      <footer>
+        <dl id="r-total"></dl>
+        <button class="btn primary big" data-go="lobby">返回大厅</button>
+      </footer>
+    </section>
+
+    <img id="old" alt="现在的界面" hidden>
+  </div>
+</main>
+
+<nav id="review" aria-label="样板切换">
+  <div data-group="screen">
+    <button data-v="lobby">大厅</button><button data-v="squad">组队</button><button data-v="battle">战斗</button><button data-v="result">结算</button>
+  </div>
+  <div data-group="battle">
+    <button data-v="fight">交战</button><button data-v="warn">来袭预警</button><button data-v="level">升级加点</button><button data-v="search">搜索物资</button><button data-v="danger">危急救援</button>
+  </div>
+  <div data-group="result">
+    <button data-v="win">守到天亮</button><button data-v="loss">全员倒地</button>
+  </div>
+  <div data-group="size">
+    <button data-v="fit">铺满窗口</button><button data-v="phone">手机 844×390</button>
+  </div>
+  <button id="compare" aria-pressed="false">对比现在的界面</button>
+</nav>
+<script src="./app.js"></script>
+</body>
+</html>

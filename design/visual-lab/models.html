@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LongNight · 模之屋非商用模型筛选</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="models.css"></head>
+<body><main><header><div class="logo"><span></span>LONGNIGHT</div><nav><a class="btn" href="index.html">街区风格</a><a class="btn selected" href="models.html" aria-current="page">3D 选材</a></nav></header>
+<section class="toolbar"><div class="title"><h1>车库街区 · 非商用 3D 选材</h1><small class="dim">模之屋公开页面　/　2026.12.15　/　仅核对页面与部分预览，未下载模型</small></div><div class="controls"><a class="btn" href="index.html?view=F&amp;with=0">和现版对照</a><a class="btn" download href="aplaybox.csv">导出 64 项 CSV ↓</a></div></section>
+<div class="hero"><div class="photo"><div class="map"><img src="scenes/hybrid.png" alt="F 方案示意图，车库、药店、厢车、三名队员和感染者"><div id="dots"></div></div>
+<div class="sub">点击编号查看对应的模型候选。底图为原创静态概念稿，图中造型与模之屋预览会有差异。</div></div>
+<aside><div class="line"><span class="label">F　 /　 雨夜微缩 3D</span><span id="pos" class="dim small"></span></div><div id="hint" aria-live="polite"></div><div class="line"><button id="prev" aria-label="上一个点位">←</button><a id="target" class="btn selected" target="_blank" rel="noopener">打开模之屋原页 ↗</a><button id="next" aria-label="下一个点位">→</button></div></aside></div>
+<div class="plan"><article><div class="label">01　街区样片</div><h3>先搭一条能走的路</h3><p>试一间可拆顶的车库、一段湿路、一辆厢车。固定正交斜俯视镜头，门洞和墙角按现有碰撞对齐。先在独立 3D 原型中测 GLB，再考虑扩展到 300 × 300 格。</p></article>
+<article><div class="label">02　角色动作</div><h3>先做一套成人比例骨架</h3><p>六职业共用基础步态，用装备区分剪影。先做指挥官和一只疾行型，逐帧看脚落地时相对路标是否滑动。黑色 NPC 和大头僵尸只做空间占位。</p></article>
+<article><div class="label">03　实机对照</div><h3>保留同一条试玩路线</h3><p>现版 Canvas 2D + Spine 可先试用预渲染建筑切片。3D 样片沿用现有地图和服务器坐标，按原镜头尺寸、120° 视野、50% 暗区复测遮挡、尸群和帧耗。</p></article></div>
+<section class="library"><div class="line"><h2>64 项筛选记录</h2><span class="sub">32 项同时允许改模和视频外使用　/　其中 24 项允许二配，8 项禁止二配</span></div>
+<p class="desc">首选 6 项均通过三项页面筛选。非商用也要看视频外用途和二次配布。对禁止二配的条目，只考虑按作者说明在本机预演，加入共享仓库、可下载网页或安装包前另行确认。允许二配的条目也需核对包内说明、第三方贴图和署名要求。</p>
+<div class="filters"><div id="filters" class="controls"></div><input id="search" type="search" placeholder="搜索名称、作者、用途…" aria-label="筛选模型"></div>
+<div class="line tiny"><div class="sub">完整借物表按面板记录。建议所有采用项都保留作品名、作者、链接和修改记录。</div><output id="total"></output></div>
+<div class="overflow"><table><thead><tr><th>模型与原页</th><th>用途 / 格式线索</th><th>视频外</th><th>改模</th><th>二配</th><th>借物表</th><th>选材意见与获取条件</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<footer>核查范围为<a href="https://www.aplaybox.com/" target="_blank" rel="noopener">模之屋</a>公开条目的配布规则、简介和部分预览。筛选数含来源待核、限时配布结束等条目，不代表可用成品数。骨骼、面数、动作、贴图、依赖文件、转换效果和运行性能均未实测。获取条件以实际下载当天原页为准。<a href="index.html">返回风格对照</a></footer>
+</main><script src="models.js"></script></body></html>

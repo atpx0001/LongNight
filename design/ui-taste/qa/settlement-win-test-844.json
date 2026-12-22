@@ -1,0 +1,253 @@
+{
+  "qaOnly": true,
+  "description": "独立输入，仅测试结算排版。浏览器拦截连接，未向服务端建房或发送成绩。背景复用原地图与出生设置。",
+  "team": [
+    "东街巡夜队长",
+    "长夜医疗小组",
+    "雨巷工程小队",
+    "城南补给掩护"
+  ],
+  "result": {
+    "outcome": "win",
+    "reason": "dawn",
+    "teamKills": 691,
+    "searchesCompleted": 128,
+    "wavesCleared": 6,
+    "players": [
+      {
+        "playerId": "qa1",
+        "progression": {
+          "kills": 219,
+          "xp": 12345,
+          "level": 12,
+          "nextLevelXp": null,
+          "stats": {
+            "firepower": 4,
+            "vitality": 4,
+            "mobility": 3
+          },
+          "unspentPoints": 0
+        }
+      },
+      {
+        "playerId": "qa2",
+        "progression": {
+          "kills": 154,
+          "xp": 12345,
+          "level": 12,
+          "nextLevelXp": null,
+          "stats": {
+            "firepower": 4,
+            "vitality": 4,
+            "mobility": 3
+          },
+          "unspentPoints": 0
+        }
+      },
+      {
+        "playerId": "qa3",
+        "progression": {
+          "kills": 182,
+          "xp": 12345,
+          "level": 12,
+          "nextLevelXp": null,
+          "stats": {
+            "firepower": 4,
+            "vitality": 4,
+            "mobility": 3
+          },
+          "unspentPoints": 0
+        }
+      },
+      {
+        "playerId": "qa4",
+        "progression": {
+          "kills": 136,
+          "xp": 12345,
+          "level": 12,
+          "nextLevelXp": null,
+          "stats": {
+            "firepower": 4,
+            "vitality": 4,
+            "mobility": 3
+          },
+          "unspentPoints": 0
+        }
+      }
+    ]
+  },
+  "chrome": "159.0.8154.59",
+  "checks": {
+    "viewport": [
+      844,
+      390
+    ],
+    "panel": [
+      181.4609375,
+      54.890625,
+      481.078125,
+      280.1875
+    ],
+    "overflow": [
+      0,
+      0
+    ],
+    "rows": [
+      {
+        "text": "生存成功",
+        "rect": [
+          205.4609375,
+          72.890625,
+          433.078125,
+          36
+        ],
+        "inkRect": [
+          205.4609375,
+          69.890625,
+          134.40625,
+          42
+        ],
+        "boxOverflow": [
+          0,
+          3
+        ],
+        "overflowY": "visible",
+        "lines": 1,
+        "visible": true
+      },
+      {
+        "text": "天亮了，队伍坚持到了最后。",
+        "rect": [
+          205.4609375,
+          112.890625,
+          433.078125,
+          18
+        ],
+        "inkRect": [
+          205.4609375,
+          112.890625,
+          169,
+          18
+        ],
+        "boxOverflow": [
+          0,
+          0
+        ],
+        "overflowY": "visible",
+        "lines": 1,
+        "visible": true
+      },
+      {
+        "text": "队伍击杀 691 · 清理 6/6 波 · 完成搜索 128 次",
+        "rect": [
+          205.4609375,
+          142.890625,
+          433.078125,
+          40
+        ],
+        "inkRect": [
+          272.4296875,
+          152.890625,
+          299.140625,
+          20
+        ],
+        "boxOverflow": [
+          0,
+          0
+        ],
+        "overflowY": "visible",
+        "lines": 1,
+        "visible": true
+      },
+      {
+        "text": "东街巡夜队长 · 等级 12 · 击杀 219 · 经验 12345",
+        "rect": [
+          205.4609375,
+          186.890625,
+          433.078125,
+          32.796875
+        ],
+        "inkRect": [
+          232.1171875,
+          193.890625,
+          312.40625,
+          18
+        ],
+        "boxOverflow": [
+          0,
+          0
+        ],
+        "overflowY": "visible",
+        "lines": 1,
+        "visible": true
+      },
+      {
+        "text": "长夜医疗小组 · 等级 12 · 击杀 154 · 经验 12345",
+        "rect": [
+          205.4609375,
+          219.6875,
+          433.078125,
+          33.796875
+        ],
+        "inkRect": [
+          232.1171875,
+          227.6875,
+          312.40625,
+          18
+        ],
+        "boxOverflow": [
+          0,
+          0
+        ],
+        "overflowY": "visible",
+        "lines": 1,
+        "visible": true
+      },
+      {
+        "text": "雨巷工程小队 · 等级 12 · 击杀 182 · 经验 12345",
+        "rect": [
+          205.4609375,
+          253.484375,
+          433.078125,
+          33.796875
+        ],
+        "inkRect": [
+          232.1171875,
+          261.484375,
+          312.40625,
+          18
+        ],
+        "boxOverflow": [
+          0,
+          0
+        ],
+        "overflowY": "visible",
+        "lines": 1,
+        "visible": true
+      },
+      {
+        "text": "城南补给掩护 · 等级 12 · 击杀 136 · 经验 12345",
+        "rect": [
+          205.4609375,
+          287.28125,
+          433.078125,
+          33.796875
+        ],
+        "inkRect": [
+          232.1171875,
+          295.28125,
+          312.40625,
+          18
+        ],
+        "boxOverflow": [
+          0,
+          0
+        ],
+        "overflowY": "visible",
+        "lines": 1,
+        "visible": true
+      }
+    ],
+    "backHit": true
+  }
+}

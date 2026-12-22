@@ -1,0 +1,1326 @@
+{
+  "folder": "/private/tmp/ln-ui-taste.UrWXC2gc/live-1797401530731",
+  "url": "http://127.0.0.1:18106/",
+  "trace": [
+    {
+      "step": "details",
+      "size": [
+        844,
+        390
+      ],
+      "skin": "taste",
+      "page": "zh-CN",
+      "lighting": "webgl2",
+      "controls": [
+        [
+          "leave-button",
+          240,
+          58,
+          64,
+          32,
+          "hit"
+        ],
+        [
+          "assault",
+          329,
+          82,
+          154,
+          53,
+          "hit"
+        ],
+        [
+          "commander",
+          488,
+          82,
+          154,
+          53,
+          "hit"
+        ],
+        [
+          "engineer",
+          648,
+          82,
+          154,
+          53,
+          "hit"
+        ],
+        [
+          "gunner",
+          329,
+          140,
+          154,
+          53,
+          "hit"
+        ],
+        [
+          "medic",
+          488,
+          140,
+          154,
+          53,
+          "hit"
+        ],
+        [
+          "sniper",
+          648,
+          140,
+          154,
+          53,
+          "hit"
+        ],
+        [
+          "start-button",
+          42,
+          271,
+          262,
+          44,
+          "disabled"
+        ],
+        [
+          "SUMMARY",
+          42,
+          321,
+          262,
+          24,
+          "hit"
+        ]
+      ],
+      "stats": "至少需要 2 名玩家。",
+      "notice": "",
+      "feedback": "",
+      "interaction": "交互",
+      "skills": [],
+      "remaining": "",
+      "voucher": "",
+      "progress": "",
+      "memberCount": 4
+    },
+    {
+      "step": "version",
+      "size": [
+        844,
+        390
+      ],
+      "skin": "taste",
+      "page": "zh-CN",
+      "lighting": "webgl2",
+      "controls": [
+        [
+          "leave-button",
+          240,
+          58,
+          64,
+          32,
+          "hit"
+        ],
+        [
+          "assault",
+          329,
+          82,
+          154,
+          53,
+          "hit"
+        ],
+        [
+          "commander",
+          488,
+          82,
+          154,
+          53,
+          "hit"
+        ],
+        [
+          "engineer",
+          648,
+          82,
+          154,
+          53,
+          "hit"
+        ],
+        [
+          "gunner",
+          329,
+          140,
+          154,
+          53,
+          "hit"
+        ],
+        [
+          "medic",
+          488,
+          140,
+          154,
+          53,
+          "hit"
+        ],
+        [
+          "sniper",
+          648,
+          140,
+          154,
+          53,
+          "hit"
+        ],
+        [
+          "start-button",
+          42,
+          271,
+          262,
+          44,
+          "disabled"
+        ],
+        [
+          "SUMMARY",
+          42,
+          321,
+          262,
+          24,
+          "hit"
+        ]
+      ],
+      "stats": "至少需要 2 名玩家。",
+      "notice": "",
+      "feedback": "",
+      "interaction": "交互",
+      "skills": [],
+      "remaining": "",
+      "voucher": "",
+      "progress": "",
+      "memberCount": 4
+    },
+    {
+      "step": "squad",
+      "size": [
+        844,
+        390
+      ],
+      "skin": "taste",
+      "page": "zh-CN",
+      "lighting": "webgl2",
+      "controls": [
+        [
+          "leave-button",
+          240,
+          58,
+          64,
+          32,
+          "hit"
+        ],
+        [
+          "assault",
+          329,
+          82,
+          154,
+          53,
+          "hit"
+        ],
+        [
+          "commander",
+          488,
+          82,
+          154,
+          53,
+          "hit"
+        ],
+        [
+          "engineer",
+          648,
+          82,
+          154,
+          53,
+          "hit"
+        ],
+        [
+          "gunner",
+          329,
+          140,
+          154,
+          53,
+          "hit"
+        ],
+        [
+          "medic",
+          488,
+          140,
+          154,
+          53,
+          "hit"
+        ],
+        [
+          "sniper",
+          648,
+          140,
+          154,
+          53,
+          "hit"
+        ],
+        [
+          "start-button",
+          42,
+          271,
+          262,
+          44,
+          "hit"
+        ],
+        [
+          "SUMMARY",
+          42,
+          321,
+          262,
+          24,
+          "hit"
+        ]
+      ],
+      "stats": "",
+      "notice": "",
+      "feedback": "",
+      "interaction": "交互",
+      "skills": [],
+      "remaining": "",
+      "voucher": "",
+      "progress": "",
+      "memberCount": 4
+    },
+    {
+      "step": "full",
+      "size": [
+        844,
+        390
+      ],
+      "skin": "taste",
+      "page": "zh-CN",
+      "lighting": "webgl2",
+      "controls": [
+        [
+          "cover-toggle",
+          783,
+          334,
+          44,
+          44,
+          "hit"
+        ],
+        [
+          "SUMMARY",
+          715,
+          12,
+          112,
+          44,
+          "hit"
+        ],
+        [
+          "create-button",
+          30,
+          166,
+          262,
+          46,
+          "hit"
+        ],
+        [
+          "demo-button",
+          30,
+          299,
+          127,
+          44,
+          "hit"
+        ],
+        [
+          "join-button",
+          193,
+          245,
+          99,
+          44,
+          "hit"
+        ],
+        [
+          "guide-button",
+          165,
+          299,
+          127,
+          44,
+          "hit"
+        ]
+      ],
+      "stats": "房间已满（4 人）。",
+      "notice": "",
+      "feedback": "",
+      "interaction": "交互",
+      "skills": [],
+      "remaining": "",
+      "voucher": "",
+      "progress": "",
+      "memberCount": 0
+    },
+    {
+      "step": "voucher-cap",
+      "ms": 2750,
+      "size": [
+        844,
+        390
+      ],
+      "skin": "taste",
+      "page": "zh-CN",
+      "lighting": "webgl2",
+      "controls": [
+        [
+          "back-button",
+          754,
+          9,
+          79,
+          34,
+          "hit"
+        ],
+        [
+          "toggle-stats",
+          776,
+          53,
+          49,
+          30,
+          "hit"
+        ],
+        [
+          "joystick",
+          25,
+          275,
+          97,
+          97,
+          "hit"
+        ],
+        [
+          "commander_ammo_crate",
+          454,
+          260,
+          158,
+          54,
+          "disabled"
+        ],
+        [
+          "commander_supply_crate",
+          454,
+          318,
+          158,
+          54,
+          "disabled"
+        ],
+        [
+          "look-button",
+          620,
+          313,
+          59,
+          59,
+          "hit"
+        ],
+        [
+          "interact-button",
+          687,
+          313,
+          59,
+          59,
+          "hit"
+        ],
+        [
+          "fire-button",
+          754,
+          299,
+          73,
+          73,
+          "hit"
+        ]
+      ],
+      "stats": "正在进入对局…",
+      "notice": "",
+      "feedback": "小灯已领取战地物资箱 · 队伍补给券 +1",
+      "interaction": "领取",
+      "skills": [
+        {
+          "skillId": "commander_ammo_crate",
+          "state": "deployed",
+          "boxState": "available",
+          "text": "呼叫弹药箱\nQ\n可领取 · 冷却 63 秒 · 余 3",
+          "icon": "33.3333% 0%"
+        },
+        {
+          "skillId": "commander_supply_crate",
+          "state": "deployed",
+          "boxState": "waiting",
+          "waitingReason": "voucher_capacity",
+          "text": "呼叫战地物资箱\nR\n等待券位 · 冷却 103 秒 · 余 2",
+          "icon": "100% 100%"
+        }
+      ],
+      "remaining": "可分配 0 点",
+      "voucher": "队伍补给券 2/2",
+      "progress": "点按领取弹药箱 · 弹药 +18",
+      "memberCount": 4
+    },
+    {
+      "step": "claimed",
+      "ms": 3100,
+      "size": [
+        844,
+        390
+      ],
+      "skin": "taste",
+      "page": "zh-CN",
+      "lighting": "webgl2",
+      "controls": [
+        [
+          "back-button",
+          754,
+          9,
+          79,
+          34,
+          "hit"
+        ],
+        [
+          "toggle-stats",
+          776,
+          53,
+          49,
+          30,
+          "hit"
+        ],
+        [
+          "joystick",
+          25,
+          275,
+          97,
+          97,
+          "hit"
+        ],
+        [
+          "commander_ammo_crate",
+          454,
+          260,
+          158,
+          54,
+          "disabled"
+        ],
+        [
+          "commander_supply_crate",
+          454,
+          318,
+          158,
+          54,
+          "disabled"
+        ],
+        [
+          "look-button",
+          620,
+          313,
+          59,
+          59,
+          "hit"
+        ],
+        [
+          "interact-button",
+          687,
+          313,
+          59,
+          59,
+          "hit"
+        ],
+        [
+          "fire-button",
+          754,
+          299,
+          73,
+          73,
+          "hit"
+        ]
+      ],
+      "stats": "正在进入对局…",
+      "notice": "",
+      "feedback": "夜巡已领取弹药箱 · 弹药 +18",
+      "interaction": "交互",
+      "skills": [
+        {
+          "skillId": "commander_ammo_crate",
+          "state": "claimed",
+          "boxState": "claimed",
+          "text": "呼叫弹药箱\nQ\n已领取 · 冷却 63 秒 · 余 3",
+          "icon": "66.6667% 0%"
+        },
+        {
+          "skillId": "commander_supply_crate",
+          "state": "deployed",
+          "boxState": "waiting",
+          "waitingReason": "voucher_capacity",
+          "text": "呼叫战地物资箱\nR\n等待券位 · 冷却 103 秒 · 余 2",
+          "icon": "100% 100%"
+        }
+      ],
+      "remaining": "可分配 0 点",
+      "voucher": "队伍补给券 2/2",
+      "progress": "点按领取弹药箱 · 弹药 +18",
+      "memberCount": 4
+    },
+    {
+      "step": "classic",
+      "ms": 3350,
+      "size": [
+        844,
+        390
+      ],
+      "skin": "classic",
+      "page": "zh-CN",
+      "lighting": "webgl2",
+      "controls": [
+        [
+          "back-button",
+          745,
+          11,
+          84,
+          30,
+          "hit"
+        ],
+        [
+          "toggle-stats",
+          782,
+          52,
+          40,
+          24,
+          "hit"
+        ],
+        [
+          "joystick",
+          41,
+          269,
+          97,
+          97,
+          "hit"
+        ],
+        [
+          "commander_ammo_crate",
+          358,
+          319,
+          115,
+          48,
+          "disabled"
+        ],
+        [
+          "commander_supply_crate",
+          481,
+          312,
+          118,
+          54,
+          "disabled"
+        ],
+        [
+          "look-button",
+          606,
+          307,
+          59,
+          59,
+          "hit"
+        ],
+        [
+          "interact-button",
+          672,
+          307,
+          59,
+          59,
+          "hit"
+        ],
+        [
+          "fire-button",
+          739,
+          294,
+          73,
+          73,
+          "hit"
+        ]
+      ],
+      "stats": "正在进入对局…",
+      "notice": "",
+      "feedback": "夜巡已领取弹药箱 · 弹药 +18",
+      "interaction": "交互",
+      "skills": [
+        {
+          "skillId": "commander_ammo_crate",
+          "state": "claimed",
+          "text": "呼叫弹药箱\n已领取 · 冷却 63 秒 · 余 3",
+          "icon": "28.5714% 0px"
+        },
+        {
+          "skillId": "commander_supply_crate",
+          "state": "deployed",
+          "text": "呼叫战地物资箱\n等待券位 · 冷却 102 秒 · 余 2",
+          "icon": "42.8571% 0px"
+        }
+      ],
+      "remaining": "可分配 0 点",
+      "voucher": "队伍补给券 2/2",
+      "progress": "点按领取弹药箱 · 弹药 +18",
+      "memberCount": 4
+    },
+    {
+      "step": "claimed-1624",
+      "ms": 4550,
+      "size": [
+        1624,
+        750
+      ],
+      "skin": "taste",
+      "page": "zh-CN",
+      "lighting": "webgl2",
+      "controls": [
+        [
+          "back-button",
+          1492,
+          20,
+          102,
+          38,
+          "hit"
+        ],
+        [
+          "toggle-stats",
+          1530,
+          73,
+          55,
+          30,
+          "hit"
+        ],
+        [
+          "joystick",
+          78,
+          561,
+          144,
+          144,
+          "hit"
+        ],
+        [
+          "commander_ammo_crate",
+          1054,
+          580,
+          206,
+          60,
+          "disabled"
+        ],
+        [
+          "commander_supply_crate",
+          1054,
+          645,
+          206,
+          60,
+          "disabled"
+        ],
+        [
+          "look-button",
+          1274,
+          627,
+          78,
+          78,
+          "hit"
+        ],
+        [
+          "interact-button",
+          1366,
+          627,
+          78,
+          78,
+          "hit"
+        ],
+        [
+          "fire-button",
+          1459,
+          603,
+          102,
+          102,
+          "hit"
+        ]
+      ],
+      "stats": "正在进入对局…",
+      "notice": "",
+      "feedback": "夜巡已领取弹药箱 · 弹药 +18",
+      "interaction": "交互",
+      "skills": [
+        {
+          "skillId": "commander_ammo_crate",
+          "state": "claimed",
+          "boxState": "claimed",
+          "text": "呼叫弹药箱\nQ\n已领取 · 冷却 62 秒 · 余 3",
+          "icon": "66.6667% 0%"
+        },
+        {
+          "skillId": "commander_supply_crate",
+          "state": "deployed",
+          "boxState": "waiting",
+          "waitingReason": "voucher_capacity",
+          "text": "呼叫战地物资箱\nR\n等待券位 · 冷却 102 秒 · 余 2",
+          "icon": "100% 100%"
+        }
+      ],
+      "remaining": "可分配 0 点",
+      "voucher": "队伍补给券 2/2",
+      "progress": "点按领取弹药箱 · 弹药 +18",
+      "memberCount": 4
+    },
+    {
+      "step": "interrupted",
+      "ms": 5850,
+      "size": [
+        844,
+        390
+      ],
+      "skin": "taste",
+      "page": "zh-CN",
+      "lighting": "webgl2",
+      "controls": [
+        [
+          "back-button",
+          754,
+          9,
+          79,
+          34,
+          "hit"
+        ],
+        [
+          "toggle-stats",
+          776,
+          53,
+          49,
+          30,
+          "hit"
+        ],
+        [
+          "joystick",
+          25,
+          275,
+          97,
+          97,
+          "hit"
+        ],
+        [
+          "commander_ammo_crate",
+          454,
+          260,
+          158,
+          54,
+          "disabled"
+        ],
+        [
+          "commander_supply_crate",
+          454,
+          318,
+          158,
+          54,
+          "disabled"
+        ],
+        [
+          "look-button",
+          620,
+          313,
+          59,
+          59,
+          "disabled"
+        ],
+        [
+          "interact-button",
+          687,
+          313,
+          59,
+          59,
+          "disabled"
+        ],
+        [
+          "fire-button",
+          754,
+          299,
+          73,
+          73,
+          "disabled"
+        ]
+      ],
+      "stats": "正在恢复房间和角色…",
+      "notice": "连接中断，正在恢复原角色…",
+      "feedback": "",
+      "interaction": "交互",
+      "skills": [
+        {
+          "skillId": "commander_ammo_crate",
+          "state": "cooldown",
+          "text": "呼叫弹药箱\nQ\n冷却 60 秒 · 余 3",
+          "icon": "28.5714% 0px"
+        },
+        {
+          "skillId": "commander_supply_crate",
+          "state": "cooldown",
+          "text": "呼叫战地物资箱\nR\n冷却 100 秒 · 余 2",
+          "icon": "42.8571% 0px"
+        }
+      ],
+      "remaining": "可分配 0 点",
+      "voucher": "队伍补给券 2/2",
+      "progress": "点按领取弹药箱 · 弹药 +18",
+      "memberCount": 4
+    },
+    {
+      "step": "recovered",
+      "ms": 8250,
+      "size": [
+        844,
+        390
+      ],
+      "skin": "taste",
+      "page": "zh-CN",
+      "lighting": "webgl2",
+      "controls": [
+        [
+          "back-button",
+          754,
+          9,
+          79,
+          34,
+          "hit"
+        ],
+        [
+          "toggle-stats",
+          776,
+          53,
+          49,
+          30,
+          "hit"
+        ],
+        [
+          "joystick",
+          25,
+          275,
+          97,
+          97,
+          "hit"
+        ],
+        [
+          "commander_ammo_crate",
+          454,
+          260,
+          158,
+          54,
+          "disabled"
+        ],
+        [
+          "commander_supply_crate",
+          454,
+          318,
+          158,
+          54,
+          "disabled"
+        ],
+        [
+          "look-button",
+          620,
+          313,
+          59,
+          59,
+          "disabled"
+        ],
+        [
+          "interact-button",
+          687,
+          313,
+          59,
+          59,
+          "disabled"
+        ],
+        [
+          "fire-button",
+          754,
+          299,
+          73,
+          73,
+          "disabled"
+        ]
+      ],
+      "stats": "原连接尚未断开，正在重试。",
+      "notice": "连接中断，正在恢复原角色…",
+      "feedback": "",
+      "interaction": "交互",
+      "skills": [
+        {
+          "skillId": "commander_ammo_crate",
+          "state": "cooldown",
+          "text": "呼叫弹药箱\nQ\n冷却 60 秒 · 余 3",
+          "icon": "28.5714% 0px"
+        },
+        {
+          "skillId": "commander_supply_crate",
+          "state": "cooldown",
+          "text": "呼叫战地物资箱\nR\n冷却 100 秒 · 余 2",
+          "icon": "42.8571% 0px"
+        }
+      ],
+      "remaining": "可分配 0 点",
+      "voucher": "队伍补给券 2/2",
+      "progress": "点按领取弹药箱 · 弹药 +18",
+      "memberCount": 4
+    },
+    {
+      "step": "settled",
+      "ms": 29900,
+      "size": [
+        844,
+        390
+      ],
+      "skin": "taste",
+      "page": "zh-CN",
+      "lighting": "webgl2",
+      "controls": [
+        [
+          "back-button",
+          754,
+          9,
+          79,
+          34,
+          "hit"
+        ],
+        [
+          "toggle-stats",
+          776,
+          53,
+          49,
+          30,
+          "hit"
+        ],
+        [
+          "joystick",
+          25,
+          275,
+          97,
+          97,
+          "hit"
+        ],
+        [
+          "commander_ammo_crate",
+          454,
+          260,
+          158,
+          54,
+          "disabled"
+        ],
+        [
+          "commander_supply_crate",
+          454,
+          318,
+          158,
+          54,
+          "disabled"
+        ],
+        [
+          "look-button",
+          620,
+          313,
+          59,
+          59,
+          "disabled"
+        ],
+        [
+          "interact-button",
+          687,
+          313,
+          59,
+          59,
+          "disabled"
+        ],
+        [
+          "fire-button",
+          754,
+          299,
+          73,
+          73,
+          "disabled"
+        ]
+      ],
+      "stats": "原连接尚未断开，正在重试。",
+      "notice": "连接中断，正在恢复原角色…",
+      "feedback": "",
+      "interaction": "交互",
+      "skills": [
+        {
+          "skillId": "commander_ammo_crate",
+          "state": "cooldown",
+          "text": "呼叫弹药箱\nQ\n冷却 60 秒 · 余 3",
+          "icon": "28.5714% 0px"
+        },
+        {
+          "skillId": "commander_supply_crate",
+          "state": "cooldown",
+          "text": "呼叫战地物资箱\nR\n冷却 100 秒 · 余 2",
+          "icon": "42.8571% 0px"
+        }
+      ],
+      "remaining": "可分配 0 点",
+      "voucher": "队伍补给券 2/2",
+      "progress": "点按领取弹药箱 · 弹药 +18",
+      "memberCount": 4
+    },
+    {
+      "step": "returned",
+      "ms": 29900
+    }
+  ],
+  "events": [
+    [
+      3,
+      150,
+      {
+        "playerId": "p10",
+        "skillId": "commander_supply_crate",
+        "type": "skillCast",
+        "x": 14416,
+        "y": 14436
+      }
+    ],
+    [
+      3,
+      150,
+      {
+        "playerId": "p11",
+        "skillId": "commander_supply_crate",
+        "type": "skillCast",
+        "x": 14512,
+        "y": 14436
+      }
+    ],
+    [
+      5,
+      250,
+      {
+        "playerId": "p9",
+        "skillId": "commander_supply_crate",
+        "type": "skillCast",
+        "x": 14320,
+        "y": 14436
+      }
+    ],
+    [
+      8,
+      400,
+      {
+        "playerId": "p9",
+        "skillId": "commander_ammo_crate",
+        "type": "skillCast",
+        "x": 14320,
+        "y": 14436
+      }
+    ],
+    [
+      50,
+      2500,
+      {
+        "amount": 1,
+        "kind": "supply_crate",
+        "playerId": "p10",
+        "supportId": "s1",
+        "teamSupplyVouchers": 1,
+        "type": "supportClaimed"
+      }
+    ],
+    [
+      50,
+      2500,
+      {
+        "amount": 1,
+        "kind": "supply_crate",
+        "playerId": "p11",
+        "supportId": "s2",
+        "teamSupplyVouchers": 2,
+        "type": "supportClaimed"
+      }
+    ],
+    [
+      57,
+      2850,
+      {
+        "amount": 18,
+        "kind": "ammo_crate",
+        "playerId": "p9",
+        "supportId": "s4",
+        "teamSupplyVouchers": 2,
+        "type": "supportClaimed"
+      }
+    ],
+    [
+      138,
+      6900,
+      {
+        "level": 2,
+        "playerId": "p9",
+        "type": "levelUp",
+        "unspentPoints": 1
+      }
+    ],
+    [
+      138,
+      6900,
+      {
+        "level": 2,
+        "playerId": "p10",
+        "type": "levelUp",
+        "unspentPoints": 1
+      }
+    ],
+    [
+      138,
+      6900,
+      {
+        "level": 2,
+        "playerId": "p11",
+        "type": "levelUp",
+        "unspentPoints": 1
+      }
+    ],
+    [
+      346,
+      17300,
+      {
+        "level": 3,
+        "playerId": "p9",
+        "type": "levelUp",
+        "unspentPoints": 2
+      }
+    ],
+    [
+      346,
+      17300,
+      {
+        "level": 3,
+        "playerId": "p10",
+        "type": "levelUp",
+        "unspentPoints": 2
+      }
+    ],
+    [
+      346,
+      17300,
+      {
+        "level": 3,
+        "playerId": "p11",
+        "type": "levelUp",
+        "unspentPoints": 2
+      }
+    ]
+  ],
+  "errors": [],
+  "version": "159.0.8154.59",
+  "requests": {
+    "/art/v4/ui-taste/direction/ui.css": [
+      200,
+      "483a342ae7dc9b05ba813cc9675b83e4b2aa3168f55b829982800383ab167db5"
+    ],
+    "/art/v4/ui-taste/marks/marks.css": [
+      200,
+      "00a0621e0e9853c600c0c680818ffe28d20aceecb20e3d1528b9417d4c260a31"
+    ],
+    "/art/v4/ui-taste/marks/roles.png": [
+      200,
+      "4b44379fc2155474637757c6fd431aef52d75a35a4c193f830baae4fa66278e2"
+    ],
+    "/art/v4/ui-taste/marks/skill-icons.png": [
+      200,
+      "2d89a6d72a322c85c7795a30a79e1988fb406b3505efb70eedd050fb2590e806"
+    ],
+    "/art/v4/ui-taste/marks/demo-hud-icons.png": [
+      200,
+      "62edb0eaf8f44d753ed873e2e66e3136519bed2932d9f28e9134a2bdc340736a"
+    ],
+    "/art/v4/ui-taste/marks/action-icons.png": [
+      200,
+      "25fc011bc56a70adbceb2ef4e965ef8ba2267716c2c9aca7cef96dee5b3586fe"
+    ],
+    "/art/v4/ui-taste/marks/support-class-icons.png": [
+      200,
+      "4f85960878f591648ff4c75c3a9b51e69760bf68eadccd9d288d5d2e5b169043"
+    ],
+    "/art/v4/ui-taste/marks/crate-states.png": [
+      200,
+      "bf23c582478e59c85f34a36beb06727b3e11069edcb3bcf61d847eea03d06de2"
+    ]
+  },
+  "commands": {
+    "room.create": 1,
+    "player.selectClass": 1,
+    "match.start": 1,
+    "player.useSkill": 2,
+    "player.interact": 3,
+    "player.look": 4,
+    "player.fire": 4,
+    "player.move": 4,
+    "room.resume": 25
+  },
+  "skills": [
+    [
+      150,
+      "commander_supply_crate"
+    ],
+    [
+      300,
+      "commander_ammo_crate"
+    ]
+  ],
+  "acked": [
+    [
+      "player.skillUsed",
+      "commander_supply_crate",
+      200
+    ],
+    [
+      "player.skillUsed",
+      "commander_ammo_crate",
+      350
+    ]
+  ],
+  "roomCode": "234592",
+  "self": "p9",
+  "configVersion": "66d13c5402ababd2ea89007e26756a88386d261f6ef730b8289e0160d50d117f",
+  "details": {
+    "start": {
+      "scroll": 0,
+      "total": 386,
+      "window": 129,
+      "last": "呼叫战地物资箱",
+      "top": 257,
+      "bottom": -257
+    },
+    "end": {
+      "scroll": 257,
+      "total": 386,
+      "window": 129,
+      "last": "呼叫战地物资箱",
+      "top": 0,
+      "bottom": 0
+    }
+  },
+  "runningRoster": [
+    [
+      "夜巡",
+      "commander",
+      true
+    ],
+    [
+      "雾港雨夜巡查志愿队员十六号",
+      "commander",
+      true
+    ],
+    [
+      "小灯",
+      "commander",
+      true
+    ],
+    [
+      "青禾",
+      "gunner",
+      true
+    ]
+  ],
+  "recovered": {
+    "count": 2,
+    "samePlayer": true,
+    "sameRoom": true,
+    "tickBefore": 109,
+    "tickAfter": 160
+  },
+  "result": {
+    "reason": "team_down",
+    "elapsedMs": 29900,
+    "players": 4
+  }
+}

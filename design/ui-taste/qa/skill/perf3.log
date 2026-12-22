@@ -1,0 +1,55 @@
+
+perf /127.0.0.1:18106/ @ 1624px
+  WARN  host CPU load (before/after)               45/51 %        busy host: timing verdicts capped at WARN, rerun when idle
+  FAIL  total transfer                             12982.4 KiB    html 13.3K  css 80.3K  js 460.9K  img 12193.8K  other 234.1K
+  FAIL  requests                                   221            222 by load
+  FAIL  images bytes                               12193.8 KiB    158 files
+  FAIL  largest image                              2303.5 KiB     menu/garage-night.png
+  WARN  JS parsed                                  567.3 KiB      35 files, 460.9K gz
+  PASS  CSS                                        80.3 KiB       4 files
+  PASS  font families                              0              
+  PASS  font files                                 0              0K
+  PASS  images without width+height                0              
+  PASS  below-fold images not lazy                 0              
+  PASS  oversized images (natural > 2.2x shown)    0              
+  WARN  upscaled images (natural < 0.75x shown)    1              longnight.svg 300px for 477
+  PASS  WebGL live at load                         0              
+  PASS  WebGL live at bottom                       0              
+  PASS  WebGL peak live                            0              1 contexts made in all
+  PASS  long tasks (WebGL off)                     1              runs 3, 1..1, max 56ms
+  PASS  blocking time (WebGL off)                  4 ms           runs 3, 4..6 ms; at load 4ms
+  PASS  FCP (CPU, relative)                        64 ms          runs 3, 52..80
+  PASS  LCP (CPU, relative)                        80 ms          runs 3, 72..80, img
+  PASS  layout shift                               0.046          runs 3, 0.046..0.046; at load 0.046
+  INFO    info: one load with WebGL on the CPU     1047 ms        17 long tasks; SwiftShader runs shaders on the CPU, not a verdict, and shader compile on a real GPU is not measured
+  PASS  modules loaded, never mounted              0              
+  PASS  broken requests                            0              
+  PASS  page height                                1 screens      DOM 217 nodes
+
+perf /127.0.0.1:18106/ @ 844px
+  WARN  host CPU load (before/after)               45/51 %        busy host: timing verdicts capped at WARN, rerun when idle
+  FAIL  total transfer                             12982.4 KiB    html 13.3K  css 80.3K  js 460.9K  img 12193.8K  other 234.1K
+  FAIL  requests                                   221            222 by load
+  FAIL  images bytes                               12193.8 KiB    158 files
+  FAIL  largest image                              2303.5 KiB     menu/garage-night.png
+  WARN  JS parsed                                  567.3 KiB      35 files, 460.9K gz
+  PASS  CSS                                        80.3 KiB       4 files
+  PASS  font families                              0              
+  PASS  font files                                 0              0K
+  PASS  images without width+height                0              
+  PASS  below-fold images not lazy                 0              
+  PASS  oversized images (natural > 2.2x shown)    0              
+  PASS  WebGL live at load                         0              
+  PASS  WebGL live at bottom                       0              
+  PASS  WebGL peak live                            0              1 contexts made in all
+  PASS  long tasks (WebGL off)                     0              runs 3, 0..0, max 0ms
+  PASS  blocking time (WebGL off)                  0 ms           runs 3, 0..0 ms; at load 0ms
+  PASS  FCP (CPU, relative)                        68 ms          runs 3, 56..72
+  PASS  LCP (CPU, relative)                        92 ms          runs 3, 88..104, img
+  FAIL  layout shift                               0.283          runs 3, 0.283..0.283; at load 0.283
+  INFO    info: one load with WebGL on the CPU     1004 ms        15 long tasks; SwiftShader runs shaders on the CPU, not a verdict, and shader compile on a real GPU is not measured
+  PASS  modules loaded, never mounted              0              
+  PASS  broken requests                            0              
+  PASS  page height                                1 screens      DOM 217 nodes
+
+SUMMARY /127.0.0.1:18106/: 9 FAIL, 5 WARN  -> FAIL

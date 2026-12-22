@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="site-kind" content="gaming">
+<meta name="page-type" content="software">
+<title>LongNight · 界面对照</title>
+<style>
+  :root { color-scheme:dark; background:#050d19; color:#fff1d2; font:15px "PingFang SC","Microsoft YaHei",sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; display:grid; grid-template-rows:auto minmax(0,1fr); height:100dvh; }
+  header { display:flex; gap:clamp(8px,1.2vw,24px); align-items:center; justify-content:space-between; padding:6px 2vw; background:#0a192b; border-bottom:1px solid #415667; }
+  strong { font:bold 17px ui-monospace,monospace; letter-spacing:.04em; white-space:nowrap; }
+  strong b { color:#ffb44b; }
+  nav, div { display:flex; align-items:center; gap:3px; }
+  button,select,header a { font:inherit; font-weight:600; color:#bed2de; background:none; border:0; min-width:44px; min-height:44px; padding:0 clamp(9px,1vw,20px); cursor:pointer; white-space:nowrap; }
+  header a { text-decoration:none; display:inline-flex; align-items:center; background:#ffb44b; color:#071423; }
+  select { color:#d4e3e8; background:#12273a; font:600 14px ui-monospace,monospace; }
+  button[aria-pressed=true] { color:#ffcf85; box-shadow:inset 0 -3px currentColor; background:#1a2938; }
+  #switch { color:#6fe8cb; background:#0c3035; border:1px solid #396963; }
+  kbd { color:inherit; font:bold 12px monospace; margin-left:8px; }
+  :focus-visible { outline:2px solid #fff1d2; outline-offset:1px; }
+  @media (hover:hover) {
+    button:hover,select:hover { color:#fff1d2; background-color:#223547; }
+    header a:hover,#switch:hover { filter:brightness(1.12); }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    button,select,header a { transition:transform 125ms ease-out,background-color 125ms,color 125ms; }
+    button:active,header a:active { transform:translateY(1px); }
+  }
+  main { min-width:0; min-height:0; display:grid; place-items:center; }
+  #image { display:grid; width:100%; height:100%; min-height:0; justify-items:center; align-items:center; }
+  img { display:block; width:100%; height:100%; max-width:var(--native,1624px); object-fit:contain; min-height:0; }
+  @media(max-width:1100px) { header { padding:4px 8px; font-size:13px; } header strong { display:none; } select { font-size:13px; } }
+  @media(max-width:760px) { header { flex-wrap:wrap; justify-content:center; gap:3px; } nav { flex-wrap:wrap; justify-content:center; } }
+</style>
+</head>
+<body>
+<header>
+  <strong>LONG<b>NIGHT</b></strong>
+  <nav aria-label="切换画面">
+    <button data-screen="lobby">大厅</button>
+    <button data-screen="squad">组队</button>
+    <button data-screen="battle">开局</button>
+    <button data-screen="growth">支援</button>
+    <button data-screen="warning">预警</button>
+    <button data-screen="settlement">结算</button>
+  </nav>
+  <div>
+    <select aria-label="截图尺寸"><option value="1624">1624 × 750</option><option value="844">844 × 390</option></select>
+    <button id="switch" aria-keyshortcuts="F8" aria-live="polite" title="切换原版和试稿"><span>查看原版</span><kbd>F8</kbd></button>
+  </div>
+  <a href="http://127.0.0.1:18106/" target="_blank" rel="noopener">进入游戏 ↗</a>
+</header>
+<main>
+  <a id="image" href="final/1624/lobby.png" target="_blank" rel="noopener" title="打开原尺寸截图">
+    <img src="final/1624/lobby.png" alt="LongNight 大厅试稿">
+  </a>
+</main>
+<script>
+  const items = [...document.querySelectorAll('nav button')];
+  const btn = document.querySelector('#switch');
+  const view = document.querySelector('select');
+  const image = document.querySelector('img');
+  const params = new URLSearchParams(location.search);
+  let current = items.find(b => b.dataset.screen === params.get('view')) || items[0];
+  view.value = params.get('w') === '844' ? '844' : '1624';
+  let original = params.get('ui') === 'classic';
+  const pair = new Image();
+  function show() {
+    const path = '/' + view.value + '/' + current.dataset.screen + '.png';
+    const label = current.textContent + (original ? ' · 原版' : ' · 试稿');
+    for (const item of items) item.setAttribute('aria-pressed', String(item === current));
+    image.style.setProperty('--native', view.value + 'px');
+    image.src = image.parentNode.href = (original ? 'baseline' : 'final') + path;
+    pair.src = (original ? 'final' : 'baseline') + path;
+    document.title = image.alt = 'LongNight · ' + label;
+    btn.querySelector('span').textContent = original ? '查看试稿' : '查看原版';
+  }
+  for (const item of items) item.onclick = () => { current = item; show(); };
+  view.onchange = show;
+  btn.onclick = () => { original = !original; show(); };
+  window.addEventListener('keydown', event => {
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.key === 'F8' && !event.repeat) { event.preventDefault(); btn.click(); }
+    if (event.target !== view && ['ArrowLeft','ArrowRight'].includes(event.key)) {
+      event.preventDefault();
+      current = items[(items.indexOf(current) + (event.key === 'ArrowRight' ? 1 : -1) + items.length) % items.length];
+      show();
+      current.focus();
+    }
+  });
+  show();
+</script>
+</body>
+</html>

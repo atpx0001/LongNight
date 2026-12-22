@@ -11,7 +11,9 @@ if (wsPort && (!/^\d{1,5}$/.test(wsPort) || Number(wsPort) < 1 || Number(wsPort)
   throw new Error("LONGNIGHT_WS_PORT must be a valid port number");
 }
 const zip = promisify(gzip);
+const surfaceAsset = /^\/art\/v4\/(?:lighting-lab\/actors|environment\/lighting-lab)\/[a-z_-]+-(?:normal|material|albedo)\.png$/;
 const spineAsset = /^\/art\/v4\/spine\/(?:assault|sniper|gunner|medic|engineer|commander|zombie_(?:common|runner|brute))\.(json|atlas|png)$/;
+const uiAsset = /^\/art\/v4\/ui\/[a-z0-9-]+\.(png|woff2)$/;
 const spineTypes = { json: "application/json; charset=utf-8", atlas: "text/plain; charset=utf-8", png: "image/png" };
 const spineRuntime = "/vendor/spine-core.mjs";
 
@@ -51,11 +53,14 @@ createServer(async (request, response) => {
   const pathname = (request.url || "").split("?")[0];
   const spine = spineAsset.exec(pathname);
   const compressible = pathname === spineRuntime || Boolean(spine && spine[1] !== "png");
+  const ui = uiAsset.exec(pathname);
   const asset = files.get(pathname) ??
+    (ui ? [".." + pathname, ui[1] === "png" ? "image/png" : "font/woff2"] : null) ??
+    (surfaceAsset.test(pathname) ? [".." + pathname, "image/png"] : null) ??
     (spine ? [".." + pathname, spineTypes[spine[1]]] : null) ??
     (/^\/dist\/[a-z-]+\.js$/.test(pathname) ? [pathname.slice(1), "text/javascript; charset=utf-8"] : null) ??
     (/^\/shared\/bots\/(?:roles\/)?[a-z-]+\.mjs$/.test(pathname) ? [".." + pathname, "text/javascript; charset=utf-8"] : null) ??
-    (/^\/art\/v4\/(?:sprites(?:\/anim)?|environment)\/[a-z_-]+\.png$/.test(pathname) ? [".." + pathname, "image/png"] : null) ??
+    (/^\/art\/v4\/(?:sprites(?:\/anim)?|environment(?:\/ember)?)\/[a-z_-]+\.png$/.test(pathname) ? [".." + pathname, "image/png"] : null) ??
     (/^\/art\/v[23]\/(?:sprites(?:\/anim)?|scene|fx|ui)\/[a-z_-]+\.png$/.test(pathname) ? [".." + pathname, "image/png"] : null);
 
   if (pathname === "/favicon.ico") {

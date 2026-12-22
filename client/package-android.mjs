@@ -33,9 +33,13 @@ export async function stageAndroid(web) {
   ]) copy(path);
   group("client/dist", /^(?!actor-rig\.js$)[a-z-]+\.js$/);
   for (const dir of ["shared/bots", "shared/bots/roles"]) group(dir, /^[a-z-]+\.mjs$/);
-  for (const dir of ["art/v3/fx", "art/v3/scene", "art/v3/ui", "art/v4/environment"]) {
+  for (const dir of ["art/v3/fx", "art/v3/scene", "art/v3/ui", "art/v4/environment", "art/v4/environment/ember"]) {
     group(dir, /^[a-z_-]+\.png$/);
   }
+  for (const dir of ["art/v4/lighting-lab/actors", "art/v4/environment/lighting-lab"]) {
+    group(dir, /^[a-z_-]+-(?:normal|material|albedo)\.png$/);
+  }
+  group("art/v4/ui", /^(?:[a-z0-9-]+\.(?:png|woff2)|fusion-pixel-OFL\.txt)$/);
   // Include the static fallback but leave the old motion sheets and editable projects out.
   const { actors } = JSON.parse(readFileSync(join(root, "art/v4/actors.json"), "utf8"));
   for (const id of Object.keys(actors)) {

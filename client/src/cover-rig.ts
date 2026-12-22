@@ -81,7 +81,7 @@ function canvas(w: number, h: number) {
 // Propagate the nearest intact edge into the narrow reveals once, during binding.
 // The large opening under the radio and scarf needs actual van panels, not
 // a continuation of the person's outline. Use clean sections of the same van.
-function repair(img: HTMLImageElement, mask: Ink): HTMLCanvasElement {
+function repair(img: HTMLImageElement | HTMLCanvasElement, mask: Ink): HTMLCanvasElement {
   const bg = canvas(width, height);
   bg.drawImage(img, -left, -top);
   const source = bg.getImageData(0, 0, width, height);
@@ -172,7 +172,7 @@ function repair(img: HTMLImageElement, mask: Ink): HTMLCanvasElement {
   return bg.canvas;
 }
 
-export function createCoverRig(img: HTMLImageElement): (ctx: CanvasRenderingContext2D, t: number) => void {
+export function createCoverRig(img: HTMLImageElement | HTMLCanvasElement): (ctx: CanvasRenderingContext2D, t: number) => void {
   const mask = canvas(width, height);
   mask.translate(-left, -top);
   mask.lineWidth = 4;
@@ -384,5 +384,30 @@ export function createCoverRig(img: HTMLImageElement): (ctx: CanvasRenderingCont
       ctx.restore();
     }
     ctx.restore();
+  };
+}
+
+// Blend premultiplied poses once. Source-over twice would thicken the
+// antialiased silhouette on the moving scarf and raised arm.
+export function litCoverCrew(sheets: [HTMLCanvasElement, HTMLCanvasElement]) {
+  const base = createCoverRig(sheets[0]), bright = createCoverRig(sheets[1]);
+  const x = left - 64, y = top - 64;
+  const w = width + 128, h = height + 128;
+  const layer = canvas(w, h), mix = canvas(w, h);
+  layer.translate(-x, -y);
+  return (ctx: Ink, seconds: number, beacon: number) => {
+    if (beacon <= .005) return base(ctx, seconds);
+    if (beacon >= .995) return bright(ctx, seconds);
+    layer.clearRect(x, y, w, h);
+    base(layer, seconds);
+    mix.globalCompositeOperation = "copy";
+    mix.globalAlpha = 1 - beacon;
+    mix.drawImage(layer.canvas, 0, 0);
+    layer.clearRect(x, y, w, h);
+    bright(layer, seconds);
+    mix.globalCompositeOperation = "lighter";
+    mix.globalAlpha = beacon;
+    mix.drawImage(layer.canvas, 0, 0);
+    ctx.drawImage(mix.canvas, x, y);
   };
 }

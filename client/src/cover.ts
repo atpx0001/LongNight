@@ -1,4 +1,6 @@
-import { createCoverRig } from "./cover-rig.js";
+import { activeSurface, onLightingChange } from "./lighting.js";
+import type { SurfaceLight } from "./surface-light.js";
+import { createCoverRig, litCoverCrew } from "./cover-rig.js";
 import { element } from "./view.js";
 
 type Paint = CanvasRenderingContext2D;
@@ -138,9 +140,21 @@ export function setupCover() {
   const canvas = element<HTMLCanvasElement>("cover-fx");
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
-  const clear = () => ctx.clearRect(0, 0, canvas.width, canvas.height);
+  let lit: ReturnType<SurfaceLight["cover"]>;
+  const clear = (beacon = 0) => {
+    ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (lit) {
+      ctx.drawImage(lit[0], 0, 0);
+      if (beacon > .005) {
+        ctx.globalAlpha = beacon;
+        ctx.drawImage(lit[1], 0, 0);
+        ctx.globalAlpha = 1;
+      }
+    }
+  };
   const art = element<HTMLImageElement>("cover-art");
-  let drawCrew: ReturnType<typeof createCoverRig> | undefined;
+  let drawCrew: ReturnType<typeof litCoverCrew> | undefined;
 
   const menu = element("menu");
   const entry = element("entry-view");
@@ -164,15 +178,15 @@ export function setupCover() {
     const hum = t % 6.8;
     const dip = Math.max(0, 1 - Math.abs(hum - 4) / 0.14, 0.65 - Math.abs(hum - 4.32) / 0.16);
     const neon = 0.89 + 0.10 * Math.sin(t * 2.6) - 0.78 * dip;
-    clear();
+    clear(beacon);
     garage(ctx, t, neon, beacon);
     if (!drawCrew && art.complete && art.naturalWidth === canvas.width && art.naturalHeight === canvas.height) {
-      drawCrew = createCoverRig(art);
+      drawCrew = lit ? litCoverCrew(lit) : createCoverRig(art);
     }
     if (drawCrew) {
       ctx.save();
       ctx.globalAlpha = 1;
-      drawCrew(ctx, t);
+      drawCrew(ctx, t, beacon);
       ctx.restore();
     }
     wetStreet(ctx, t, neon, beacon);
@@ -200,6 +214,29 @@ export function setupCover() {
     toggle.setAttribute("aria-label", toggle.title);
     sync();
   }
+
+  let poster: string | undefined;
+  const refresh = () => {
+    if (!art.complete || !art.naturalWidth) return;
+    const pair = activeSurface?.cover(art);
+    if (pair === lit) return;
+    lit = pair;
+    drawCrew = undefined;
+    clear();
+    // The guide uses the same background, underneath its existing CSS
+    // overlays. No portrait, text, icon or control passes through the shader.
+    if (poster) URL.revokeObjectURL(poster);
+    poster = undefined;
+    guide.style.removeProperty("--guide-street");
+    pair?.[0].toBlob(blob => {
+      if (blob && pair === lit) {
+        poster = URL.createObjectURL(blob);
+        guide.style.setProperty("--guide-street", "url(" + poster + ")");
+      }
+    });
+  };
+  art.addEventListener("load", refresh);
+  onLightingChange(refresh);
 
   const observer = new MutationObserver(sync);
   observer.observe(menu, { attributeFilter: ["hidden"] });

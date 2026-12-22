@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0c1127">
+  <meta name="theme-color" content="#0a1120">
   <link rel="preload" href="./art/v3/menu/garage-night.png" as="image">
+  <link rel="preload" href="./art/v4/ui/fusion-pixel-12px.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="longnight-ws-port" content="">
   <title>LongNight</title>
   <link rel="stylesheet" href="./styles.css">
@@ -21,206 +22,190 @@
           <img id="cover-art" src="./art/v3/menu/garage-night.png" alt="">
           <canvas id="cover-fx" width="1846" height="852"></canvas>
         </div>
-        <button id="cover-toggle" type="button" hidden>
-          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+        <button id="cover-toggle" class="chip chip-icon" type="button" hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
             <path class="pause" d="M2 2h4v12H2zM10 2h4v12h-4z"/>
             <path class="play" d="M3 1h2v1h2v1h2v1h2v2h2v4h-2v2H9v1H7v1H5v1H3z"/>
           </svg>
         </button>
-        <details id="network" class="network">
-          <summary>
-            <svg viewBox="0 0 16 14" aria-hidden="true"><path d="M0 10h3v4H0zm5-3h3v7H5zm5-3h3v10h-3z"/></svg>
-            <span id="network-label">联机设置</span>
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M6 0h4v2h2V1h2v1h1v2h-1v2h2v4h-2v2h1v2h-1v1h-2v-1h-2v2H6v-2H4v1H2v-1H1v-2h1v-2H0V6h2V4H1V2h1V1h2v1h2zm0 5v1H5v4h1v1h4v-1h1V6h-1V5z"/></svg>
-          </summary>
-          <form id="connection-form" class="field">
-            <label for="server-address">服务器地址</label>
-            <div class="row">
-              <input id="server-address" type="url" spellcheck="false" autocapitalize="off" required>
-              <button id="connection-button" type="submit">连接</button>
-            </div>
-          </form>
-        </details>
-        <section class="panel">
-          <header class="title">
-            <h1><img src="./art/v3/menu/longnight.svg" alt="LongNight"></h1>
-            <p><strong>车库长夜</strong><span>2–4 人合作生存</span></p>
-          </header>
-          <div id="entry-view">
-            <div class="field identity">
-              <label for="player-name">玩家名</label>
-              <div class="row input-wrap">
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h6v1h1v5h-1v1H5V7H4V2h1zM3 10h10v1h2v4H1v-4h2z"/></svg>
-                <input id="player-name" type="text" maxlength="64" autocomplete="off">
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 1h2v1h1v1h1v2h-2V4h-1V3h-2V2h1zM9 4h2v1h1v2h-1v1h-1v1H9v1H8v1H7v1H6v1H5v-2H4v-1H3V9h1V8h1V7h1V6h1V5h2zM2 11h1v1h1v2H1v-3z"/></svg>
-              </div>
-            </div>
-            <div class="row menu-actions entry-actions">
-              <button id="create-button" class="primary" type="button" disabled>
-                <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M4 1h5v1h1v5H9v1H4V7H3V2h1zM2 10h9v1h2v4H0v-4h2zM15 3h2v3h3v2h-3v3h-2V8h-3V6h3z"/></svg>创建房间
-              </button>
-              <button id="demo-button" class="secondary" type="button">
-                <svg viewBox="0 0 14 16" aria-hidden="true"><path d="M1 0h2v1h2v1h2v2h2v1h2v1h2v4h-2v1H9v1H7v2H5v1H3v1H1z"/></svg>本地试玩
-              </button>
-            </div>
-            <form id="room-form" class="field">
-              <label for="room-code">已有队伍</label>
-              <div class="row">
-                <input id="room-code" type="text" inputmode="numeric" maxlength="6" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="输入 6 位房号" aria-label="房号" required>
-                <button id="join-button" type="submit" disabled>加入房间 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 0h3v2h2v2h2v4H7v2H5v2H2V9h2V7h2V5H4V3H2z"/></svg></button>
-              </div>
-            </form>
-            <button id="guide-button" type="button" aria-haspopup="dialog">
-              <svg viewBox="0 0 18 16" aria-hidden="true">
-                <path fill-rule="evenodd" d="M0 2h2V0h6v1h2V0h6v2h2v13h-8v1H8v-1H0zM2 2v11h6V3H6V2zm14 0v11h-6V3h2V2z" />
-              </svg>角色图鉴
-            </button>
-          </div>
 
-          <div id="room-view" hidden>
-            <div class="squad">
-              <div class="room-heading">
-                <h2>房间 <span id="room-number"></span></h2>
-                <button id="leave-button" class="text-button" type="button">离开房间</button>
-              </div>
-              <p id="level-info" class="level-info" hidden></p>
-              <ul id="room-members" class="members" aria-label="房间成员"></ul>
-            </div>
-            <div class="loadout">
-              <fieldset id="role-picker" class="role-picker">
-                <legend>选择职业</legend>
-                <div id="role-options" class="roles"></div>
-              </fieldset>
-              <div id="class-info" class="class-info" hidden></div>
-            </div>
-            <div class="row menu-actions launch">
-              <button id="start-button" class="primary" type="button" disabled>开始游戏</button>
-            </div>
-            <details id="build-info" class="build-info"><summary>配置版本</summary>
-              <p id="config-version" class="config-version" hidden></p>
+        <div id="entry-view" class="lobby">
+          <div class="lobby-top">
+            <label class="chip name-chip">
+              <span id="name-portrait" class="portrait" aria-hidden="true"></span>
+              <input id="player-name" type="text" maxlength="64" autocomplete="off" aria-label="玩家名">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 1h2v1h1v1h1v2h-2V4h-1V3h-2V2h1zM9 4h2v1h1v2h-1v1h-1v1H9v1H8v1H7v1H6v1H5v-2H4v-1H3V9h1V8h1V7h1V6h1V5h2zM2 11h1v1h1v2H1v-3z"/></svg>
+            </label>
+            <details id="network" class="popover">
+              <summary class="chip chip-icon">
+                <span id="network-label">联机设置</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M6 0h4v2h2V1h2v1h1v2h-1v2h2v4h-2v2h1v2h-1v1h-2v-1h-2v2H6v-2H4v1H2v-1H1v-2h1v-2H0V6h2V4H1V2h1V1h2v1h2zm0 5v1H5v4h1v1h4v-1h1V6h-1V5z"/></svg>
+              </summary>
+              <form id="connection-form" class="sheet">
+                <label for="server-address">服务器地址</label>
+                <input id="server-address" type="url" spellcheck="false" autocapitalize="off" required>
+                <button id="connection-button" class="btn" type="submit">连接</button>
+              </form>
             </details>
           </div>
 
-          <p id="status" class="status" role="status" aria-live="polite"></p>
-        </section>
+          <div class="lobby-main">
+            <h1><img src="./art/v3/menu/longnight.svg" alt="LongNight"></h1>
+            <p class="tagline"><b>车库长夜</b>2–4 人，守到天亮</p>
+            <button id="create-button" class="btn btn-main" type="button" disabled>创建房间</button>
+            <form id="room-form" class="join">
+              <label for="room-code">有房号？加入队友的房间</label>
+              <div class="code">
+                <input id="room-code" type="text" inputmode="numeric" spellcheck="false" autocapitalize="off" autocomplete="off" required>
+                <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+                <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+              </div>
+              <button id="join-button" class="btn" type="submit" disabled>加入</button>
+            </form>
+            <div class="lobby-links">
+              <button id="demo-button" class="link" type="button">本地试玩</button>
+              <button id="guide-button" class="link" type="button" aria-haspopup="dialog">角色图鉴</button>
+            </div>
+            <p id="status" class="status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div id="room-view" class="squad" hidden>
+          <div class="hangar" aria-hidden="true"></div>
+          <header class="squad-head">
+            <h2>房间 <b id="room-number"></b></h2>
+            <button id="copy-code" class="link" type="button">复制房号</button>
+            <p><span id="level-info"></span>
+              <span id="config-version" class="config-version" hidden></span></p>
+          </header>
+          <ul id="room-members" class="lineup" aria-label="房间成员"></ul>
+          <fieldset id="role-picker" class="role-picker">
+            <legend class="sr-only">选择职业</legend>
+            <div id="role-options" class="roles"></div>
+          </fieldset>
+          <aside class="dossier" id="dossier">
+            <button id="leave-button" class="link dossier-close" type="button">离开房间</button>
+            <div id="class-info" class="dossier-body"></div>
+            <p id="room-status" class="status" role="status" aria-live="polite"></p>
+            <button id="start-button" class="btn btn-main" type="button" disabled>开始游戏</button>
+          </aside>
+        </div>
       </div>
 
       <section id="game" class="game" aria-label="局内操作" hidden>
-        <header class="game-header">
-          <div class="game-info">
-            <span id="local-portrait" aria-hidden="true" class="portrait"></span>
-            <p id="local-stats" class="local-stats" hidden>
-              <span id="local-role" class="local-role"></span>
-              <span class="stat-item"><span class="hud-icon" data-icon="health" aria-hidden="true"></span><span id="local-health"></span></span>
-              <span class="stat-item"><span class="hud-icon" data-icon="ammo" aria-hidden="true"></span><span id="local-ammo"></span></span>
-            </p>
-            <div id="health-bar" class="health-bar" aria-hidden="true" hidden><i></i></div>
-            <p id="team-supplies" class="team-supplies" hidden>
-              <span class="support-icon" data-support-icon="voucher" aria-hidden="true"></span>
-              <span id="team-voucher-count"></span>
-            </p>
-            <ul id="game-members" class="game-members" aria-label="队伍状态"></ul>
-          </div>
-          <div class="match-tools">
-            <button id="back-button" type="button" class="secondary">返回大厅</button>
-            <section id="progression-panel" class="progression-panel" aria-label="局内成长" hidden>
-              <div class="progression-line">
-                <strong id="level-value"></strong>
-                <span id="kill-value"></span>
-                <button id="toggle-stats" type="button" aria-expanded="false" aria-controls="effective-stats allocation">属性</button>
-              </div>
-              <div class="progression-line xp-line">
-                <progress id="experience-progress" aria-labelledby="experience-value" max="1" value="0"></progress>
-                <span id="experience-value"></span>
-              </div>
-              <p id="effective-stats" class="effective-stats"></p>
-              <div class="progression-line" id="allocation">
-                <span id="points-value"></span>
-                <div class="attribute-buttons" role="group" aria-label="分配属性">
-                  <button id="attribute-firepower" type="button" disabled><span class="battle-icon" data-battle-icon="firepower" aria-hidden="true"></span>火力 <span id="value-firepower"></span></button>
-                  <button id="attribute-vitality" type="button" disabled><span class="battle-icon" data-battle-icon="vitality" aria-hidden="true"></span>体魄 <span id="value-vitality"></span></button>
-                  <button id="attribute-mobility" type="button" disabled><span class="battle-icon" data-battle-icon="mobility" aria-hidden="true"></span>机动 <span id="value-mobility"></span></button>
-                </div>
-              </div>
-            </section>
-          </div>
-        </header>
-        <div class="round-info">
-            <h2 id="game-title">
-              <span class="hud-icon" data-icon="clock" aria-hidden="true"></span>
-              <span id="game-title-text">LongNight</span>
-              <time id="game-clock" hidden></time>
-            </h2>
-        <section id="wave-panel" class="wave-panel" aria-label="波次进度" hidden>
-          <ol id="wave-steps" class="wave-steps"></ol>
-          <p class="wave-line"><strong id="wave-value"></strong><span id="pressure-value"></span></p>
-          <div class="wave-line wave-next">
-            <p id="wave-next"></p>
-            <p id="wave-queue" hidden></p>
-          </div>
-        </section>
-          <p id="wave-warning" class="wave-warning" role="status" hidden></p>
+        <div class="gate-glow west" aria-hidden="true"></div>
+        <div class="gate-glow east" aria-hidden="true"></div>
+        <div class="hurt-glow" aria-hidden="true"></div>
+
+        <ul id="game-members" class="mates" aria-label="队友"></ul>
+
+        <div id="night-hud" class="night-hud">
+          <time id="game-clock" hidden></time>
+          <div id="night-line" class="night" aria-hidden="true" hidden></div>
+          <p id="wave-line"></p>
         </div>
-        <div id="result-panel" class="result-panel" aria-live="polite" hidden>
-          <h2 id="result-title"></h2>
-          <p id="result-reason"></p>
-          <p id="result-stats" class="result-stats" hidden></p>
-          <ul id="result-members" class="result-members" hidden></ul>
+
+        <div class="match-top">
+          <span id="team-supplies" class="tally" title="队伍补给券" hidden><i id="voucher-icon"></i><b id="team-voucher-count"></b></span>
+          <span id="team-kills" class="tally" hidden>击杀 <b id="team-kill-count"></b></span>
+          <details id="match-menu" class="popover">
+            <summary class="chip chip-icon" aria-label="对局菜单">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14v3H1zM1 7h14v3H1zM1 12h14v3H1z"/></svg>
+            </summary>
+            <div class="sheet">
+              <dl id="match-facts"></dl>
+              <button id="back-button" type="button" class="btn">返回大厅</button>
+            </div>
+          </details>
         </div>
+
+        <div id="alarm-west" class="alarm west" aria-hidden="true"><p><b>西街口</b><span></span></p></div>
+        <div id="alarm-east" class="alarm east" aria-hidden="true"><p><b>东街口</b><span></span></p></div>
+        <p id="wave-warning" class="sr-only" role="status"></p>
         <p id="game-notice" class="game-notice" role="status"></p>
+
         <div id="joystick" class="joystick" role="group" aria-label="移动摇杆，可用 WASD 或方向键">
-          <div id="joystick-thumb" class="joystick-thumb"></div>
+          <canvas aria-hidden="true"></canvas>
+          <canvas id="joystick-thumb" class="joystick-thumb" aria-hidden="true"></canvas>
         </div>
-        <div class="actions" aria-label="动作输入">
-          <div id="support-actions" class="support-actions" role="group" aria-label="支援技能" hidden></div>
-          <button id="look-button" class="action-button action-look" type="button" aria-label="按住并拖动观察，也可在街区按住鼠标右键" disabled hidden>
-            <svg aria-hidden="true" width="24" height="20" viewBox="0 0 18 14" fill="currentColor" shape-rendering="crispEdges">
-              <path d="M0 6h2V4h2V2h3V1h4v1h3v2h2v2h2v2h-2v2h-2v2h-3v1H7v-1H4v-2H2V8H0zm3 0v2h2v2h8V8h2V6h-2V4H5v2z" fill-rule="evenodd"/>
-              <path d="M7 5h4v4H7z"/>
-            </svg>
-            <span>观察</span>
-          </button>
-          <button id="interact-button" class="action-button" type="button" aria-label="点按搜索或取消，按住救援，也可用 E 键" disabled>
-            <span id="interact-icon" class="hud-icon" data-icon="hand" aria-hidden="true"></span>
-            <span id="search-icon" class="battle-icon" data-battle-icon="search-available" aria-hidden="true" hidden></span>
-            <span id="support-interact-icon" class="support-icon" aria-hidden="true" hidden></span>
-            <span id="interact-label">交互</span>
-          </button>
-          <button id="fire-button" class="action-button action-main" type="button" aria-label="按住射击并拖动瞄准，可用空格键开火" disabled>
-            <span class="hud-icon" data-icon="aim" aria-hidden="true"></span>
-            <span>射击</span>
-          </button>
-          <div id="rescue-panel" class="rescue-panel" hidden>
-            <p id="rescue-label"></p>
-            <progress id="rescue-progress" aria-labelledby="rescue-label" max="1" value="0"></progress>
+
+        <div id="self-area" class="self-area">
+          <output id="match-feedback" class="match-feedback" aria-live="polite"></output>
+          <p id="downed-line" class="downed-line" hidden></p>
+          <section id="perks" class="perks" aria-label="分配属性点" hidden>
+            <p><span id="perks-title"></span><button id="perks-later" class="link" type="button">稍后</button></p>
+            <button id="attribute-firepower" class="perk" type="button" disabled></button>
+            <button id="attribute-vitality" class="perk" type="button" disabled></button>
+            <button id="attribute-mobility" class="perk" type="button" disabled></button>
+          </section>
+          <div id="self-panel" class="self">
+            <span id="local-portrait" aria-hidden="true" class="portrait"></span>
+            <div class="vitals">
+              <p><b id="local-health"></b><span id="local-max-health"></span><button id="level-button" class="level" type="button" disabled></button></p>
+              <div id="health-bar" class="health-bar" aria-hidden="true"><i></i></div>
+              <div id="xp-bar" class="xp-bar" aria-hidden="true"><i></i></div>
+            </div>
           </div>
         </div>
-        <output id="match-feedback" class="match-feedback" aria-live="polite"></output>
+
+        <p id="prompt" class="prompt" role="status"><b></b><span></span></p>
+        <div class="pad" aria-label="动作输入">
+          <div id="support-actions" class="support-actions" role="group" aria-label="支援技能" hidden></div>
+          <button id="look-button" class="key key-look" type="button" aria-label="按住并拖动观察，也可在街区按住鼠标右键" disabled hidden>
+            <canvas aria-hidden="true"></canvas><i id="look-icon"></i><kbd aria-hidden="true">右键</kbd>
+          </button>
+          <button id="interact-button" class="key key-interact" type="button" disabled>
+            <canvas aria-hidden="true"></canvas><i id="interact-icon"></i><kbd aria-hidden="true">E</kbd>
+          </button>
+          <button id="fire-button" class="key key-fire" type="button" aria-label="按住射击并拖动瞄准，可用空格键开火" disabled>
+            <canvas aria-hidden="true"></canvas><i id="fire-icon"></i><b id="local-ammo"></b><kbd aria-hidden="true">空格</kbd>
+          </button>
+        </div>
+
+        <section id="result-panel" class="result" aria-live="polite" hidden>
+          <div class="hangar" aria-hidden="true"></div>
+          <header>
+            <h2 id="result-title"></h2>
+            <p id="result-reason"></p>
+          </header>
+          <div id="result-night" class="night" aria-hidden="true"><span id="result-mark" class="mark"></span></div>
+          <ul id="result-members" class="lineup" aria-label="个人战绩"></ul>
+          <footer>
+            <dl id="result-stats"></dl>
+            <button id="result-back" class="btn btn-main" type="button">返回大厅</button>
+          </footer>
+        </section>
       </section>
     </section>
     <p id="rotate-hint" class="rotate-hint" hidden>横屏可获得更大的操作区域</p>
+
+    <section id="reconnect" class="reconnect" role="alertdialog" aria-labelledby="reconnect-title" aria-describedby="reconnect-text" hidden>
+      <div class="sheet">
+        <h2 id="reconnect-title">连接断开了</h2>
+        <p id="reconnect-text"></p>
+        <div class="reconnect-bar" aria-hidden="true"><i></i></div>
+        <button id="reconnect-cancel" class="btn" type="button">放弃重连</button>
+      </div>
+    </section>
   </main>
+
   <dialog id="field-guide" class="field-guide" aria-label="角色与感染者图鉴">
-    <div class="guide-content">
-      <section class="guide-art" aria-live="polite">
-        <div class="guide-index">
-          <span id="guide-kind"></span><span id="guide-number"></span>
-          <button type="button" id="guide-play" aria-pressed="false">看动作</button>
-        </div>
-        <span class="portrait" id="guide-figure" aria-hidden="true"></span>
-        <canvas hidden id="guide-motion" aria-hidden="true"></canvas>
-        <h2 id="guide-name"></h2>
-        <p id="guide-stats"></p>
-      </section>
-      <section class="guide-files">
-        <header>
-          <h2>角色图鉴</h2>
-          <button id="guide-close" type="button" aria-label="关闭图鉴">×</button>
-        </header>
-        <div id="guide-roster"></div>
-        <p id="guide-description"></p>
-      </section>
+    <div class="hangar" aria-hidden="true"></div>
+    <div class="guide-stage" aria-live="polite">
+      <span class="portrait" id="guide-figure" aria-hidden="true"></span>
+      <canvas hidden id="guide-motion" aria-hidden="true"></canvas>
     </div>
+    <div id="guide-roster" class="roles"></div>
+    <aside class="dossier">
+      <button id="guide-close" class="link dossier-close" type="button">关闭图鉴</button>
+      <div class="dossier-body">
+        <p class="guide-index"><span id="guide-kind"></span> <span id="guide-number"></span></p>
+        <h2 id="guide-name"></h2>
+        <p id="guide-description"></p>
+        <dl id="guide-stats" class="stats"></dl>
+      </div>
+      <button type="button" id="guide-play" class="btn" aria-pressed="false">看动作</button>
+    </aside>
   </dialog>
 </body>
 </html>

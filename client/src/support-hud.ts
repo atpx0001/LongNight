@@ -1,5 +1,6 @@
 import type { CatalogSkill, SkillBlock, SupportKind, SupportObject } from "./protocol.js";
-import { element, text } from "./view.js";
+import { icons, paintDisc, setIcon } from "./pixel-ui.js";
+import { element, onPress, text } from "./view.js";
 
 export const supportNames: Record<SupportKind, string> = {
   ammo_crate: "弹药箱",
@@ -13,6 +14,16 @@ export const supportBlockLabels: Record<SkillBlock, string> = {
   downed: "已倒地",
   offline: "连接中断",
   invalid_position: "此处无法部署",
+};
+
+/** The same reasons, short enough to read on the round key. */
+export const supportBlockShort: Record<SkillBlock, string> = {
+  no_heal_target: "无伤员",
+  voucher_capacity: "券已满",
+  max_active: "在场",
+  downed: "",
+  offline: "",
+  invalid_position: "放不下",
 };
 
 export type SupportIcon = SupportKind | "heal" | "slow_field";
@@ -47,13 +58,19 @@ export function supportObjectStatus(object: SupportObject, elapsedMs: number): s
 export interface SupportAction {
   id: string;
   name: string;
+  /** Full state, for the tooltip and screen readers. */
   detail: string;
-  state: "ready" | "pending" | "deployed" | "cooldown" | "claimed" | "unavailable";
+  /** Shown on the key while it cannot be used and is not cooling down. */
+  short: string;
   enabled: boolean;
   icon?: SupportIcon;
+  remainingMs: number;
+  cooldownMs: number;
+  uses?: { left: number; total: number };
 }
 
 const keys = ["KeyQ", "KeyR"] as const;
+const diameter = 54;
 
 export class SupportHud {
   private readonly panel = element("support-actions");
@@ -61,14 +78,16 @@ export class SupportHud {
   private readonly tickets = element("team-voucher-count");
   private readonly buttons = new Map<string, {
     button: HTMLButtonElement;
-    name: HTMLSpanElement;
-    icon: HTMLSpanElement;
-    status: HTMLSpanElement;
+    face: HTMLCanvasElement;
+    icon: HTMLElement;
+    status: HTMLElement;
+    uses: HTMLElement;
     key: HTMLElement;
   }>();
   private actions: readonly SupportAction[] = [];
 
   constructor(private readonly activate: (id: string) => void, private readonly preview: (id?: string) => void) {
+    setIcon(element("voucher-icon"), icons.voucher);
     window.addEventListener("keydown", (event) => {
       if (event.repeat || event.altKey || event.ctrlKey || event.metaKey ||
           (event.target instanceof HTMLElement && event.target.closest("input, textarea, select, [contenteditable='true']"))) return;
@@ -93,52 +112,62 @@ export class SupportHud {
       let field = this.buttons.get(action.id);
       if (!field) {
         const button = document.createElement("button");
-        button.type = "button";
-        button.className = "support-action";
-        button.dataset.skillId = action.id;
-        const title = document.createElement("span");
-        title.className = "support-action-title";
-        const icon = document.createElement("span");
-        icon.className = "support-icon";
-        icon.setAttribute("aria-hidden", "true");
-        const name = document.createElement("span");
-        name.className = "support-name";
+        const face = document.createElement("canvas");
+        const icon = document.createElement("i");
+        const status = document.createElement("b");
+        const uses = document.createElement("span");
         const key = document.createElement("kbd");
-        key.className = "support-hotkey";
-        key.setAttribute("aria-hidden", "true");
-        title.append(icon, name, key);
-        const status = document.createElement("span");
-        status.className = "support-status";
-        button.append(title, status);
-        button.addEventListener("click", () => this.activate(action.id));
+        button.type = "button";
+        button.className = "key key-skill";
+        button.dataset.skillId = action.id;
+        uses.className = "uses";
+        for (const node of [face, status, uses, key]) node.setAttribute("aria-hidden", "true");
+        button.append(face, icon, status, uses, key);
+        onPress(button, () => this.activate(action.id));
         button.addEventListener("pointerenter", () => this.preview(action.id));
         button.addEventListener("pointerleave", () => this.preview());
         button.addEventListener("focus", () => this.preview(action.id));
         button.addEventListener("blur", () => this.preview());
-        field = { button, name, icon, status, key };
+        field = { button, face, icon, status, uses, key };
         this.buttons.set(action.id, field);
       }
       if (this.panel.children[index] !== field.button) {
         this.panel.insertBefore(field.button, this.panel.children[index] ?? null);
       }
+
+      const { button, face, icon, status, uses } = field;
+      const cooling = action.remainingMs > 0;
+      const left = cooling ? action.remainingMs / Math.max(action.cooldownMs, action.remainingMs) : 0;
+      button.disabled = !action.enabled;
+      button.dataset.state = action.enabled ? "ready" : cooling ? "cooldown" : "unavailable";
+      button.title = action.name + " · " + action.detail;
+      button.setAttribute("aria-label", action.name + "，" + action.detail);
+      paintDisc(face, diameter, {
+        fill: "#12303a", top: "#1b4a50", rim: action.enabled ? "#6fe8cb" : "#6f8ca3",
+        ring: 1 - left, shade: left, alpha: .9,
+      });
+      if (action.icon) setIcon(icon, icons[action.icon]);
+      status.classList.toggle("count", cooling);
+      text(status, cooling ? String(Math.ceil(action.remainingMs / 1000)) :
+        action.short || (action.icon ? "" : action.name.slice(0, 2)));
+
+      const total = action.uses?.total ?? 0;
+      if (uses.children.length !== total) {
+        uses.replaceChildren(...Array.from({ length: total }, () => document.createElement("i")));
+      }
+      [...uses.children].forEach((mark, i) => mark.classList.toggle("on", i < (action.uses?.left ?? 0)));
+
       const key = keys[index]?.slice(3) ?? "";
-      field.button.disabled = !action.enabled;
-      field.button.dataset.state = action.state;
-      field.icon.hidden = !action.icon;
-      if (action.icon) field.icon.dataset.supportIcon = action.icon;
-      field.button.title = action.detail;
-      if (key) field.button.setAttribute("aria-keyshortcuts", key);
-      else field.button.removeAttribute("aria-keyshortcuts");
+      if (key) button.setAttribute("aria-keyshortcuts", key);
+      else button.removeAttribute("aria-keyshortcuts");
       field.key.hidden = !key;
       text(field.key, key);
-      text(field.name, action.name);
-      text(field.status, action.detail);
     });
   }
 
   showTickets(tickets?: number, cap?: number): void {
     this.team.hidden = tickets === undefined;
-    text(this.tickets, tickets === undefined ? "" : "队伍补给券 " + tickets + (cap ? "/" + cap : ""));
+    text(this.tickets, tickets === undefined ? "" : tickets + (cap ? "/" + cap : ""));
   }
 
   clear(): void {

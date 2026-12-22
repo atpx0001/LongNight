@@ -1,20 +1,43 @@
 import { classColor, roomLevel, type CatalogLevel, type DistrictMap, type MatchEnemy, type MatchEvent,
-  type MatchPlayer, type MatchState, type RoomState, type TeamMember, type SearchCancelReason, type UpgradeAttribute } from "./protocol.js";
+  type MatchPlayer, type MatchState, type RoomState, type SearchCancelReason, type UpgradeAttribute } from "./protocol.js";
 import { CityScene, type Operator, type SceneEffect, type SceneFrame } from "./scene.js";
 import { element, setPortrait, text } from "./view.js";
 import { BattleHud } from "./battle-hud.js";
+import { icons, paintDisc, setIcon, type IconName } from "./pixel-ui.js";
+import { ResultView, type Roster } from "./result-view.js";
 import {
-  SupportHud, supportBlockLabels, supportIcon, supportNames, supportObjectStatus, supportRange, type SupportAction,
+  SupportHud, supportBlockLabels, supportBlockShort, supportIcon, supportNames, supportObjectStatus, supportRange,
+  type SupportAction,
 } from "./support-hud.js";
 
-const resultReason = {
-  dawn: "天亮了，队伍坚持到了最后。",
-  team_down: "队伍已全员倒地。",
-  team_left: "队伍已全部离场。",
+const interactionLabels = { rescue: "救援", ammo: "弹药", medical: "医疗" };
+const lowAmmo = 10;
+
+/** What the interact key does right now, and the two lines next to it. */
+interface InteractionLook {
+  label: string;
+  hint: string;
+  icon: IconName;
+  tone: "idle" | "search" | "help";
+  progress?: number;
+}
+
+const tones = {
+  idle: { fill: "#13243a", top: "#1e3650", rim: "#6f8ca3", alpha: .86 },
+  search: { fill: "#5a3a1c", top: "#7c5226", rim: "#ffb44b", alpha: .94 },
+  help: { fill: "#14443f", top: "#1d6158", rim: "#6fe8cb", alpha: .94 },
 };
 
-const interactionLabels = { rescue: "救援", ammo: "弹药", medical: "医疗" };
-const sideLabels = { west: "西街口", east: "东街口" };
+interface Mate {
+  id: string;
+  name: string;
+  classId?: string;
+  role?: string;
+  hp?: number;
+  maxHp?: number;
+  downed?: boolean;
+  connected?: boolean;
+}
 const searchReasons: Record<SearchCancelReason, string> = {
   cancelled: "已取消",
   out_of_range: "离开点位范围",
@@ -44,33 +67,33 @@ function actionProgress(start: number, end: number, elapsed: number): number {
   return Math.max(0, Math.min(1, (elapsed - start) / Math.max(1, end - start)));
 }
 
-function clock(milliseconds: number): string {
-  const seconds = Math.ceil(milliseconds / 1000);
-  return String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
-}
-
 export class MatchView {
   private readonly battle = new BattleHud();
-  private readonly scene = new CityScene(element<HTMLCanvasElement>("scene"));
+  private readonly scene = new CityScene(element<HTMLCanvasElement>("scene"), "v4",
+    element("game").querySelectorAll<HTMLElement>(
+      "#game-members, #night-hud, .match-top, .alarm, #self-panel, #perks, #joystick, .key, " +
+      "#support-actions, #prompt, #result-panel",
+    ));
   get actors() { return this.scene.actors; }
   private readonly support: SupportHud;
+  private readonly result = new ResultView();
   private supportPreview?: string;
   private supportRanges = new Map<string, { radius: number; color: string }>();
   private readonly members = element<HTMLUListElement>("game-members");
-  private readonly result = element("result-panel");
-  private readonly stats = element("local-stats");
-  private readonly warning = element("wave-warning");
-  private readonly rescueProgress = element<HTMLProgressElement>("rescue-progress");
-  private readonly rescuePanel = element("rescue-panel");
   private readonly feedback = element<HTMLOutputElement>("match-feedback");
+  private readonly downed = element("downed-line");
+  private readonly prompt = element("prompt");
+  private readonly ammo = element("local-ammo");
+  private readonly fireButton = element("fire-button");
   private readonly interactButton = element("interact-button");
-  private readonly defaultInteractLabel = this.interactButton.getAttribute("aria-label")!;
-  private readonly interact = element("interact-label");
   private readonly interactIcon = element("interact-icon");
-  private readonly searchIcon = element("search-icon");
-  private readonly supportInteractIcon = element("support-interact-icon");
+  private readonly menu = element<HTMLDetailsElement>("match-menu");
+  private facts: () => [string, string][] = () => [];
+  private demoRole?: string;
   private lastEnemies = new Map<string, MatchEnemy>();
-  private readonly rows = new Map<string, { row: HTMLLIElement; name: HTMLSpanElement; detail: HTMLSpanElement }>();
+  private readonly rows = new Map<string, { row: HTMLLIElement; name: HTMLElement; state: HTMLElement; detail: HTMLElement }>();
+  // Everyone who has been in this match. A player who left still has a result.
+  private readonly roster: Roster = new Map();
   private feedbackTimeout = 0;
 
   constructor(useSkill: (skillId: string) => void) {
@@ -78,20 +101,15 @@ export class MatchView {
       this.supportPreview = skillId;
       this.updateSupportPreview();
     });
-    const atlas = new Image();
-    atlas.addEventListener("load", () => {
-      if (atlas.naturalWidth === 160 && atlas.naturalHeight === 32) {
-        element("viewport").classList.add("hud-atlas-ready");
-      }
-    });
-    atlas.src = "./art/v3/ui/demo-hud-icons.png";
-    const battleAtlas = new Image();
-    battleAtlas.addEventListener("load", () => {
-      if (battleAtlas.naturalWidth === 192 && battleAtlas.naturalHeight === 32) {
-        element("viewport").classList.add("battle-atlas-ready");
-      }
-    });
-    battleAtlas.src = "./art/v3/ui/wave-survival-icons.png";
+    setIcon(element("fire-icon"), icons.aim);
+    setIcon(element("look-icon"), icons.look);
+    const face = (id: string) => element(id).querySelector("canvas")!;
+    paintDisc(face("joystick"), 108, { fill: "#0c1728", rim: "#6f8ca3", alpha: .5 });
+    paintDisc(element<HTMLCanvasElement>("joystick-thumb"), 46, { fill: "#35807c", top: "#5db3a8", rim: "#b8f5e4" });
+    paintDisc(face("look-button"), 46, tones.idle);
+    this.showAmmo();
+    this.showAction({ label: "", hint: "", icon: icons.hand, tone: "idle" });
+    this.menu.addEventListener("toggle", () => this.showFacts());
   }
 
   onUpgrade(callback: (attribute: UpgradeAttribute) => void): void {
@@ -99,7 +117,7 @@ export class MatchView {
   }
 
   setProgression(player: MatchPlayer | undefined, canUpgrade: boolean, level?: CatalogLevel): void {
-    this.battle.showProgression(player, canUpgrade, level);
+    this.battle.showSelf(player, canUpgrade, level);
   }
 
   setSupport(
@@ -127,23 +145,27 @@ export class MatchView {
         const enabled = canUse && slot.state === "ready" && !slot.blockedReason && !waiting;
         const time = Math.ceil(slot.remainingMs / 1000);
         const cooldown = time > 0 ? "冷却 " + time + " 秒" : "";
-        let state: SupportAction["state"] = enabled ? "ready" : slot.state === "cooldown" ? "cooldown" : "unavailable";
         let detail = slot.state === "exhausted" ? "本局已用尽" : slot.blockedReason ? supportBlockLabels[slot.blockedReason] :
           cooldown || (enabled ? "可用" : "当前不可用");
         if (box) {
-          state = box.state === "claimed" ? "claimed" : "deployed";
           detail = supportObjectStatus(box, snapshot.elapsedMs) + (cooldown ? " · " + cooldown : "");
         } else if (field) {
-          state = "deployed";
           const duration = Math.max(0, Math.ceil((field.expiresAtMs - snapshot.elapsedMs) / 1000));
           detail = "减速中 " + duration + " 秒" + (cooldown ? " · " + cooldown : "");
         }
-        if (waiting) {
-          state = "pending";
-          detail = "等待确认";
-        }
-        if (!waiting && slot.usesRemaining != null && slot.state !== "exhausted") detail += " · 余 " + slot.usesRemaining;
-        actions.push({ id: slot.skillId, name: skill?.name ?? slot.skillId, icon, state, detail, enabled });
+        if (waiting) detail = "等待确认";
+        const exhausted = slot.state === "exhausted";
+        if (!waiting && slot.usesRemaining != null && !exhausted) detail += " · 余 " + slot.usesRemaining;
+        const params = skill?.params ?? {};
+        actions.push({
+          id: slot.skillId, name: skill?.name ?? slot.skillId, icon, detail, enabled,
+          short: waiting ? "…" : exhausted ? "用尽" : slot.blockedReason ? supportBlockShort[slot.blockedReason] : "",
+          // The last box may still be cooling down with no uses left.
+          remainingMs: exhausted || waiting ? 0 : slot.remainingMs,
+          cooldownMs: typeof params.cooldownMs === "number" ? params.cooldownMs : slot.remainingMs,
+          uses: slot.usesRemaining == null || typeof params.usesPerMatch !== "number" ? undefined
+            : { left: slot.usesRemaining, total: params.usesPerMatch },
+        });
       }
     }
     this.support.show(actions);
@@ -176,96 +198,105 @@ export class MatchView {
     this.lastEnemies.clear();
     this.scene.show(null);
     this.rows.clear();
+    this.roster.clear();
     this.members.textContent = "";
-    this.result.hidden = this.stats.hidden = this.warning.hidden = this.rescuePanel.hidden = true;
-    element("game-clock").hidden = element("health-bar").hidden = true;
+    this.result.hide();
+    this.demoRole = undefined;
+    this.menu.open = false;
+    this.facts = () => [];
+    this.downed.hidden = true;
+    element("team-kills").hidden = true;
     element("game").classList.remove("settled");
     setPortrait(element("local-portrait"));
-    text(this.interact, "交互");
-    this.interactButton.setAttribute("aria-label", this.defaultInteractLabel);
-    this.interactIcon.dataset.icon = "hand";
-    this.interactIcon.hidden = false;
-    this.searchIcon.hidden = this.supportInteractIcon.hidden = true;
+    this.showAmmo();
+    this.showAction({ label: "", hint: "", icon: icons.hand, tone: "idle" });
     this.clearFeedback();
   }
 
   showDemo(frame: SceneFrame, role: string, effects: readonly SceneEffect[] = []): void {
-    const player = frame.players[0];
-    if (element("local-portrait").dataset.actor !== player.classId) {
-      text(element("game-title-text"), "本地试玩 · 动作预览");
-      text(this.interact, "换职业");
-      this.interactButton.setAttribute("aria-label", "切换预览职业，也可按 E 键");
-      setPortrait(element("local-portrait"), player.classId);
-      this.showRows([{ id: player.id, name: role, classId: player.classId, detail: "视距 " + frame.vision?.range }], player.id);
+    if (this.demoRole !== role) {
+      this.demoRole = role;
+      const name = document.createElement("b");
+      name.textContent = role;
+      element("wave-line").replaceChildren(name, " · 本地试玩");
+      this.showAction({ label: "换职业", hint: "点一下", icon: icons.hand, tone: "help" });
+      this.facts = () => [["职业", role], ["视距", String(frame.vision?.range ?? "—")]];
+      this.showFacts();
     }
     this.scene.show(frame, effects);
+  }
+
+  private showFacts(): void {
+    if (!this.menu.open) return;
+    const list = element("match-facts");
+    const rows = this.facts();
+    if (list.children.length !== rows.length) {
+      list.replaceChildren(...rows.map(() => {
+        const row = document.createElement("div");
+        row.append(document.createElement("dt"), document.createElement("dd"));
+        return row;
+      }));
+    }
+    rows.forEach(([name, value], index) => {
+      const [term, detail] = [...list.children[index].children] as HTMLElement[];
+      text(term, name);
+      text(detail, value);
+    });
+  }
+
+  private showAmmo(ammo?: number): void {
+    const low = ammo !== undefined && ammo <= lowAmmo;
+    text(this.ammo, ammo === undefined ? "" : String(ammo));
+    this.fireButton.classList.toggle("low", low);
+    this.fireButton.setAttribute("aria-label", "按住射击并拖动瞄准，可用空格键开火" +
+      (ammo === undefined ? "" : "，弹药 " + ammo));
+    paintDisc(this.fireButton.querySelector("canvas")!, 88, {
+      fill: "#7a3c22", top: "#a4552b", rim: low ? "#ff6b57" : "#ffcb72", alpha: .92,
+    });
+  }
+
+  private showAction({ label, hint, icon, tone, progress }: InteractionLook): void {
+    text(this.prompt.querySelector("b")!, label);
+    text(this.prompt.querySelector("span")!, hint);
+    this.prompt.dataset.tone = tone;
+    this.interactButton.setAttribute("aria-label", (label || "交互") + (hint ? "，" + hint : "") + "，可用 E 键");
+    setIcon(this.interactIcon, icon);
+    paintDisc(this.interactButton.querySelector("canvas")!, 60, { ...tones[tone], ring: progress });
   }
 
   show(snapshot: MatchState, room: RoomState, map: DistrictMap | undefined, showEvents: boolean): void {
     const self = snapshot.players.find((player) => player.playerId === room.selfPlayerId);
     const ended = snapshot.type === "match.ended";
     const level = roomLevel(room);
-    text(element("game-title-text"), "房间 " + room.roomCode + " · " + (ended ? "对局结束" : "距天亮"));
-    element("game-clock").hidden = ended;
-    text(element("game-clock"), clock(snapshot.remainingMs));
+    for (const { playerId, name, classId } of room.players) this.roster.set(playerId, { name, classId: classId ?? undefined });
     element("game").classList.toggle("settled", ended);
     setPortrait(element("local-portrait"), self?.classId);
+    this.showAmmo(self?.ammo);
+    this.battle.showNight(snapshot, level);
 
-    this.stats.hidden = self?.hp === undefined || self?.maxHp === undefined || self?.ammo === undefined;
-    const health = element("health-bar");
-    health.hidden = this.stats.hidden;
-    if (!this.stats.hidden && self) {
-      const ratio = (self.hp ?? 0) / Math.max(1, self.maxHp ?? 1);
-      health.style.setProperty("--life", Math.min(1, Math.max(0, ratio)) * 100 + "%");
-      health.classList.toggle("critical", ratio <= .3);
-      const roleName = room.config?.classes.find(({ id }) => id === self.classId)?.name;
-      const role = element("local-role");
-      role.hidden = !roleName;
-      text(role, roleName ?? "");
-      text(element("local-health"), "生命 " + self.hp + "/" + self.maxHp);
-      text(element("local-ammo"), "弹药 " + self.ammo);
-    }
-
-    this.battle.showWaves(snapshot.waves, snapshot.elapsedMs, snapshot.reinforcementAlive ?? snapshot.enemies?.length ?? 0,
-      ended, snapshot.teamKills, snapshot.maxAliveEnemies, snapshot.queuedSpawns, snapshot.reinforcementAlive !== undefined);
-    const warning = ended ? null : snapshot.warning;
-    this.warning.hidden = !warning;
-    if (warning) {
-      const sides = warning.sides?.length ? warning.sides : [warning.side];
-      const entrance = sides.length > 1 ? "← 东西街口 →" :
-        (warning.side === "west" ? "← " : "→ ") + sideLabels[warning.side];
-      const countdown = Math.max(0, Math.ceil((warning.spawnsAtMs - snapshot.elapsedMs) / 1000));
-      text(this.warning, entrance + " · 第" + warning.wave + "波 · " + countdown + "秒");
-    }
+    const kills = element("team-kills");
+    kills.hidden = snapshot.teamKills === undefined;
+    text(element("team-kill-count"), String(snapshot.teamKills ?? ""));
+    this.facts = () => {
+      const roleName = room.config?.classes.find(({ id }) => id === self?.classId)?.name;
+      const enemies = snapshot.reinforcementAlive ?? snapshot.enemies?.length ?? 0;
+      const rows: [string, string][] = [["房间", room.roomCode]];
+      if (roleName) rows.push(["职业", roleName]);
+      if (self?.progression) rows.push(["个人击杀", String(self.progression.kills)]);
+      if (self?.damage !== undefined) rows.push(["伤害", String(self.damage)]);
+      if (self?.moveSpeed !== undefined) rows.push(["移速", String(Math.round(self.moveSpeed))]);
+      rows.push([snapshot.reinforcementAlive === undefined ? "场上敌人" : "增援",
+        enemies + (snapshot.maxAliveEnemies === undefined ? "" : "/" + snapshot.maxAliveEnemies)]);
+      if (snapshot.queuedSpawns) rows.push(["待入场", String(snapshot.queuedSpawns)]);
+      return rows;
+    };
+    this.showFacts();
 
     this.showInteraction(snapshot, room, ended ? undefined : self, level);
-
-    this.result.hidden = !ended;
     if (ended) {
-      const result = snapshot.result;
-      this.result.dataset.outcome = result?.outcome ?? "";
-      text(element("result-title"), result ? (result.outcome === "win" ? "生存成功" : "生存失败") : "对局已结束");
-      text(element("result-reason"), result ? resultReason[result.reason] : "");
-      const team = element("result-stats");
-      const searches = result?.searchesCompleted ?? snapshot.searchesCompleted;
-      const totals = [
-        result?.teamKills !== undefined ? "队伍击杀 " + result.teamKills : "",
-        result?.wavesCleared !== undefined ?
-          "清理 " + result.wavesCleared + "/" + (snapshot.waves?.length ?? "—") + " 波" : "",
-        searches !== undefined ? "完成搜索 " + searches + " 次" : "",
-      ].filter(Boolean);
-      team.hidden = !totals.length;
-      text(team, totals.join(" · "));
-      const personal = element("result-members");
-      personal.hidden = !result?.players?.length;
-      personal.textContent = "";
-      for (const { playerId, progression } of result?.players ?? []) {
-        const row = document.createElement("li");
-        const name = room.players.find((member) => member.playerId === playerId)?.name ?? playerId;
-        row.textContent = name + " · 等级 " + progression.level + " · 击杀 " + progression.kills + " · 经验 " + progression.xp;
-        personal.append(row);
-      }
-    }
+      this.menu.open = false;
+      this.result.show(snapshot, room, this.roster, level);
+    } else this.result.hide();
 
     const players: Operator[] = snapshot.players.map((player) => {
       const member = room.players.find(({ playerId }) => playerId === player.playerId);
@@ -298,7 +329,7 @@ export class MatchView {
     }));
     const effects = showEvents ? this.effects(snapshot, room, snapshot.events ?? [], map) : [];
     const visionRange = self?.visionRange ?? room.config?.classes.find(({ id }) => id === self?.classId)?.visionRange;
-    this.draw({
+    this.scene.show({
       selfId: room.selfPlayerId,
       world: snapshot.world,
       elapsedMs: snapshot.elapsedMs,
@@ -315,8 +346,17 @@ export class MatchView {
       searches: snapshot.players.flatMap((player) => player.search ? [player.search] : []),
       interactionTarget: self?.interaction?.kind === "rescue" ? self.interaction.targetId :
         self?.search?.supplyId ?? self?.interaction?.targetId,
-    }, effects, room.hostPlayerId);
-    if (map?.vision) this.showTeam(snapshot.team ?? [], room);
+    }, effects);
+    const role = (classId?: string) => room.config?.classes.find(({ id }) => id === classId)?.name;
+    const seen = snapshot.team ?? snapshot.players;
+    this.showMates(seen.filter(({ playerId }) => playerId !== room.selfPlayerId).map((player) => {
+      const member = room.players.find(({ playerId }) => playerId === player.playerId);
+      const classId = player.classId ?? member?.classId ?? undefined;
+      return {
+        id: player.playerId, name: member?.name ?? player.playerId, classId, role: role(classId),
+        hp: player.hp, maxHp: player.maxHp, downed: player.downed, connected: player.connected ?? member?.connected,
+      };
+    }));
     this.lastEnemies = new Map(map?.vision ? [] : snapshot.enemies?.map((enemy) => [enemy.enemyId, enemy]));
   }
 
@@ -335,109 +375,87 @@ export class MatchView {
       ? snapshot.supportObjects?.find(({ supportId }) => supportId === interaction.targetId) : undefined;
     const canSearch = Boolean(level && supply && !canRescue && !box);
     const voucher = search?.useVoucher ?? Boolean(canSearch && supply?.voucherAvailable);
-    this.rescuePanel.hidden = !progress && !canSearch && !canRescue && !box;
-    this.rescueProgress.hidden = !progress;
-    this.rescuePanel.dataset.mode = rescue || canRescue ? "rescue" : box ? "support" : voucher ? "voucher" : "search";
+    const other = room.players.find(({ playerId }) => playerId === (rescue?.targetPlayerId ?? interaction?.targetId))?.name ?? "队友";
+    const savingMe = rescue?.targetPlayerId === room.selfPlayerId;
 
+    this.downed.hidden = !self?.downed;
+    text(this.downed, savingMe ? "队友正在救你，坚持住" : "你倒下了，等队友来救");
+
+    const look: InteractionLook = { label: "", hint: "", icon: icons.hand, tone: "idle" };
     if (progress) {
-      this.rescueProgress.max = progress.requiredMs;
-      this.rescueProgress.value = progress.elapsedMs;
-      let label = (voucher ? "用券搜索 " : "正在搜索 ") + (supply ? interactionLabels[supply.kind] : "补给");
+      look.progress = Math.max(0, Math.min(1, progress.elapsedMs / Math.max(1, progress.requiredMs)));
+      look.tone = rescue ? "help" : "search";
+      look.icon = rescue ? icons.rescue : voucher ? icons.voucher : icons.searching;
       if (rescue) {
-        const name = room.players.find(({ playerId }) => playerId === rescue.targetPlayerId)?.name ?? "队友";
-        label = rescue.targetPlayerId === room.selfPlayerId ? "队友正在救你" : "正在救援 " + name;
+        look.label = savingMe ? "" : "正在救援 " + other;
+        look.hint = savingMe ? "" : "别松手";
+      } else {
+        look.label = (voucher ? "正在用券搜索" : "正在搜索") + (supply ? interactionLabels[supply.kind] : "补给");
+        look.hint = canRescue ? "按住可先救队友" : "再按取消";
       }
-      text(element("rescue-label"), label + " · " + (progress.elapsedMs / 1000).toFixed(1) + "/" +
-        (progress.requiredMs / 1000).toFixed(1) + " 秒" +
-        (search && !rescue ? (canRescue ? " · 长按优先救援" : " · 再按取消") : ""));
     } else if (canRescue) {
-      text(element("rescue-label"), "长按救援队友");
+      Object.assign(look, { label: "救援 " + other, hint: "按住不放", icon: icons.rescue, tone: "help" });
     } else if (box) {
-      const reward = box.kind === "ammo_crate" ? "弹药 +" : "队伍补给券 +";
-      text(element("rescue-label"), "点按领取" + supportNames[box.kind] + " · " + reward + box.amount);
+      Object.assign(look, {
+        label: "领取" + supportNames[box.kind],
+        hint: (box.kind === "ammo_crate" ? "弹药 +" : "补给券 +") + box.amount,
+        icon: icons[box.kind], tone: "help",
+      });
     } else if (canSearch && supply) {
-      const duration = supply.searchMs ?? level?.supplies[supply.supplyId]?.durationMs;
-      text(element("rescue-label"), (voucher ? "用券搜索" : "点按搜索") + interactionLabels[supply.kind] +
-        (duration ? " · " + (duration / 1000).toFixed(1) + " 秒" : ""));
+      const rule = level?.supplies[supply.supplyId];
+      const duration = supply.searchMs ?? rule?.durationMs;
+      // An ammo search is scaled by the squad size at the start of the match.
+      const amount = !rule ? 0 : supply.kind === "ammo" ? rule.amount * (snapshot.startingPlayers ?? 0)
+        : Math.min(rule.amount, Math.max(0, (self?.maxHp ?? 0) - (self?.hp ?? 0)));
+      Object.assign(look, {
+        label: (voucher ? "用券搜索" : "搜索") + interactionLabels[supply.kind] + (amount ? " +" + amount : ""),
+        hint: "点一下" + (duration ? "，" + Number((duration / 1000).toFixed(1)) + " 秒" : ""),
+        icon: voucher ? icons.voucher : icons.search, tone: "search",
+      });
+    } else if (!snapshot.team && interaction && interaction.kind !== "support") {
+      look.label = interaction.kind === "rescue" ? "救援 " + other : "补充" + interactionLabels[interaction.kind];
+      look.icon = interaction.kind === "rescue" ? icons.rescue : interaction.kind === "medical" ? icons.heal : icons.ammo;
+      look.tone = "help";
     }
-
-    const label = box ? "领取" : canSearch && supply
-      ? (search ? "取消" : (voucher ? "用券" : "搜") + interactionLabels[supply.kind])
-      : canRescue ? "救援" : !snapshot.team && interaction && interaction.kind !== "support" ?
-        interactionLabels[interaction.kind] : "交互";
-    text(this.interact, label);
-    this.interactIcon.hidden = canSearch || Boolean(box);
-    this.searchIcon.hidden = !canSearch || voucher;
-    this.searchIcon.dataset.battleIcon = search ? "search-active" : "search-available";
-    this.supportInteractIcon.hidden = !box && !(canSearch && voucher);
-    if (box || voucher) this.supportInteractIcon.dataset.supportIcon = box?.kind ?? "voucher";
-    this.interactIcon.dataset.icon = (supply || !snapshot.team) && interaction?.kind === "medical" ? "health" :
-      (supply || !snapshot.team) && interaction?.kind === "ammo" ? "ammo" : "hand";
+    this.showAction(look);
   }
 
-  private draw(frame: SceneFrame, effects: readonly SceneEffect[] = [], hostId?: string): void {
-    this.scene.show(frame, effects);
-    if (frame.map?.vision) return;
-    this.showRows(frame.players.map((player) => ({
-      id: player.id,
-      name: player.label,
-      classId: player.classId,
-      detail: player.x.toFixed(1) + ", " + player.y.toFixed(1),
-      downed: player.downed,
-      connected: player.connected,
-      level: player.level,
-    })), frame.selfId, hostId);
-  }
-
-  private showTeam(team: readonly TeamMember[], room: RoomState): void {
-    this.showRows(team.map((player) => ({
-      id: player.playerId,
-      name: room.players.find(({ playerId }) => playerId === player.playerId)?.name ?? player.playerId,
-      detail: player.hp + "/" + player.maxHp,
-      classId: player.classId,
-      ratio: player.hp / Math.max(1, player.maxHp),
-      downed: player.downed,
-      connected: player.connected,
-    })), room.selfPlayerId, room.hostPlayerId);
-  }
-
-  private showRows(
-    members: { id: string; name: string; detail: string; classId?: string; ratio?: number; downed?: boolean; connected?: boolean; level?: number }[],
-    selfId: string, hostId?: string,
-  ): void {
+  private showMates(mates: readonly Mate[]): void {
     for (const [id, field] of this.rows) {
-      if (!members.some((member) => member.id === id)) {
-        field.row.remove();
-        this.rows.delete(id);
-      }
+      if (mates.some((mate) => mate.id === id)) continue;
+      field.row.remove();
+      this.rows.delete(id);
     }
-    for (const member of members) {
-      let field = this.rows.get(member.id);
+    for (const mate of mates) {
+      let field = this.rows.get(mate.id);
       if (!field) {
         const row = document.createElement("li");
-        row.dataset.playerId = member.id;
-        const name = document.createElement("span");
+        const face = document.createElement("span");
+        const line = document.createElement("p");
+        const name = document.createElement("b");
+        const state = document.createElement("em");
+        const bar = document.createElement("i");
         const detail = document.createElement("span");
-        detail.className = "member-detail";
-        row.append(name, detail);
-        field = { row, name, detail };
-        this.rows.set(member.id, field);
+        row.dataset.playerId = mate.id;
+        face.className = "portrait";
+        face.setAttribute("aria-hidden", "true");
+        setPortrait(face, mate.classId);
+        detail.className = "sr-only";
+        bar.setAttribute("aria-hidden", "true");
+        line.append(name, state);
+        row.append(face, line, bar, detail);
+        field = { row, name, state, detail };
+        this.rows.set(mate.id, field);
         this.members.append(row);
       }
-
-      const status = [
-        member.id === hostId ? "房主" : "",
-        member.connected === false ? "离线" : "",
-        member.downed ? "倒地" : "",
-        member.id === selfId ? "你" : "",
-        member.level !== undefined ? "Lv." + member.level : "",
-      ].filter(Boolean);
-      field.row.dataset.self = String(member.id === selfId);
-      field.row.dataset.downed = String(Boolean(member.downed));
-      field.row.style.setProperty("--role", classColor(member.classId ?? null));
-      if (member.ratio !== undefined) field.row.style.setProperty("--hp", (member.ratio * 100) + "%");
-      text(field.name, [member.name, ...status].join(" · "));
-      text(field.detail, member.detail);
+      const ratio = mate.hp !== undefined && mate.maxHp ? Math.max(0, Math.min(1, mate.hp / mate.maxHp)) : undefined;
+      const away = mate.connected === false;
+      field.row.className = away ? "away" : mate.downed ? "down" : ratio !== undefined && ratio <= .35 ? "low" : "";
+      field.row.style.setProperty("--role", classColor(mate.classId ?? null));
+      field.row.style.setProperty("--part", (ratio ?? 0) * 100 + "%");
+      text(field.name, mate.name);
+      text(field.state, away ? "离线" : mate.downed ? "倒地" : "");
+      text(field.detail, [mate.role, mate.hp === undefined ? "" : "生命 " + mate.hp + "/" + mate.maxHp].filter(Boolean).join("，"));
     }
   }
 
@@ -459,7 +477,7 @@ export class MatchView {
       event.type === "shot" && event.enemyId ? [[event.enemyId, event.to] as const] : []));
     let message = "";
     let earnedXp = 0;
-    let localLevel = 0;
+    let leveledUp = false;
     let localKills = 0;
     for (const event of events) {
       switch (event.type) {
@@ -557,7 +575,7 @@ export class MatchView {
           break;
         }
         case "levelUp":
-          if (event.playerId === self) localLevel = Math.max(localLevel, event.level);
+          if (event.playerId === self) leveledUp = true;
           break;
         case "searchStarted":
           if (event.playerId === self) this.clearFeedback();
@@ -576,9 +594,10 @@ export class MatchView {
       }
     }
 
-    if (localLevel && !message) message = "升到等级 " + localLevel + " · 可分配属性点";
-    else if (!message && earnedXp) message = (localKills ? "个人击杀 +" + localKills + " · " : "队伍击杀 · ") +
-      "经验 +" + earnedXp;
+    // The attribute card already announces a new level.
+    if (!message && !leveledUp && earnedXp) {
+      message = (localKills ? "个人击杀 +" + localKills + " · " : "队伍击杀 · ") + "经验 +" + earnedXp;
+    }
     if (message) this.notify(message);
     return visuals;
   }

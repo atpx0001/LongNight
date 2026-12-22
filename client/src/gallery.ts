@@ -1,7 +1,9 @@
+import { activeSurface } from "./lighting.js";
 import { stepLength } from "./locomotion.js";
 import { spineHeadroom } from "./actor-art.js";
 import { poseColumn, strideDuration, type ActorAnimations } from "./animation.js";
 import { classColor } from "./protocol.js";
+import { statRows } from "./squad-view.js";
 import { element, portraitOrder, setPortrait, text } from "./view.js";
 import { loadPreview } from "./street-preview.js";
 
@@ -32,6 +34,8 @@ export function setupGallery(art: ActorAnimations): void {
   const padding = art.version === "v4" ? spineHeadroom : 0;
   motion.width = width;
   motion.height = height + padding;
+  // Feet stand where the illustration's do. The cell has room below them.
+  motion.style.translate = "0 " + (height - anchorY) / motion.height * 100 + "%";
   const context = motion.getContext("2d")!;
   context.imageSmoothingEnabled = false;
   let timer = 0;
@@ -61,7 +65,9 @@ export function setupGallery(art: ActorAnimations): void {
               frame.gait.phase = phase;
               frame.gait.idlePhase = (elapsed / (frame.actor.clip("idle", row === 1)!.duration * 1000)) % 1;
             }
-            frame.actor.paint(context, frame, anchorX, anchorY + padding);
+            if (!activeSurface?.pose(context, frame, { x: 0, y: 0 }, anchorX, anchorY + padding, art.layout.scale, true)) {
+              frame.actor.paint(context, frame, anchorX, anchorY + padding);
+            }
           },
         });
         continue;
@@ -138,13 +144,20 @@ export function setupGallery(art: ActorAnimations): void {
           setPortrait(portrait, skin, true);
           if (playing) setPlaying(true);
           else text(toggle, "看动作");
-          dialog.style.setProperty("--tint", isEnemy ? "#ff9575" : classColor(actor.id));
+          dialog.style.setProperty("--role", isEnemy ? "#ff9575" : classColor(actor.id));
           text(element("guide-kind"), isEnemy ? "感染者" : "小队成员");
           text(element("guide-number"), String(index + 1).padStart(2, "0"));
           text(element("guide-name"), actor.name);
           text(element("guide-description"), actor.description);
-          text(element("guide-stats"), "生命 " + actor.maxHp + "　移速 " + actor.moveSpeed +
-            (isEnemy ? "" : "　视距 " + actor.visionRange));
+          const peers = isEnemy ? data.enemies : data.classes;
+          const stats: [string, number, number][] = [
+            ["生命", actor.maxHp, Math.max(...peers.map(peer => peer.maxHp))],
+            ["移速", actor.moveSpeed, Math.max(...peers.map(peer => peer.moveSpeed))],
+          ];
+          if ("visionRange" in actor) {
+            stats.push(["视距", actor.visionRange, Math.max(...data.classes.map(peer => peer.visionRange))]);
+          }
+          statRows(element("guide-stats"), stats);
           photos.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
         };
         photos = actors.map((actor, i) => {
@@ -176,7 +189,7 @@ export function setupGallery(art: ActorAnimations): void {
   });
   close.addEventListener("click", () => dialog.close());
   dialog.addEventListener("keydown", event => {
-    const offsets: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: 3, ArrowUp: -3 };
+    const offsets: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: 1, ArrowUp: -1 };
     const step = offsets[event.key];
     if (!step) return;
     event.preventDefault();

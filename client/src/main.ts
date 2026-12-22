@@ -8,18 +8,21 @@ import { MatchView } from "./match-view.js";
 import type { Vector } from "./model.js";
 import {
   classColor, DEFAULT_SERVER, errorText, isResumeToken, isRoomCode, previewClasses, roomLevel,
-  type CatalogSkill, type DistrictMap, type MatchPlayer, type MatchState, type RoomCommand, type RoomState, type ServerMessage,
+  type DistrictMap, type MatchPlayer, type MatchState, type RoomCommand, type RoomState, type ServerMessage,
   type UpgradeAttribute,
 } from "./protocol.js";
 import { skillArt, type SkillArt } from "./support-art.js";
 import { setupGallery } from "./gallery.js";
 import { StreetPreview, loadPreview } from "./street-preview.js";
+import { setupCopyCode, showDossier, showLineup } from "./squad-view.js";
 import { element, fitStage, setPortrait, text } from "./view.js";
 
 fitStage();
 const play = new MatchView(useSkill);
 setupGallery(play.actors);
 setupCover();
+setupCopyCode();
+setPortrait(element("name-portrait"), "commander");
 const network = element<HTMLDetailsElement>("network");
 const serverAddress = element<HTMLInputElement>("server-address");
 const nameField = element<HTMLInputElement>("player-name");
@@ -31,12 +34,13 @@ const demoButton = element<HTMLButtonElement>("demo-button");
 const leaveButton = element<HTMLButtonElement>("leave-button");
 const startButton = element<HTMLButtonElement>("start-button");
 const backButton = element<HTMLButtonElement>("back-button");
+const resultBack = element<HTMLButtonElement>("result-back");
 const rolePicker = element<HTMLFieldSetElement>("role-picker");
-const roomMembers = element<HTMLUListElement>("room-members");
-const noticeLabel = element<HTMLParagraphElement>("status");
+const noticeLabels = [element("status"), element("room-status")];
 const roomRoles = element("role-options");
-const classInfo = element("class-info");
 const configVersion = element("config-version");
+const matchMenu = element<HTMLDetailsElement>("match-menu");
+const reconnect = element("reconnect");
 
 interface SavedSession {
   address: string;
@@ -45,6 +49,7 @@ interface SavedSession {
 }
 
 const sessionKey = "longnight.room.session";
+const recoveryWindowMs = 60000;
 const botRequested = new URLSearchParams(window.location.search).get("bot") === "1";
 let botScripts: typeof import("../../shared/bots/index.mjs") | null = null;
 const botLoadError = "职业脚本加载失败，请用新版 client/serve.mjs 重启网页服务。";
@@ -131,7 +136,7 @@ element<HTMLFormElement>("connection-form").addEventListener("submit", (event) =
 
 element<HTMLFormElement>("room-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  const code = roomCode.value.trim();
+  const code = roomCode.value;
   if (!isRoomCode(code)) {
     report("房号应为 6 位数字。", true);
     roomCode.focus();
@@ -140,6 +145,19 @@ element<HTMLFormElement>("room-form").addEventListener("submit", (event) => {
   const name = playerName();
   if (name) enterRoom({ type: "room.join", roomCode: code, name });
 });
+// The six boxes are drawn from one real input, so pasting, the numeric
+// keyboard and screen readers keep working.
+function showCode(): void {
+  const digits = roomCode.value.normalize("NFKC").replace(/\D/g, "").slice(0, 6);
+  if (roomCode.value !== digits) roomCode.value = digits;
+  document.querySelectorAll<HTMLElement>(".code span").forEach((cell, index) => {
+    text(cell, digits[index] ?? "");
+    cell.classList.toggle("next", index === Math.min(digits.length, 5));
+  });
+  joinButton.disabled = createButton.disabled || !isRoomCode(digits);
+}
+roomCode.addEventListener("input", showCode);
+
 createButton.addEventListener("click", () => {
   const name = playerName();
   if (name) enterRoom({ type: "room.create", name });
@@ -156,10 +174,8 @@ leaveButton.addEventListener("click", () => {
 });
 demoButton.addEventListener("click", startDemo);
 
-backButton.addEventListener("click", () => {
-  if (recovery) {
-    cancelRecovery();
-  } else if (demo) {
+function exitMatch(): void {
+  if (demo) {
     input.setEnabled(false);
     combat.setEnabled(false);
     window.cancelAnimationFrame(demoRequest);
@@ -167,10 +183,13 @@ backButton.addEventListener("click", () => {
     demoTime = null;
     play.clear();
     updateView();
-  } else if (room) {
+  } else if (room && !recovery) {
     send({ type: "room.leave" });
   }
-});
+}
+backButton.addEventListener("click", exitMatch);
+resultBack.addEventListener("click", exitMatch);
+element("reconnect-cancel").addEventListener("click", cancelRecovery);
 
 // A player can enter a room directly with the supplied address, or connect
 // manually from the settings panel. Only replay the explicit lobby action.
@@ -188,12 +207,14 @@ function enterRoom(command: LobbyCommand): void {
   }
 }
 
-document.addEventListener("pointerdown", (event) => {
-  if (network.open && event.target instanceof Node && !network.contains(event.target)) network.open = false;
-});
-network.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") network.open = false;
-});
+for (const popover of [network, matchMenu]) {
+  document.addEventListener("pointerdown", (event) => {
+    if (popover.open && event.target instanceof Node && !popover.contains(event.target)) popover.open = false;
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") popover.open = false;
+  });
+}
 
 function playerName(): string | null {
   const name = nameField.value.trim();
@@ -321,7 +342,7 @@ function resetRoom(): void {
 }
 
 function startRecovery(): void {
-  if (!recovery) recovery = { deadline: Date.now() + 60000, timer: 0, awaitingSnapshot: false };
+  if (!recovery) recovery = { deadline: Date.now() + recoveryWindowMs, timer: 0, awaitingSnapshot: false };
   recovery.awaitingSnapshot = false;
   scheduleRecovery(0);
   updateView();
@@ -588,25 +609,43 @@ function updateView(): void {
   serverAddress.disabled = connectionState !== "closed" || busy;
   connectButton.disabled = !recovery && (connectionState === "connecting" || Boolean(pending));
   text(connectButton, recovery ? "取消重连" : online ? "断开" : "连接");
-  joinButton.disabled = createButton.disabled = busy || connectionState === "connecting";
+  createButton.disabled = busy || connectionState === "connecting";
   nameField.disabled = roomCode.disabled = demoButton.disabled = busy || Boolean(onConnect);
-  leaveButton.disabled = Boolean(pending && !recovery);
-  text(leaveButton, recovery ? "取消重连" : "离开房间");
-  backButton.disabled = Boolean(pending && !recovery);
-  text(backButton, recovery ? "取消重连" : "返回大厅");
+  leaveButton.disabled = backButton.disabled = resultBack.disabled = busy;
   rolePicker.disabled = !room || !online || room.phase !== "lobby" || busy;
   startButton.disabled = !room || !online || room.hostPlayerId !== room.selfPlayerId ||
     room.phase !== "lobby" || room.players.length < 2 || room.players.some((player) => !player.classId) || busy;
 
+  showCode();
   updateRoles();
   updateControls();
+  showRecovery();
   const hint = notice?.text ?? menuHint();
   const botHint = botScripts ? "开局后由职业机器人操作。" : botLoadError;
-  text(noticeLabel, botRequested && !inGame ? [hint, botHint].filter(Boolean).join(" ") : hint);
-  noticeLabel.dataset.error = String(notice?.error ?? false);
-  text(element("game-notice"), inGame && recovery ? "连接中断，正在恢复原角色…"
+  for (const label of noticeLabels) {
+    text(label, botRequested && !inGame ? [hint, botHint].filter(Boolean).join(" ") : hint);
+    label.dataset.error = String(notice?.error ?? false);
+  }
+  text(element("game-notice"), inGame && recovery ? ""
     : inGame && pending?.command === "room.leave" ? "正在离开房间…"
     : inGame && !demo && notice?.error ? notice.text : inGame && botRequested && !botScripts ? botLoadError : "");
+}
+
+let recoveryTick = 0;
+function showRecovery(): void {
+  reconnect.hidden = !recovery;
+  window.clearInterval(recoveryTick);
+  if (!recovery) return;
+  const { deadline } = recovery;
+  text(element("reconnect-title"), match || !saved ? "连接断开了" : "正在回到房间 " + saved.roomCode);
+  const update = () => {
+    const left = Math.max(0, deadline - Date.now());
+    text(element("reconnect-text"), (notice?.error ? notice.text + " " : "正在恢复你的角色和位置。") +
+      "还剩 " + Math.ceil(left / 1000) + " 秒");
+    reconnect.style.setProperty("--part", left / recoveryWindowMs * 100 + "%");
+  };
+  update();
+  recoveryTick = window.setInterval(update, 250);
 }
 
 function localPlayer(): MatchPlayer | undefined {
@@ -662,86 +701,11 @@ function updateRoles(): void {
     label.classList.toggle("selected", field.checked);
   });
 
-  roomMembers.textContent = "";
-  for (const player of room?.players ?? []) {
-    const row = document.createElement("li");
-    const name = document.createElement("span");
-    const info = document.createElement("span");
-    name.textContent = player.name + (player.playerId === room?.selfPlayerId ? " · 你" : "");
-    const label = player.classId ? choices.find(({ id }) => id === player.classId)?.name ?? player.classId : "待选职业";
-    const tags = [label, player.playerId === room?.hostPlayerId ? "房主" : "", player.connected === false ? "离线" : ""];
-    info.textContent = tags.filter(Boolean).join(" · ");
-    if (player.classId) row.style.setProperty("--role", classColor(player.classId));
-    const portrait = document.createElement("span");
-    portrait.className = "portrait";
-    portrait.setAttribute("aria-hidden", "true");
-    setPortrait(portrait, player.classId ?? undefined);
-    name.prepend(portrait);
-    row.append(name, info);
-    roomMembers.append(row);
-  }
-
-  for (let n = room?.players.length ?? 4; n < 4; n++) {
-    const slot = document.createElement("li");
-    slot.className = "vacant";
-    slot.setAttribute("aria-hidden", "true");
-    slot.textContent = "等待加入";
-    roomMembers.append(slot);
-  }
-
-  element("build-info").hidden = configVersion.hidden = room?.configVersion === undefined;
-  text(configVersion, room?.configVersion === undefined ? "" : "配置 " + room.configVersion);
-
-  const selected = room?.config?.classes.find(({ id }) => id === selfClass);
-  classInfo.hidden = !selected;
-  classInfo.textContent = "";
-  if (!selected) return;
-  const description = document.createElement("p");
-  const stats = document.createElement("p");
-  description.textContent = selected.description;
-  stats.className = "role-stats";
-  stats.textContent = "生命 " + selected.maxHp + " · 移速 " + selected.moveSpeed + "/秒 · 初始弹药 " + selected.startingAmmo +
-    (selected.visionRange === undefined ? "" : " · 视距 " + selected.visionRange);
-  classInfo.append(description, stats);
-  for (const id of selected.skillIds) {
-    const skill = room?.config?.skills.find((entry) => entry.id === id);
-    if (!skill) continue;
-    const row = document.createElement("p");
-    const heading = document.createElement("strong");
-    heading.textContent = skill.name;
-    const column = skillSheet?.icons[id];
-    if (skillSheet && typeof column === "number") {
-      const icon = document.createElement("span");
-      icon.setAttribute("aria-hidden", "true");
-      row.className = "skill-row";
-      icon.className = "skill-icon";
-      icon.style.setProperty("--columns", String(skillSheet.size[0] / skillSheet.cell[0]));
-      icon.style.setProperty("--column", String(column));
-      row.append(icon);
-    }
-    const values = document.createElement("small");
-    values.textContent = skillParams(skill);
-    row.append(heading, " · " + skill.description, values);
-    classInfo.append(row);
-  }
-}
-
-function skillParams({ params }: CatalogSkill): string {
-  const labels: Readonly<Record<string, string>> = {
-    damage: "伤害", ammoCost: "耗弹", range: "射程", cooldownMs: "冷却",
-    durationMs: "持续", bonusDamage: "额外伤害", lockoutMs: "打断", speedMultiplier: "剩余移速",
-    healAmount: "治疗", radius: "范围", pickupRange: "领取范围", ammoAmount: "弹药",
-    voucherAmount: "补给券", teamVoucherCap: "队伍券上限", usesPerMatch: "每局次数",
-  };
-  const values = Object.entries(params)
-    .filter((entry): entry is [string, number] =>
-      typeof entry[1] === "number" && Object.prototype.hasOwnProperty.call(labels, entry[0]))
-    .map(([key, value]) => {
-      const unit = key.endsWith("Ms") ? value / 1000 + "秒" :
-        key === "speedMultiplier" ? Math.round(value * 100) + "%" : String(value);
-      return labels[key] + " " + unit;
-    });
-  return values.join(" · ");
+  showLineup(room, (id) => choices.find((choice) => choice.id === id)?.name ?? id);
+  showDossier(room, selfClass, skillSheet);
+  configVersion.hidden = room?.configVersion === undefined;
+  configVersion.title = room?.configVersion ?? "";
+  text(configVersion, "配置 " + (room?.configVersion ?? "").slice(0, 8));
 }
 
 async function startDemo(): Promise<void> {

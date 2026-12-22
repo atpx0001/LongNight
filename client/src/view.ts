@@ -10,6 +10,17 @@ export function text(node: HTMLElement, content: string): void {
   if (node.textContent !== content) node.textContent = content;
 }
 
+// While one thumb holds the stick, a second finger does not produce clicks, so
+// in-match buttons act on press. Keyboard activation still arrives as a click.
+export function onPress(button: HTMLButtonElement, action: () => void): void {
+  button.addEventListener("pointerdown", (event) => {
+    if (event.button === 0 && !button.disabled) action();
+  });
+  button.addEventListener("click", (event) => {
+    if (event.detail === 0) action();
+  });
+}
+
 // Source rectangles for the shared illustration. Faces use the actual head
 // positions, which are not centered in the full-body cells.
 const faces: Record<string, [number, number, number]> = {
@@ -46,14 +57,15 @@ export function fitStage(): void {
     stage.style.width = width + "px";
     stage.style.height = height + "px";
     const portrait = window.innerHeight > window.innerWidth;
-    const bounded = (min: number, ideal: number, max: number) => Math.min(Math.max(ideal, min), max) + "px";
     viewport.style.setProperty("--stage-half-height", height / 2 + "px");
-    viewport.style.setProperty("--field-height", bounded(34, height * .069, 44));
-    viewport.style.setProperty("--joystick-size", portrait
-      ? bounded(48, width * .15, 64)
-      : bounded(68, width * .115, 144));
-    viewport.style.setProperty("--shoot-size", bounded(46, width * .086, 102));
-    viewport.style.setProperty("--interact-size", bounded(40, width * .07, 78));
+    // Every control is laid out in rem, ten interface units each. One unit is
+    // 1px on an 844 × 390 phone. The pixel font needs whole device pixels, so
+    // larger screens grow in half steps, or in full steps at DPR 1.
+    const step = devicePixelRatio >= 2 ? .5 : 1;
+    const fits = width / (portrait ? 390 : 800);
+    const unit = fits < 1 ? fits : Math.max(1, Math.min(fits, Math.round(width / (portrait ? 480 : 1055) / step) * step));
+    document.documentElement.style.fontSize = unit * 10 + "px";
+    document.documentElement.classList.toggle("roomy", viewport.clientHeight / unit > 430);
   };
   fit();
   if (typeof ResizeObserver !== "undefined") new ResizeObserver(fit).observe(viewport);

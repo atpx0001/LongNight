@@ -62,7 +62,7 @@ export interface CatalogLevel extends CatalogItem {
   }[];
   progression: {
     thresholds: number[];
-    stats: Record<UpgradeAttribute, { cap: number }>;
+    stats: Record<UpgradeAttribute, { cap: number; flatBonus?: number; rateBonus?: number }>;
   };
   supplies: Record<string, { range: number; durationMs: number; cooldownMs: number; amount: number }>;
 }

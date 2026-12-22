@@ -1,5 +1,5 @@
-import type { StreetLamp } from "./actor-light.js";
-import type { MapRectangle } from "./protocol.js";
+import type { DistrictMap, MapRectangle } from "./protocol.js";
+import type { Vector } from "./model.js";
 
 // All detail is anchored in world space and painted before the single fog pass.
 // It never adds a collision shape or projects objects from a player's snapshot.
@@ -38,17 +38,7 @@ export function streetDetail(ctx: Paint, x: number, y: number, hash: number): vo
   }
 }
 
-function pool(ctx: Paint, x: number, y: number, radius: number, color: string, lamps?: StreetLamp[]): void {
-  lamps?.push({ x, y, radius, color });
-  const glow = ctx.createRadialGradient(x, y, 0, x, y, radius);
-  glow.addColorStop(0, color + "85");
-  glow.addColorStop(.5, color + "38");
-  glow.addColorStop(1, color + "00");
-  ctx.fillStyle = glow;
-  ctx.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
-}
-
-export function buildingBase(ctx: Paint, wall: MapRectangle, lamps?: StreetLamp[]): void {
+export function buildingBase(ctx: Paint, wall: MapRectangle): void {
   const { x, y, width, height, id } = wall;
   const large = Math.min(width, height) > 80;
   const length = large ? 34 : 12;
@@ -61,25 +51,10 @@ export function buildingBase(ctx: Paint, wall: MapRectangle, lamps?: StreetLamp[
   ctx.lineTo(x + length, y + height + length * .35);
   ctx.lineTo(x, y + height);
   ctx.fill();
-  if (!large) return;
-  const light = id === "pharmacy-block" ? "#2eebcd" : id === "warehouse" ? "#ff8a38" :
-    id === "store-block" ? "#ffa341" : "#669adb";
-  const front = y + height;
-  for (const part of [.24, .76]) {
-    const lx = x + part * width;
-    pool(ctx, lx, front, 151, light, lamps);
-    // Fragmented display-window reflections stay flat on the ground plane.
-    for (let i = 0; i < 7; i++) {
-      ctx.fillStyle = light + (i < 3 ? "47" : "25");
-      ctx.fillRect(lx - 22 + ((i * 17) % 31), front + 3 + i * 7, i % 3 ? 12 : 26, 3);
-    }
-  }
 }
 
-export function garageLighting(ctx: Paint, garage: MapRectangle, lamps?: StreetLamp[]): void {
+export function garageTracks(ctx: Paint, { garage }: DistrictMap): void {
   const { x, y, width, height } = garage;
-  pool(ctx, x + 16, y + height * .47, 176, "#ff873f", lamps);
-  pool(ctx, x + width - 12, y + height * .5, 162, "#21efda", lamps);
   // Two wheel tracks and a pair of broken chevrons at the loading bay.
   ctx.fillStyle = "#121e374c";
   for (const yOff of [-36, 32]) {
@@ -165,9 +140,31 @@ export function rooftop(ctx: Paint, wall: MapRectangle): void {
   ctx.restore();
 }
 
-// The puddles are already painted in screen perspective. Only project
-// their world anchors. They receive the same fog as the tiles and shops.
-export function roadPaint(ctx: Paint, road: MapRectangle): void {
+// Cache chipped pigment once. A fixed pattern in floor coordinates lets the
+// same patches of asphalt show through the paint while the camera travels.
+export function wornMarking(ctx: Paint, color: string): CanvasPattern | string {
+  const stamp = document.createElement("canvas");
+  stamp.width = stamp.height = 192;
+  const paint = stamp.getContext("2d");
+  if (!paint) return color;
+  paint.fillStyle = color;
+  paint.fillRect(0, 0, stamp.width, stamp.height);
+  paint.globalCompositeOperation = "destination-out";
+  let seed = 1723;
+  const roll = () => {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  paint.fillStyle = "#000";
+  for (let i = 0; i < 3600; i++) {
+    const size = i < 110 ? 6 : i < 700 ? 3 : 1;
+    paint.globalAlpha = .22 + roll() * .78;
+    paint.fillRect(Math.floor(roll() * 192), Math.floor(roll() * 192), 1 + Math.floor(roll() * size * 2), size);
+  }
+  return ctx.createPattern(stamp, "repeat") ?? color;
+}
+
+export function roadPaint(ctx: Paint, road: MapRectangle, pigment?: CanvasPattern | string): void {
   const horizontal = road.width >= road.height;
   const length = horizontal ? road.width : road.height;
   const across = horizontal ? road.height : road.width;
@@ -175,7 +172,16 @@ export function roadPaint(ctx: Paint, road: MapRectangle): void {
   ctx.save();
   ctx.translate(road.x, road.y);
   if (!horizontal) ctx.transform(0, 1, 1, 0, 0, 0);
-  ctx.fillStyle = "#c1d5dd70";
+  ctx.fillStyle = pigment ?? "#c1d5dd70";
+  if (road.id === "loading-link") {
+    // A single crossing spans the intersection between the two main lanes.
+    const span = across / 5;
+    for (let i = 0; i < 5; i++) {
+      ctx.fillRect(8, 4 + i * span, length - 16, .56 * span);
+    }
+    ctx.restore();
+    return;
+  }
   for (const offset of [26, length - 94]) {
     for (let i = 0; i < 6; i++) {
       ctx.fillRect(offset, 12 + i * (across - 18) / 6, i === 1 ? 49 : 68, 7);
@@ -193,19 +199,47 @@ export function roadPaint(ctx: Paint, road: MapRectangle): void {
   ctx.restore();
 }
 
-export function drizzle(ctx: Paint, width: number, height: number, ms: number): void {
-  // Sparse dashes, below sprites and labels.
-  const t = ms / 1000;
+export function drizzle(ctx: Paint, width: number, height: number, ms: number, origin: Vector): void {
+  // Different lengths and fall speeds keep the rain sparse at both scales.
+  // Wrap in projected space. A moving camera pans past the falling drops.
+  const t = ms * .001;
+  const wrap = (value: number, extent: number) => value - extent * Math.floor(value / extent);
   ctx.save();
-  ctx.strokeStyle = "#acdcff3a";
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  for (let i = 1; i < 124; i++) {
-    const y = (i * 317 + t * (405 + i % 4 * 83)) % (height + 22) - 11;
-    const x = ((i * 263 + width - (t * 43) % width) % width) | 0;
-    ctx.moveTo(x, y);
-    ctx.lineTo(x - 1, y + (i % 3 ? 6 : 11));
+  for (let band = 0; band < 3; band++) {
+    ctx.strokeStyle = rainColors[band];
+    ctx.lineWidth = band === 2 ? 1.35 : 1;
+    ctx.beginPath();
+    for (let i = 0; i < 78 - 30 * band; i++) {
+      const seed = Math.imul(i * 17 + band * 211 + 3, 0x9e3779b1) >>> 0;
+      const length = 4 + band * 6 + (seed % 5);
+      const travel = t * (360 + band * 152 + (seed % 113));
+      const x = wrap((seed >>> 13) + origin.x - travel * .12, width + 8) - 3;
+      const y = wrap((seed & 65535) + origin.y + travel, height + 26) - 23;
+      ctx.moveTo(x, y);
+      ctx.lineTo(x - length * .12, y + length);
+    }
+    ctx.stroke();
   }
-  ctx.stroke();
+  ctx.restore();
+}
+
+const rainColors = ["#b2d2f529", "#a8ccf443", "#b9deff6b"];
+
+// Brief horizontal rings on lit puddles, drawn under buildings and fog.
+export function rainRipples(ctx: Paint, at: Vector, ms: number, seed: number, color: string): void {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1;
+  for (let i = 0; i < 3; i++) {
+    const clock = ms + seed * 73 + i * 379;
+    const age = clock % 1130 / 330;
+    if (age >= 1) continue;
+    const n = Math.imul(seed + Math.floor(clock / 1130) + i * 11, 0x9e3779b1) >>> 0;
+    const x = at.x + n % 70 - 35, y = at.y + 10 + (n >>> 17) % 73;
+    ctx.globalAlpha = .6 * (1 - age);
+    ctx.beginPath();
+    ctx.ellipse(x, y, 1 + age * 8, .65 + age * 2.3, 0, .28, Math.PI * 1.86);
+    ctx.stroke();
+  }
   ctx.restore();
 }

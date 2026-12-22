@@ -138,6 +138,7 @@ public final class MainActivity extends Activity {
             if (name.endsWith(".atlas")) return "text/plain";
             if (name.endsWith(".png")) return "image/png";
             if (name.endsWith(".svg")) return "image/svg+xml";
+            if (name.endsWith(".woff2")) return "font/woff2";
             if (name.endsWith(".webp")) return "image/webp";
             if (name.endsWith(".jpg") || name.endsWith(".jpeg")) return "image/jpeg";
             return "application/octet-stream";

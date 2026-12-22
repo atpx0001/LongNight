@@ -165,6 +165,13 @@
       "y": 22464,
       "width": 288,
       "height": 192
+    },
+    {
+      "id": "garage-repair-van",
+      "x": 14344,
+      "y": 14316,
+      "width": 144,
+      "height": 64
     }
   ],
   "supplies": [

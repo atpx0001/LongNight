@@ -1155,6 +1155,69 @@ const LevelDefinition& districtLevel(const Config& config) {
     return config.levels.at(std::string(defaultLevelId));
 }
 
+void checkRepairVan(const std::shared_ptr<const Config>& config) {
+    const auto fixture = districtFixture(config);
+    const auto& district = districtLevel(*fixture).district();
+    const auto& walls = array(district.display(), "walls");
+    const auto van = std::find_if(walls.begin(), walls.end(), [](const Json& wall) {
+        return text(wall, "id") == "garage-repair-van";
+    });
+    require(van != walls.end() && number(*van, "x") == 14344 && number(*van, "y") == 14316 &&
+            number(*van, "width") == 144 && number(*van, "height") == 64,
+            "The published garage wall list must contain the approved repair van footprint");
+
+    const Point west{14314, 14348}, east{14544, 14348}, aisle{14314, 14436};
+    const double r = district.playerRadius;
+    for (bool closed : {false, true}) {
+        require(district.slide({14416, 14436}, {0, -200}, r, closed).y == 14380 + r &&
+                district.slide(west, {300, 0}, r, closed).x == 14344 - r &&
+                district.slide(east, {-300, 0}, r, closed).x == 14488 + r,
+                "The van blocks the south side and both ends, even on long moves");
+        require(district.slide(aisle, {0, -200}, r, closed).y == 14316 + r &&
+                district.slide(aisle, {398, 0}, r, closed).x == 14712,
+                "The west gap reaches the north wall and the spawn aisle still leads through the east passage");
+        require(district.slide(aisle, {-94, 0}, r, closed).x == (closed ? 14284 + r : 14220) &&
+                std::isfinite(district.obstructionDistance(aisle, {-1, 0}, 94, closed)) == closed,
+                "Only the west shutter gates movement and sight along the spawn aisle");
+        const auto travel = district.straightTravel(east, {-1, 0}, 300, district.enemyRadius, closed);
+        require(std::abs(east.x - travel - (14488 + district.enemyRadius)) < 0.01,
+                "A charge stops at the van with enemy clearance regardless of shutter state");
+    }
+
+    Match chase(fixture, {{"west", "sniper", west, true}});
+    chase.spawnEnemy(commonEnemyId, Side::east, east);
+    shot(chase, "west", {1, 0});
+    const Json view(chase.snapshot(true, "west"));
+    const auto& blocked = event(view, "shot");
+    require(!enemyBy(view, "e1") && boolean(blocked, "blocked") && number(blocked, "damage") == 0 &&
+            number(field(blocked, "to"), "x") == 14344 &&
+            number(enemy(frame(chase)), "hp") == fixture->enemies.at(std::string(commonEnemyId)).maxHp,
+            "The near face is visible and stops a shot without exposing or damaging the enemy beyond the van");
+
+    bool passedSouth = false, reached = false;
+    for (int ms = simulationStepMs; ms <= 5000; ms += simulationStepMs) {
+        chase.advanceTo(ms);
+        const auto state = frame(chase);
+        const auto& foe = knownEnemy(state, "e1");
+        const auto at = position(foe);
+        require(district.openGround(at, true, district.enemyRadius - 0.001),
+                "The pursuing enemy must keep its entire footprint outside the van and walls");
+        if (at.x >= 14344 && at.x <= 14488 && at.y >= 14380 + district.enemyRadius) passedSouth = true;
+        if (!isNull(field(foe, "swing"))) {
+            reached = text(field(foe, "swing"), "targetPlayerId") == "west" && at.x < 14344;
+            break;
+        }
+    }
+    require(passedSouth && reached, "The enemy must round the south side and reach the player in the west gap");
+
+    Match clear(fixture, {{"west", "sniper", aisle, true}});
+    clear.spawnEnemy(commonEnemyId, Side::east, {east.x, aisle.y});
+    shot(clear, "west", {1, 0});
+    const Json openView(clear.snapshot(true, "west"));
+    require(enemyBy(openView, "e1") && number(event(openView, "shot"), "damage") > 0,
+            "The same sight line and shot remain clear south of the van");
+}
+
 void checkDistrictVision(const std::shared_ptr<const Config>& config) {
     const auto base = districtFixture(config);
     const Point at{5000, 5000};
@@ -1680,6 +1743,8 @@ int main(int argc, char** argv) {
         require(argc == 2, "Expected one argument with the config directory");
         const auto current = std::make_shared<const Config>(loadConfig(argv[1]));
         const auto original = legacyRules(current);
+        checkRepairVan(current);
+        std::cout << "Repair van  solid footprint, west gap, doors, visibility, shot, charge and enemy detour\n";
         checkDistrictVision(current);
         checkPersistentEnemies(current);
         checkFogSupport(current);

@@ -54,8 +54,90 @@ async function joinPair(endpoint, label) {
 const after = (client, tick, condition = () => true) => client.wait('match.state', s => s.tick > tick && condition(s));
 const look = (client, dx, dy = 0) => client.send('player.look', { held: true, dx, dy });
 
+async function checkGarageReload(endpoint) {
+  const path = 'maps/garage-district.json';
+  const original = await readFile(join(config, path), 'utf8');
+  const map = JSON.parse(original);
+  const van = map.walls.find(w => w.id === 'garage-repair-van');
+  const north = map.walls.find(w => w.id === 'garage-north');
+  assert.ok(van && van.y === north.y + north.height, 'The repair van must sit against the north wall');
+
+  // Only the test copy loses the van. Restore the exact published bytes for the new room.
+  const oldWalls = map.walls.filter(w => w.id !== van.id);
+  await update(path, data => { data.walls = oldWalls; });
+  const old = await joinPair(endpoint, 'Before van');
+  const before = await old.a.request('match.start', {}, 'match.started');
+  assert.deepEqual(before.map.walls, oldWalls);
+  await writeFile(join(config, path), original);
+
+  const current = await joinPair(endpoint, 'With van');
+  const seats = [[current.a, current.host], [current.b, current.guest]];
+  for (const classId of ['engineer', 'medic']) {
+    const client = await connect(endpoint);
+    const lobby = await client.request('room.join', { roomCode: current.host.roomCode, name: classId }, 'room.state');
+    await client.request('player.selectClass', { classId }, 'room.state');
+    seats.push([client, lobby]);
+  }
+  const start = await current.a.request('match.start', {}, 'match.started');
+  assert.notEqual(start.configVersion, before.configVersion);
+  for (const [i, [client, lobby]] of seats.entries()) {
+    const frame = await client.wait('match.started');
+    assert.equal(frame.configVersion, start.configVersion);
+    assert.deepEqual(frame.map.walls, map.walls);
+    const self = member(frame, lobby.selfPlayerId);
+    assert.deepEqual([self.x, self.y], [14320 + i * 96, 14436], 'The four garage seats stay in formation');
+  }
+
+  async function checkContact(client, peer, lobby, initial, wall) {
+    const id = lobby.selfPlayerId;
+    const face = wall.y + wall.height, stop = face + map.playerRadius;
+    client.send('player.move', { dx: 0, dy: -1 });
+    const contact = await after(client, initial.tick, frame => member(frame, id).y === stop);
+    client.send('player.move', { dx: 0, dy: 0 });
+    client.send('player.fire', { held: true, dx: 0, dy: -1 });
+    const fired = await after(client, contact.tick, frame => frame.events.some(e => e.type === 'shot' && e.playerId === id));
+    client.send('player.fire', { held: false });
+    const shot = fired.events.find(e => e.type === 'shot' && e.playerId === id);
+    assert.ok(shot.blocked && shot.to.y === face);
+    client.close();
+    await peer.wait('room.state', frame => frame.phase === 'running' && frame.players.some(p => p.playerId === id && !p.connected));
+    const resumed = await connect(endpoint);
+    const room = await resumed.request('room.resume', { roomCode: lobby.roomCode, resumeToken: lobby.resumeToken }, 'room.state');
+    const restored = await resumed.wait('match.started');
+    assert.equal(room.selfPlayerId, id);
+    assert.equal(restored.configVersion, initial.configVersion);
+    assert.deepEqual(restored.map, initial.map);
+    const atContact = frame => {
+      const self = member(frame, id);
+      assert.deepEqual([self.x, self.y], [member(initial, id).x, stop]);
+    };
+    assert.ok(restored.tick >= fired.tick);
+    atContact(restored);
+    resumed.send('player.move', { dx: 0, dy: -1 });
+    atContact(await after(resumed, restored.tick + 2));
+    console.log('Garage resume', lobby.roomCode, restored.configVersion, wall.id, { stop, face });
+    return resumed;
+  }
+
+  const resumed = await Promise.all([
+    checkContact(old.a, old.b, old.host, before, north),
+    checkContact(current.b, current.a, current.guest, start, van),
+  ]);
+  const playing = [old.b, current.a, ...seats.slice(2).map(([client]) => client), ...resumed];
+  await Promise.all(playing.map(client => client.request('room.leave', {}, 'room.left')));
+  console.log('Garage four seats and both pinned rooms passed on', endpoint);
+}
+
 try {
   await cp(fileURLToPath(new URL('../../shared/config', import.meta.url)), config, { recursive: true });
+  const endpoint = 'ws://127.0.0.1:' + await port() + '/ws';
+  const listenPort = new URL(endpoint).port;
+  child = spawn(binary, ['--port', listenPort, '--config-dir', config], { stdio: ['ignore', 'pipe', 'inherit'] });
+  childExit = once(child, 'exit');
+  const startup = await Promise.race([once(child.stdout, 'data'), childExit, delay(3000, [])]);
+  assert.ok(String(startup[0]).includes(endpoint), 'The isolated server must announce its endpoint');
+
+  await checkGarageReload(endpoint);
   await update('maps/garage-district.json', map => {
     map.playerSpawn.x = 5000;
     map.playerSpawn.y = 5000;
@@ -67,12 +149,6 @@ try {
       { id: 'fixture_east', enemyId: 'zombie_common', baseCount: 1, extraPerPlayer: 0, points: [{ x: 5620, y: 4970 }] },
     ];
   });
-  const endpoint = 'ws://127.0.0.1:' + await port() + '/ws';
-  const listenPort = new URL(endpoint).port;
-  child = spawn(binary, ['--port', listenPort, '--config-dir', config], { stdio: ['ignore', 'pipe', 'inherit'] });
-  childExit = once(child, 'exit');
-  const startup = await Promise.race([once(child.stdout, 'data'), childExit, delay(3000, [])]);
-  assert.ok(String(startup[0]).includes(endpoint), 'The isolated server must announce its endpoint');
 
   const { a, b, host, guest } = await joinPair(endpoint, 'V4 wire');
   const aId = host.selfPlayerId, bId = guest.selfPlayerId;
